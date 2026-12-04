@@ -1377,6 +1377,30 @@ if (!function_exists('storefront_saved_menu')) {
 }
 
 /**
+ * True when the menu the owner saved for $id links to one of $urls, so the theme leaves out its own copy.
+ * Pass the friendly and the plain URL of the page, since a menu can hold either.
+ */
+if (!function_exists('storefront_menu_has')) {
+    function storefront_menu_has(string $id, string ...$urls): bool
+    {
+        static $keys = array();
+        if (!isset($keys[$id])) {
+            $keys[$id] = array();
+            foreach (storefront_saved_menu($id)['items'] ?? array() as $item) {
+                $keys[$id][storefront_url_key((string) $item['url'])] = true;
+            }
+        }
+        foreach ($urls as $url) {
+            if ($url !== '' && isset($keys[$id][storefront_url_key($url)])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+/**
  * The links of a menu place from Appearance > Menus, saved or the theme's default. Null on
  * cores without menus, and on cores without menu defaults while nothing is saved.
  *

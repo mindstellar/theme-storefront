@@ -23,13 +23,8 @@ if ($sf_footer_widgets !== '') { ?>
 // reads as a broken footer.
 // A link the saved footer menu already shows is not repeated in the other columns.
 $sf_footer_menu = storefront_saved_menu('footer');
-$sf_taken = array();
-foreach ($sf_footer_menu['items'] ?? array() as $sf_link) {
-    $sf_taken[storefront_url_key((string) $sf_link['url'])] = true;
-}
 // $plain is the same page without friendly URLs, so "/contact" and "?page=contact" count as one.
-$sf_link_shown = static fn(string $url, string $plain = ''): bool => !isset($sf_taken[storefront_url_key($url)])
-    && ($plain === '' || !isset($sf_taken[storefront_url_key($plain)]));
+$sf_link_shown = static fn(string $url, string $plain = ''): bool => !storefront_menu_has('footer', $url, $plain);
 $sf_contact_plain = osc_base_url() . 'index.php?page=contact';
 osc_reset_static_pages();
 ob_start();

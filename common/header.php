@@ -94,14 +94,17 @@
                         </div>
                     </div>
                 <?php } else { ?>
-                    <a class="sf-nav__link sf-nav__login" href="<?php echo osc_user_login_url(); ?>"><?php _e('Log in', 'storefront'); ?></a>
-                    <?php if (osc_user_registration_enabled()) { ?>
+                    <?php // A link the saved main menu already shows is not printed again. ?>
+                    <?php if (!storefront_menu_has('main', osc_user_login_url(), osc_base_url() . 'index.php?page=login')) { ?>
+                        <a class="sf-nav__link sf-nav__login" href="<?php echo osc_user_login_url(); ?>"><?php _e('Log in', 'storefront'); ?></a>
+                    <?php } ?>
+                    <?php if (osc_user_registration_enabled() && !storefront_menu_has('main', osc_register_account_url(), osc_base_url() . 'index.php?page=register&action=register')) { ?>
                         <a class="sf-nav__link sf-nav__register" href="<?php echo osc_register_account_url(); ?>"><?php _e('Register', 'storefront'); ?></a>
                     <?php } ?>
                 <?php } ?>
             <?php } ?>
 
-            <?php if (storefront_can_post()) { ?>
+            <?php if (storefront_can_post() && !storefront_menu_has('main', osc_item_post_url_in_category(), osc_item_post_url(), osc_base_url() . 'index.php?page=item&action=item_add')) { ?>
                 <a class="sf-btn sf-btn--primary sf-nav__cta" href="<?php echo osc_item_post_url_in_category(); ?>">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
                     <?php _e('Post a listing', 'storefront'); ?>
