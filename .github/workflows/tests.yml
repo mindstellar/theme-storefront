@@ -5,6 +5,15 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    # Storefront supports both lines: 7.0 sites on PHP 8.0 and 7.1 sites on PHP 8.2.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - series: '7.0'
+            php: '8.0'
+          - series: '7.1'
+            php: '8.2'
     services:
       mariadb:
         image: mariadb:11
@@ -17,11 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # The per-language test saves through core's preferences: the newest stable 7.x release, or develop.
-      - name: Pick the Shopclass 7 version
+      # The per-language test saves through core's preferences: the newest stable release of this line, or develop.
+      - name: Pick the Shopclass version
         id: core
         run: |
-          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '{print $3}' | grep -E '^7\.[0-9]+\.[0-9]+$' | sort -V | tail -n1)"
+          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '{print $3}' | grep -E "^${{ matrix.series }}\.[0-9]+$" | sort -V | tail -n1)"
           echo "ref=${ref:-develop}" >> "$GITHUB_OUTPUT"
 
       - name: Check out Shopclass
@@ -34,7 +43,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.0'
+          php-version: ${{ matrix.php }}
           extensions: mysqli, mbstring
 
       - name: Install Shopclass dependencies
