@@ -18,7 +18,9 @@ $files = [];
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
 foreach ($it as $f) {
     $path = $f->getPathname();
-    if (substr($path, -4) === '.php' && !preg_match('#/(node_modules|tests|dist)/#', $path)) {
+    // CI checks out core into ./core; only the theme's own files are scanned.
+    if (substr($path, -4) === '.php' && !preg_match('#/(node_modules|tests|dist)/#', $path)
+        && strpos($path, $root . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR) !== 0) {
         $files[] = $path;
     }
 }
