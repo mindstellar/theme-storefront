@@ -106,7 +106,7 @@
 
             <?php if (storefront_can_post() && !storefront_menu_has('main', osc_item_post_url_in_category(), osc_item_post_url(), osc_base_url() . 'index.php?page=item&action=item_add')) { ?>
                 <a class="sf-btn sf-btn--primary sf-nav__cta" href="<?php echo osc_item_post_url_in_category(); ?>">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                    <svg class="sf-btn__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
                     <?php _e('Post a listing', 'storefront'); ?>
                 </a>
             <?php } ?>

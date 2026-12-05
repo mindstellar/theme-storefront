@@ -8,7 +8,8 @@
 /**
  * Log in, Register and Post a listing print once: a saved main menu that holds them shows them in its
  * own order and the header leaves out its copies; with no saved menu, or signed in, the header is as before.
- * The footer skips its links the saved footer menu holds. Runs the real views on stub cores.
+ * The footer skips its links the saved footer menu holds, and its post button when the menu holds the post
+ * link or the setting is off. The search sidebar button has its own translation entry. Runs the real views on stub cores.
  * Usage:  php tests/menu-links.php
  */
 
@@ -74,6 +75,31 @@ $footer = $render(['view' => 'footer', 'footer' => [$item('Contact us', 'http://
 $pin('footer: its Contact link gives way to the saved footer menu', 0, substr_count($footer, '>Contact</a>'));
 $pin('footer: the saved menu link shows', 1, substr_count($footer, '>Contact us</a>'));
 $pin('footer: no saved menu keeps Contact', 1, substr_count($render(['view' => 'footer']), '>Contact</a>'));
+
+$cta = static fn (array $case): int => substr_count($render($case + ['view' => 'footer']), 'sf-footer__cta');
+$pin('footer: the post button shows by default', 1, $cta([]));
+$pin('footer: the post button gives way to the saved footer menu', 0, $cta(['footer' => [$friendly[2]]]));
+$pin('footer: a plain post link in the menu counts too', 0, $cta(['footer' => [$plain[2]]]));
+$pin('footer: an unrelated menu keeps the button', 1, $cta(['footer' => [$friendly[1]]]));
+$pin('footer: the setting turns the button off', 0, $cta(['prefs' => ['footer_post_button' => '0']]));
+$pin('footer: the setting on keeps it', 1, $cta(['prefs' => ['footer_post_button' => '1']]));
+$pin('footer: posting off, no button', 0, $cta(['post' => false]));
+$pin('footer: the button icon carries its class', 1, substr_count($render(['view' => 'footer']), 'class="sf-btn__icon"'));
+$pin('header: the post button icon carries its class', 1, substr_count($render(['view' => 'header']), 'class="sf-btn__icon"'));
+
+// A translation set only on the "search sidebar button" context renames only that button.
+$po = file_get_contents("$root/languages/en_US/theme.po");
+$ctx = "msgctxt \"search sidebar button\"\nmsgid \"Post a listing\"\nmsgstr \"Post a listing\"";
+$pin('the catalogue has the search sidebar button entry', 1, substr_count($po, $ctx));
+$poFile = tempnam(sys_get_temp_dir(), 'sf-po');
+file_put_contents($poFile, str_replace($ctx, str_replace('msgstr "Post a listing"', 'msgstr "Sell yours"', $ctx), $po));
+$side = $render(['view' => 'search-sidebar', 'po' => $poFile]);
+preg_match('#<div class="sf-filters__promo">.*?</div>#s', $side, $box);
+$pin('search sidebar: the button reads its own entry', 1, substr_count($box[0] ?? '', '>Sell yours</a>'));
+$pin('search sidebar: the default box shows once', 1, substr_count($side, 'sf-filters__promo'));
+$pin('header: its post button keeps the shared entry', 1, substr_count($render(['view' => 'header', 'po' => $poFile]), 'Post a listing'));
+$pin('footer: its post links keep the shared entry', 0, substr_count($render(['view' => 'footer', 'po' => $poFile]), 'Sell yours'));
+unlink($poFile);
 
 if ($fail) {
     fwrite(STDERR, "FAIL\n  " . implode("\n  ", $fail) . "\n");

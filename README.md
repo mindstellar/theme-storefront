@@ -27,7 +27,7 @@ Shopclass bundles Storefront and activates it on a fresh install. To install it 
    - **Colour scheme**: Light, Dark or Auto (follow device).
    - **Home / Hero**: **Headline** and **Tagline**, plus switches for the decorative graphic, the popular-category chips and the featured listings row.
    - **Search & Location**: **Post & edit form location** (autocomplete or dropdowns; on Shopclass 7.1 and newer core's **Location field** setting takes over, a dropdowns site keeps dropdowns and an autocomplete site gets core's one box), **Search page location** (country, region and city; region and city; or autocomplete), **Search box placeholder** and **Default results view** (gallery or list).
-   - **Footer & Social**: **Footer tagline**, links for Facebook, X, Instagram, YouTube and LinkedIn, and the "Powered by Shopclass" credit.
+   - **Footer & Social**: **Footer tagline**, links for Facebook, X, Instagram, YouTube and LinkedIn, the footer post button and the "Powered by Shopclass" credit.
 3. Press **Save**. An empty text field restores its default.
 
 ## Features
@@ -41,6 +41,15 @@ Shopclass bundles Storefront and activates it on a fresh install. To install it 
 ## Customising
 
 Settings are stored as theme preferences, so they survive updates. For deeper changes, edit the design tokens at the top of `css/storefront.css` (`--color-*`, `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`) or use a child theme.
+
+### Customising with CSS
+
+Add rules in a child theme or a CSS plugin. For example:
+
+```css
+.sf-btn__icon { display: none; }    /* hides the icons inside buttons */
+.sf-footer__cta { display: none; }  /* hides the footer post button */
+```
 
 ## For developers
 

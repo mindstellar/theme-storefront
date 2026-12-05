@@ -33,6 +33,7 @@ $heroShowDecor = (osc_get_preference('hero_show_decor', 'storefront') !== '0');
 $heroShowChips = (osc_get_preference('hero_show_chips', 'storefront') !== '0');
 $homeShowFeatured = (osc_get_preference('home_show_featured', 'storefront') !== '0');
 $footerLink    = (osc_get_preference('footer_link', 'storefront') !== '0');
+$footerPostButton = (osc_get_preference('footer_post_button', 'storefront') !== '0');
 
 $palettes = array(
     'teal'   => array('label' => __('Teal', 'storefront'),   'primary' => '#12a6a0', 'secondary' => '#ff6b4a'),
@@ -217,6 +218,10 @@ if (!$hasMenus) {
         ));
     }
 }
+osc_admin_field_row('', array(
+    array('type' => 'checkbox', 'name' => 'footer_post_button', 'id' => 'footer_post_button',
+          'label' => __('Show the post button in the footer', 'storefront'), 'checked' => $footerPostButton),
+));
 osc_admin_field_row('', array(
     array('type' => 'checkbox', 'name' => 'footer_link', 'id' => 'footer_link',
           'label' => __('Show "Powered by Shopclass" credit', 'storefront'), 'checked' => $footerLink),

@@ -83,9 +83,9 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
         </div>
         <?php if ($sf_card_owner) { ?>
         <div class="sf-card__actions">
-            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_item_url(); ?>"><?php echo storefront_icon('eye', 14); ?><span><?php _e('View', 'storefront'); ?></span></a>
-            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_esc_html(osc_item_edit_url()); ?>"><?php echo storefront_icon('edit', 14); ?><span><?php _e('Edit', 'storefront'); ?></span></a>
-            <a class="sf-btn sf-btn--ghost sf-btn--sm sf-card__delete" rel="nofollow" href="<?php echo osc_esc_html(osc_item_delete_url()); ?>" data-confirm="<?php echo osc_esc_html(sprintf(__('Delete “%s”? This cannot be undone.', 'storefront'), osc_item_title())); ?>" data-confirm-title="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>" data-confirm-ok="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>"><?php echo storefront_icon('trash', 14); ?><span><?php _e('Delete', 'storefront'); ?></span></a>
+            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_item_url(); ?>"><?php echo storefront_icon('eye', 14, 'sf-btn__icon'); ?><span><?php _e('View', 'storefront'); ?></span></a>
+            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_esc_html(osc_item_edit_url()); ?>"><?php echo storefront_icon('edit', 14, 'sf-btn__icon'); ?><span><?php _e('Edit', 'storefront'); ?></span></a>
+            <a class="sf-btn sf-btn--ghost sf-btn--sm sf-card__delete" rel="nofollow" href="<?php echo osc_esc_html(osc_item_delete_url()); ?>" data-confirm="<?php echo osc_esc_html(sprintf(__('Delete “%s”? This cannot be undone.', 'storefront'), osc_item_title())); ?>" data-confirm-title="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>" data-confirm-ok="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>"><?php echo storefront_icon('trash', 14, 'sf-btn__icon'); ?><span><?php _e('Delete', 'storefront'); ?></span></a>
         </div>
         <?php } ?>
     </li>

@@ -124,7 +124,7 @@ $sf_titles = array(
         <?php $sf_profile_url = (string) osc_user_public_profile_url(osc_logged_user_id()); ?>
         <?php if ($sf_profile_url !== '') { ?>
         <a class="sf-btn sf-btn--secondary" href="<?php echo osc_esc_html($sf_profile_url); ?>">
-            <?php echo storefront_icon('globe', 15); ?><span><?php _e('Public profile', 'storefront'); ?></span>
+            <?php echo storefront_icon('globe', 15, 'sf-btn__icon'); ?><span><?php _e('Public profile', 'storefront'); ?></span>
         </a>
         <?php } ?>
     </div>

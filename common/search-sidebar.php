@@ -71,7 +71,7 @@ $sf_render_region_city_selects = function ($sf_country_code) use ($sf_region_par
         <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_esc_html(osc_search_show_all_url()); ?>"><?php _e('Reset', 'storefront'); ?></a>
         <button type="button" class="sf-btn sf-btn--icon-only sf-filters__close" data-offcanvas-close
                 aria-label="<?php echo osc_esc_html(__('Close filters', 'storefront')); ?>">
-            <?php echo storefront_icon('x', 18); ?>
+            <?php echo storefront_icon('x', 18, 'sf-btn__icon'); ?>
         </button>
     </div>
 
@@ -98,7 +98,7 @@ $sf_render_region_city_selects = function ($sf_country_code) use ($sf_region_par
                        placeholder="<?php echo osc_esc_html(storefront_text_setting('keyword_placeholder', __('What are you looking for?', 'storefront'))); ?>" />
                 <button class="sf-btn sf-btn--primary sf-btn--icon-only" type="submit"
                         aria-label="<?php echo osc_esc_html(__('Search', 'storefront')); ?>">
-                    <?php echo storefront_icon('search', 16); ?>
+                    <?php echo storefront_icon('search', 16, 'sf-btn__icon'); ?>
                 </button>
             </div>
         </div>
@@ -274,7 +274,7 @@ $sf_render_region_city_selects = function ($sf_country_code) use ($sf_region_par
     <div class="sf-filters__promo">
         <h3><?php _e('Selling something?', 'storefront'); ?></h3>
         <p><?php echo storefront_posting_is_free() ? osc_esc_html(__('Post a free listing in under two minutes.', 'storefront')) : osc_esc_html(__('Post a listing in under two minutes.', 'storefront')); ?></p>
-        <a class="sf-btn sf-btn--primary sf-btn--block" href="<?php echo osc_item_post_url_in_category(); ?>"><?php _e('Post a listing', 'storefront'); ?></a>
+        <a class="sf-btn sf-btn--primary sf-btn--block" href="<?php echo osc_item_post_url_in_category(); ?>"><?php echo osc_esc_html(_x('Post a listing', 'search sidebar button', 'storefront')); ?></a>
     </div>
     <?php } ?>
 </aside>

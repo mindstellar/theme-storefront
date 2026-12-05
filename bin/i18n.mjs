@@ -12,8 +12,8 @@
  *                               what core actually loads (into the 'storefront' domain,
  *                               matching the theme folder name), so it ships in releases.
  *
- * Strings are the first argument of __()/_e() and the first two of _n() (singular,
- * plural), domain 'storefront'. The default en_US catalogue is the identity map
+ * Strings are the first argument of __()/_e(), the first two of _n() (singular,
+ * plural) and of _x()/_ex() (string, context), domain 'storefront'. The default en_US catalogue is the identity map
  * (msgstr = msgid) — real English is the source — so it doubles as the base other
  * locales copy and translate.
  *
@@ -69,6 +69,7 @@ function extract() {
     const q = (s = 2) => `(['"])((?:\\\\.|(?!\\${s}).)*)\\${s}`;
     const single = new RegExp(`(?<![\\w$>])(?:__|_e)\\s*\\(\\s*${q(1)}`, 'gs');
     const plural = new RegExp(`(?<![\\w$>])_n\\s*\\(\\s*${q(1)}\\s*,\\s*${q(3)}`, 'gs');
+    const context = new RegExp(`(?<![\\w$>])_e?x\\s*\\(\\s*${q(1)}\\s*,\\s*${q(3)}`, 'gs');
 
     const entries = new Map();
     const add = (key, data, ref) => {
@@ -84,6 +85,12 @@ function extract() {
             const msgidPlural = phpUnescape(m[3], m[4]);
             if (msgid === '') continue;
             add(msgid + '\u0000' + msgidPlural, { msgid, msgidPlural }, `${rel}:${lineAt(text, m.index)}`);
+        }
+        for (const m of text.matchAll(context)) {
+            const msgid = phpUnescape(m[1], m[2]);
+            const msgctxt = phpUnescape(m[3], m[4]);
+            if (msgid === '') continue;
+            add(msgctxt + '\u0004' + msgid, { msgid, msgctxt }, `${rel}:${lineAt(text, m.index)}`);
         }
         for (const m of text.matchAll(single)) {
             const msgid = phpUnescape(m[1], m[2]);
@@ -106,7 +113,10 @@ function table(entries, headers, fill) {
             comments: { reference: [...e.refs].sort().join('\n') },
         };
         if (e.msgidPlural !== undefined) node.msgid_plural = e.msgidPlural;
-        translations[''][e.msgid] = node;
+        const ctx = e.msgctxt ?? '';
+        if (ctx !== '') node.msgctxt = ctx;
+        translations[ctx] ??= {};
+        translations[ctx][e.msgid] = node;
     }
     return { charset: 'UTF-8', headers, translations };
 }

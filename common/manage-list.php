@@ -22,7 +22,7 @@ $sf_action = static function (array $action, string $class, string $icon = '') u
         : '';
     // Icon buttons keep their label for phones only; a text button always shows it.
     $inner = $icon !== ''
-        ? storefront_icon($icon, 16) . '<span class="sf-manage__actlabel">' . osc_esc_html($label) . '</span>'
+        ? storefront_icon($icon, 16, 'sf-btn__icon') . '<span class="sf-manage__actlabel">' . osc_esc_html($label) . '</span>'
         : '<span>' . osc_esc_html($label) . '</span>';
     $aria  = ' aria-label="' . osc_esc_html($label) . '" title="' . osc_esc_html($label) . '"';
 
@@ -129,7 +129,7 @@ $sf_action = static function (array $action, string $class, string $icon = '') u
         </span>
         <span class="sf-manage__views"><?php echo storefront_icon('eye', 14); ?><?php echo (int) osc_item_views(); ?><span class="sf-sr-only"> <?php _e('views', 'storefront'); ?></span></span>
         <span class="sf-manage__actions">
-            <a class="sf-btn sf-btn--ghost sf-btn--icon-only" href="<?php echo osc_esc_html(osc_item_url()); ?>" aria-label="<?php echo osc_esc_html(__('View listing', 'storefront')); ?>" title="<?php echo osc_esc_html(__('View', 'storefront')); ?>"><?php echo storefront_icon('eye', 16); ?><span class="sf-manage__actlabel"><?php _e('View', 'storefront'); ?></span></a>
+            <a class="sf-btn sf-btn--ghost sf-btn--icon-only" href="<?php echo osc_esc_html(osc_item_url()); ?>" aria-label="<?php echo osc_esc_html(__('View listing', 'storefront')); ?>" title="<?php echo osc_esc_html(__('View', 'storefront')); ?>"><?php echo storefront_icon('eye', 16, 'sf-btn__icon'); ?><span class="sf-manage__actlabel"><?php _e('View', 'storefront'); ?></span></a>
             <?php foreach ($sf_actions as $sf_key => $sf_act) {
                 if (!is_array($sf_act) || !isset($sf_act['label'], $sf_act['url']) || ($sf_act['group'] ?? '') === 'promote') {
                     continue;

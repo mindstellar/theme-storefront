@@ -6,9 +6,10 @@
  */
 
 /**
- * Loads functions.php on stub core functions, renders common/header.php or common/footer.php and prints the page.
+ * Loads functions.php on stub core functions, renders common/header.php, common/footer.php or
+ * common/search-sidebar.php and prints the page.
  * Usage: php tests/lib/menu-links-run.php '<json>'  with keys view, main, footer (saved menu items or null),
- * friendly, logged, register, post.
+ * friendly, logged, register, post, prefs (theme settings), po (a catalogue read through core's gettext).
  */
 
 namespace mindstellar\menu {
@@ -32,9 +33,24 @@ namespace mindstellar\menu {
 }
 
 namespace {
+    final class Params
+    {
+        public static function getParam($key)
+        {
+            return '';
+        }
+    }
+    final class Search
+    {
+        public static function getAllowedTypesForSorting()
+        {
+            return array('' => 'desc');
+        }
+    }
+
     $sf_case = (array) json_decode((string) ($argv[1] ?? '{}'), true) + array(
         'view' => 'header', 'main' => null, 'footer' => null, 'friendly' => true,
-        'logged' => false, 'register' => true, 'post' => true,
+        'logged' => false, 'register' => true, 'post' => true, 'prefs' => array(), 'po' => null,
     );
     define('OC_ADMIN', false);
 
@@ -108,15 +124,45 @@ namespace {
     }
     function osc_get_preference($key, $section = 'osclass')
     {
-        return '';
+        return $section === 'storefront' ? (string) ($GLOBALS['sf_case']['prefs'][$key] ?? '') : '';
+    }
+    function osc_get_regions($country = '')
+    {
+        return array();
+    }
+    function osc_search_user()
+    {
+        return array();
+    }
+    function storefront_countries()
+    {
+        return array();
+    }
+    function storefront_search_category()
+    {
+        return array('id' => 0, 'name' => '');
+    }
+    function storefront_posting_is_free(): bool
+    {
+        return true;
+    }
+    $sf_gt = null;
+    if ($sf_case['po'] !== null) {
+        require rtrim((string) (getenv('SHOPCLASS_CORE') ?: dirname(__DIR__, 3) . '/shopclass'), '/') . '/oc-includes/vendor/autoload.php';
+        $sf_gt = new \Gettext\Translator();
+        $sf_gt->loadTranslations(\Gettext\Translations::fromPoFile($sf_case['po'])->setDomain('storefront'));
     }
     function __($text, $domain = '')
     {
-        return $text;
+        return $GLOBALS['sf_gt'] ? $GLOBALS['sf_gt']->dgettext($domain, $text) : $text;
+    }
+    function _x($text, $context, $domain = '')
+    {
+        return $GLOBALS['sf_gt'] ? $GLOBALS['sf_gt']->dpgettext($domain, $context, $text) : $text;
     }
     function _e($text, $domain = '')
     {
-        echo $text;
+        echo __($text, $domain);
     }
     function storefront_body_class(): void
     {
@@ -141,6 +187,10 @@ namespace {
         'osc_user_dashboard_url', 'osc_user_list_items_url', 'osc_user_alerts_url', 'osc_user_profile_url',
         'osc_user_logout_url', 'osc_user_avatar_url', 'osc_locale_text_direction', 'osc_admin_menu_appearance', 'osc_admin_render_theme_url', 'osc_language',
         'osc_remove_hook', 'osc_set_preference', 'osc_reset_preferences', 'osc_delete_preference',
+        'osc_search_city', 'osc_search_region', 'osc_search_pattern', 'osc_search_price_min', 'osc_search_price_max',
+        'osc_search_has_pic', 'osc_search_order', 'osc_search_order_type', 'osc_search_show_as',
+        'osc_search_category_id', 'osc_price_enabled_at_items', 'osc_images_enabled_at_items', 'osc_alert_form',
+        'osc_geo_search_enabled', 'storefront_subcategories',
     ) as $fn) {
         if (!function_exists($fn)) {
             eval('function ' . $fn . '(...$args) { return ""; }');

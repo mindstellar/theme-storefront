@@ -36,6 +36,7 @@ while (osc_has_static_pages()) {
 $sf_pages = trim(ob_get_clean());
 // The header's gate, so the footer never shows a "Post" button the header withholds.
 $sf_can_post = storefront_can_post();
+$sf_post_in_menu = storefront_menu_has('footer', osc_item_post_url_in_category(), osc_item_post_url(), osc_base_url() . 'index.php?page=item&action=item_add');
 ?>
 <footer class="sf-footer">
     <div class="sf-container sf-footer__grid">
@@ -52,9 +53,9 @@ $sf_can_post = storefront_can_post();
                     _e('Buy and sell locally — real listings, real people, near you.', 'storefront');
                 } ?>
             </p>
-            <?php if ($sf_can_post) { ?>
+            <?php if ($sf_can_post && !$sf_post_in_menu && storefront_setting('footer_post_button', '1') !== '0') { ?>
                 <a class="sf-btn sf-btn--primary sf-footer__cta" href="<?php echo osc_item_post_url_in_category(); ?>">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                    <svg class="sf-btn__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
                     <?php _e('Post a listing', 'storefront'); ?>
                 </a>
             <?php } ?>
@@ -91,7 +92,7 @@ $sf_can_post = storefront_can_post();
             <?php if ($sf_link_shown(osc_search_show_all_url())) { ?>
                 <a href="<?php echo osc_search_show_all_url(); ?>"><?php _e('Browse listings', 'storefront'); ?></a>
             <?php } ?>
-            <?php if ($sf_can_post && $sf_link_shown(osc_item_post_url_in_category())) { ?>
+            <?php if ($sf_can_post && !$sf_post_in_menu) { ?>
                 <a href="<?php echo osc_item_post_url_in_category(); ?>"><?php _e('Post a listing', 'storefront'); ?></a>
             <?php } ?>
             <?php if ($sf_link_shown(osc_contact_url(), $sf_contact_plain)) { ?>

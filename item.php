@@ -34,7 +34,7 @@ $sf_price_state = storefront_price_state();
 // Inline icon set (feather-style, one consistent stroke). Drawn SVG, never glyphs.
 // The map lives in storefront_icon() (functions.php) so partials share it; this
 // page-local alias keeps the terse $sf_icon(...) call sites below.
-$sf_icon = static fn ($name, $size = 16) => storefront_icon($name, $size);
+$sf_icon = static fn ($name, $size = 16, $class = '') => storefront_icon($name, $size, $class);
 
 // Gather photos once (head/beacon may also walk the resource list, so leave the
 // pointer where it started).
@@ -203,12 +203,12 @@ $sf_next = storefront_adjacent_item_url('next');
         <div class="sf-detail__actions">
             <?php if (!$sf_unpaid) { ?>
             <button type="button" class="sf-btn sf-btn--ghost" data-dialog-open="sf-dialog-share">
-                <?php echo $sf_icon('share'); ?><?php _e('Share', 'storefront'); ?>
+                <?php echo $sf_icon('share', 16, 'sf-btn__icon'); ?><?php _e('Share', 'storefront'); ?>
             </button>
             <?php } ?>
             <?php if (!$sf_is_owner) { ?>
             <button type="button" class="sf-btn sf-btn--ghost" data-dialog-open="sf-dialog-report">
-                <?php echo $sf_icon('flag'); ?><?php _e('Report', 'storefront'); ?>
+                <?php echo $sf_icon('flag', 16, 'sf-btn__icon'); ?><?php _e('Report', 'storefront'); ?>
             </button>
             <?php } ?>
         </div>
@@ -220,14 +220,14 @@ $sf_next = storefront_adjacent_item_url('next');
             <p class="sf-detail__owner-label"><?php _e('This is your listing.', 'storefront'); ?></p>
             <div class="sf-detail__owner-actions">
                 <?php if ($sf_pay_url !== '') { ?>
-                <a class="sf-btn sf-btn--primary" href="<?php echo osc_esc_html($sf_pay_url); ?>"><?php echo $sf_icon('credit-card'); ?><?php _e('Pay to publish', 'storefront'); ?></a>
+                <a class="sf-btn sf-btn--primary" href="<?php echo osc_esc_html($sf_pay_url); ?>"><?php echo $sf_icon('credit-card', 16, 'sf-btn__icon'); ?><?php _e('Pay to publish', 'storefront'); ?></a>
                 <?php } ?>
-                <a class="sf-btn sf-btn--ghost" href="<?php echo osc_item_edit_url(); ?>"><?php echo $sf_icon('edit'); ?><?php _e('Edit', 'storefront'); ?></a>
+                <a class="sf-btn sf-btn--ghost" href="<?php echo osc_item_edit_url(); ?>"><?php echo $sf_icon('edit', 16, 'sf-btn__icon'); ?><?php _e('Edit', 'storefront'); ?></a>
                 <a class="sf-btn sf-btn--ghost" rel="nofollow" href="<?php echo osc_item_delete_url(); ?>"
                    data-confirm="<?php echo osc_esc_html(sprintf(__('Delete “%s”? This cannot be undone.', 'storefront'), osc_item_title())); ?>"
                    data-confirm-title="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>"
                    data-confirm-ok="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>">
-                    <?php echo $sf_icon('trash'); ?><?php _e('Delete', 'storefront'); ?>
+                    <?php echo $sf_icon('trash', 16, 'sf-btn__icon'); ?><?php _e('Delete', 'storefront'); ?>
                 </a>
             </div>
         </div>
@@ -246,7 +246,7 @@ $sf_next = storefront_adjacent_item_url('next');
                     <input type="hidden" name="id" value="<?php echo (int) $sf_item_id; ?>" />
                     <input type="hidden" name="admin_action" value="<?php echo osc_esc_html($action); ?>" />
                     <button type="submit" class="sf-btn <?php echo $danger ? 'sf-btn--danger' : 'sf-btn--ghost'; ?>">
-                        <?php echo $sf_icon($icon, 15); ?><?php echo osc_esc_html($label); ?>
+                        <?php echo $sf_icon($icon, 15, 'sf-btn__icon'); ?><?php echo osc_esc_html($label); ?>
                     </button>
                 </form>
                 <?php
@@ -331,11 +331,11 @@ $sf_next = storefront_adjacent_item_url('next');
                     <a class="sf-btn sf-btn--ghost" href="<?php echo osc_register_account_url(); ?>"><?php _e('Create a free account', 'storefront'); ?></a>
                 <?php } else { ?>
                     <button type="button" class="sf-btn sf-btn--primary" data-dialog-open="sf-dialog-contact">
-                        <?php echo $sf_icon('mail'); ?><?php _e('Message seller', 'storefront'); ?>
+                        <?php echo $sf_icon('mail', 16, 'sf-btn__icon'); ?><?php _e('Message seller', 'storefront'); ?>
                     </button>
                     <?php if ($sf_phone !== '') { ?>
                     <details class="sf-phone">
-                        <summary class="sf-btn sf-btn--ghost"><?php echo $sf_icon('phone'); ?><?php _e('Show phone number', 'storefront'); ?></summary>
+                        <summary class="sf-btn sf-btn--ghost"><?php echo $sf_icon('phone', 16, 'sf-btn__icon'); ?><?php _e('Show phone number', 'storefront'); ?></summary>
                         <a class="sf-phone__num" href="tel:<?php echo osc_esc_html(preg_replace('/[^0-9+]/', '', $sf_phone)); ?>"><?php echo osc_esc_html($sf_phone); ?></a>
                     </details>
                     <?php } ?>
@@ -557,7 +557,7 @@ $sf_next = storefront_adjacent_item_url('next');
         <span class="sf-buybar__title"><?php echo osc_esc_html(osc_item_title()); ?></span>
     </div>
     <button type="button" class="sf-btn sf-btn--primary" data-dialog-open="sf-dialog-contact">
-        <?php echo $sf_icon('mail'); ?><span><?php _e('Message seller', 'storefront'); ?></span>
+        <?php echo $sf_icon('mail', 16, 'sf-btn__icon'); ?><span><?php _e('Message seller', 'storefront'); ?></span>
     </button>
 </div>
 <?php } ?>
@@ -592,7 +592,7 @@ $sf_next = storefront_adjacent_item_url('next');
             <button type="button" class="sf-btn sf-btn--primary" data-share-copy
                     data-copied="<?php echo osc_esc_html(__('Link copied to clipboard.', 'storefront')); ?>"
                     data-select="<?php echo osc_esc_html(__('Link selected — press Ctrl+C to copy.', 'storefront')); ?>">
-                <?php echo $sf_icon('copy'); ?><?php _e('Copy', 'storefront'); ?>
+                <?php echo $sf_icon('copy', 16, 'sf-btn__icon'); ?><?php _e('Copy', 'storefront'); ?>
             </button>
         </div>
         <p class="sf-share__status" role="status" data-share-status></p>
@@ -600,7 +600,7 @@ $sf_next = storefront_adjacent_item_url('next');
         <button type="button" class="sf-btn sf-btn--primary sf-btn--block" data-share-native hidden
                 data-share-title="<?php echo osc_esc_html(osc_item_title()); ?>"
                 data-share-url="<?php echo osc_esc_html(osc_item_url()); ?>">
-            <?php echo $sf_icon('share'); ?><?php _e('Share…', 'storefront'); ?>
+            <?php echo $sf_icon('share', 16, 'sf-btn__icon'); ?><?php _e('Share…', 'storefront'); ?>
         </button>
 
         <?php // The device share sheet (above, mobile) covers everything else; keep just
@@ -638,7 +638,7 @@ $sf_next = storefront_adjacent_item_url('next');
     <?php } ?>
     <div class="sf-lightbox__bar">
         <?php if (count($sf_photos) > 1) { ?><span class="sf-lightbox__count" data-lightbox-count aria-live="polite"></span><?php } ?>
-        <a class="sf-lightbox__dl sf-btn sf-btn--ghost" data-lightbox-dl target="_blank" rel="noopener" href="#"><?php echo $sf_icon('download'); ?><?php _e('Download', 'storefront'); ?></a>
+        <a class="sf-lightbox__dl sf-btn sf-btn--ghost" data-lightbox-dl target="_blank" rel="noopener" href="#"><?php echo $sf_icon('download', 16, 'sf-btn__icon'); ?><?php _e('Download', 'storefront'); ?></a>
     </div>
 </dialog>
 <script type="application/json" id="sf-gallery-data"><?php

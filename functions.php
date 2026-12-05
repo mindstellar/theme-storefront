@@ -546,7 +546,7 @@ if (!function_exists('storefront_location_line')) {
  * reach of a page-local closure — can render the same icons.
  */
 if (!function_exists('storefront_icon')) {
-    function storefront_icon($name, $size = 16)
+    function storefront_icon($name, $size = 16, $class = '')
     {
         $p = array(
             'share'         => '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>',
@@ -589,7 +589,9 @@ if (!function_exists('storefront_icon')) {
         );
         $d = isset($p[$name]) ? $p[$name] : '';
 
-        return '<svg width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
+        $cls = $class !== '' ? ' class="' . osc_esc_html($class) . '"' : '';
+
+        return '<svg' . $cls . ' width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
     }
 }
 
@@ -1173,6 +1175,7 @@ if (!function_exists('storefront_admin_actions')) {
                     $set('social_youtube');
                     $set('social_linkedin');
                 }
+                $setCheckbox('footer_post_button');
                 $setCheckbox('footer_link');
 
                 osc_reset_preferences();
