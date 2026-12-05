@@ -35,7 +35,7 @@ Shopclass bundles Storefront and activates it on a fresh install. To install it 
 - Every palette and scheme pair meets WCAG 2.1 AA contrast.
 - Right-to-left locales switch the layout by themselves.
 - Featured listings on the home page, related listings and custom fields on the item page.
-- Widget zones: `header`, `footer` and `item_sidebar`.
+- Widget zones: `header`, `footer`, `item_sidebar` and `search_sidebar`. A widget in `search_sidebar` replaces the "Selling something?" box on the search page.
 - Core draws the account, sign-in, profile, contact and credits pages inside Storefront's header and footer. The theme styles them through hooks in `inc/core-pages.php`.
 
 ## Customising

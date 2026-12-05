@@ -369,7 +369,7 @@ img { display: block; max-width: 100%; height: auto; }
     border-radius: var(--radius-md);
     transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .05s ease;
 }
-.btn svg, .sf-btn svg { display: block; }
+:where(.btn, .sf-btn) svg { display: block; }
 .btn:hover, .sf-btn:hover { text-decoration: none; }
 .btn:active, .sf-btn:active { transform: translateY(1px); }
 .btn:disabled, .sf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -1179,6 +1179,8 @@ body.sf-list .sf-card__desc {
 }
 .sf-filters__promo h3 { font-size: 14px; margin: 0 0 4px; color: var(--color-accent-900); }
 .sf-filters__promo p { font-size: 12px; margin: 0 0 var(--space-2); color: var(--color-accent-800); }
+.sf-filters__widgets { margin-top: var(--space-4); }
+.sf-filters__widgets > .sf-filters__promo:first-child { margin-top: 0; }
 
 /* Active-filter chips (on the results head) */
 .sf-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-4); padding: 0; }

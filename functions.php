@@ -1231,6 +1231,10 @@ osc_add_theme_support('widget_locations', array(
         'label'       => __('Footer', 'storefront'),
         'description' => __('Above the copyright line, on every page', 'storefront'),
     ),
+    'search_sidebar' => array(
+        'label'       => __('Search sidebar', 'storefront'),
+        'description' => __('Below the filters on the search page', 'storefront'),
+    ),
     'item_sidebar'   => array(
         'label'       => __('Listing sidebar', 'storefront'),
         'description' => __('Beside a listing', 'storefront'),

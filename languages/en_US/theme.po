@@ -80,7 +80,7 @@ msgstr "Above the copyright line, on every page"
 msgid "Account"
 msgstr "Account"
 
-#: functions.php:1239
+#: functions.php:1243
 msgid "Account dashboard"
 msgstr "Account dashboard"
 
@@ -195,6 +195,10 @@ msgid "Back to top"
 msgstr "Back to top"
 
 #: functions.php:1236
+msgid "Below the filters on the search page"
+msgstr "Below the filters on the search page"
+
+#: functions.php:1240
 msgid "Beside a listing"
 msgstr "Beside a listing"
 
@@ -217,7 +221,7 @@ msgid "Brand tagline shown in the footer. Leave empty to use the default."
 msgstr "Brand tagline shown in the footer. Leave empty to use the default."
 
 #: common/header.php:34
-#: functions.php:1293
+#: functions.php:1297
 #: search.php:25
 msgid "Browse"
 msgstr "Browse"
@@ -454,7 +458,7 @@ msgstr "Duplicated listing"
 msgid "E-mail"
 msgstr "E-mail"
 
-#: functions.php:1300
+#: functions.php:1304
 msgid ""
 "Each link shows as an icon picked from its address, such as TikTok or "
 "Facebook; other sites get a plain link icon."
@@ -488,7 +492,7 @@ msgid "Expired"
 msgstr "Expired"
 
 #: admin/settings.php:205
-#: functions.php:1443
+#: functions.php:1447
 msgid "Facebook"
 msgstr "Facebook"
 
@@ -548,7 +552,7 @@ msgid "Flagged"
 msgstr "Flagged"
 
 #: functions.php:1231
-#: functions.php:1296
+#: functions.php:1300
 msgid "Footer"
 msgstr "Footer"
 
@@ -573,7 +577,7 @@ msgstr "Free to post"
 msgid "From %s"
 msgstr "From %s"
 
-#: functions.php:1273
+#: functions.php:1277
 msgid "Full width"
 msgstr "Full width"
 
@@ -594,7 +598,7 @@ msgstr "Get an email alert"
 msgid "Grid view"
 msgstr "Grid view"
 
-#: functions.php:1291
+#: functions.php:1295
 msgid "Header"
 msgstr "Header"
 
@@ -603,7 +607,7 @@ msgid "Headline"
 msgstr "Headline"
 
 #: common/header.php:35
-#: functions.php:1294
+#: functions.php:1298
 msgid "Help"
 msgstr "Help"
 
@@ -613,7 +617,7 @@ msgstr "Highlighted"
 
 #: common/head-seo.php:130
 #: common/header.php:33
-#: functions.php:1292
+#: functions.php:1296
 #: item.php:122
 #: search.php:25
 msgid "Home"
@@ -659,7 +663,7 @@ msgid "Individual"
 msgstr "Individual"
 
 #: admin/settings.php:207
-#: functions.php:1445
+#: functions.php:1449
 msgid "Instagram"
 msgstr "Instagram"
 
@@ -704,7 +708,7 @@ msgid "Link selected — press Ctrl+C to copy."
 msgstr "Link selected — press Ctrl+C to copy."
 
 #: admin/settings.php:209
-#: functions.php:1447
+#: functions.php:1451
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
@@ -760,7 +764,7 @@ msgstr "Listing location"
 msgid "Listing navigation"
 msgstr "Listing navigation"
 
-#: functions.php:1235
+#: functions.php:1239
 msgid "Listing sidebar"
 msgstr "Listing sidebar"
 
@@ -935,7 +939,7 @@ msgstr "Not spam"
 msgid "Offensive content"
 msgstr "Offensive content"
 
-#: functions.php:1240
+#: functions.php:1244
 msgid "On the signed-in user's dashboard"
 msgstr "On the signed-in user's dashboard"
 
@@ -1008,7 +1012,7 @@ msgstr "Post & edit form location"
 msgid "Post a free listing"
 msgstr "Post a free listing"
 
-#: common/search-sidebar.php:276
+#: common/search-sidebar.php:283
 msgid "Post a free listing in under two minutes."
 msgstr "Post a free listing in under two minutes."
 
@@ -1020,7 +1024,7 @@ msgstr "Post a free listing in under two minutes."
 msgid "Post a listing"
 msgstr "Post a listing"
 
-#: common/search-sidebar.php:276
+#: common/search-sidebar.php:283
 msgid "Post a listing in under two minutes."
 msgstr "Post a listing in under two minutes."
 
@@ -1184,6 +1188,10 @@ msgstr "Search page location"
 msgid "Search results"
 msgstr "Search results"
 
+#: functions.php:1235
+msgid "Search sidebar"
+msgstr "Search sidebar"
+
 #: main.php:140
 msgid "See all"
 msgstr "See all"
@@ -1204,7 +1212,7 @@ msgstr "Seller"
 msgid "Sellers reply faster when they know what you want to ask."
 msgstr "Sellers reply faster when they know what you want to ask."
 
-#: common/search-sidebar.php:275
+#: common/search-sidebar.php:282
 msgid "Selling something?"
 msgstr "Selling something?"
 
@@ -1293,8 +1301,8 @@ msgstr "Skip to content"
 msgid "Social"
 msgstr "Social"
 
-#: functions.php:1298
-#: functions.php:1345
+#: functions.php:1302
+#: functions.php:1349
 msgid "Social icons"
 msgstr "Social icons"
 
@@ -1419,7 +1427,7 @@ msgstr "The logo has been removed."
 msgid "The logo has been uploaded correctly."
 msgstr "The logo has been uploaded correctly."
 
-#: functions.php:1274
+#: functions.php:1278
 msgid "The page uses the whole width of the content area."
 msgstr "The page uses the whole width of the content area."
 
@@ -1471,7 +1479,7 @@ msgstr "This listing is not active yet."
 msgid "This page couldn't be found."
 msgstr "This page couldn't be found."
 
-#: functions.php:1448
+#: functions.php:1452
 msgid "TikTok"
 msgstr "TikTok"
 
@@ -1483,7 +1491,7 @@ msgstr "Title"
 msgid "Try widening your filters or clearing the search."
 msgstr "Try widening your filters or clearing the search."
 
-#: functions.php:1444
+#: functions.php:1448
 msgid "Twitter / X"
 msgstr "Twitter / X"
 
@@ -1664,11 +1672,11 @@ msgid "Your recent orders"
 msgstr "Your recent orders"
 
 #: admin/settings.php:208
-#: functions.php:1446
+#: functions.php:1450
 msgid "YouTube"
 msgstr "YouTube"
 
-#: common/search-sidebar.php:277
+#: common/search-sidebar.php:284
 msgctxt "search sidebar button"
 msgid "Post a listing"
 msgstr "Post a listing"

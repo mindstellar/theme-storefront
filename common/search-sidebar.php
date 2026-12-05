@@ -270,7 +270,14 @@ $sf_render_region_city_selects = function ($sf_country_code) use ($sf_region_par
     }
     ?>
 
-    <?php if (storefront_can_post()) { ?>
+    <?php
+    // Buffered so the default post box stays when the location has no widgets.
+    ob_start();
+    osc_show_widgets('search_sidebar');
+    $sf_side_widgets = trim(ob_get_clean());
+    if ($sf_side_widgets !== '') { ?>
+    <div class="sf-filters__widgets"><?php echo $sf_side_widgets; ?></div>
+    <?php } elseif (storefront_can_post()) { ?>
     <div class="sf-filters__promo">
         <h3><?php _e('Selling something?', 'storefront'); ?></h3>
         <p><?php echo storefront_posting_is_free() ? osc_esc_html(__('Post a free listing in under two minutes.', 'storefront')) : osc_esc_html(__('Post a listing in under two minutes.', 'storefront')); ?></p>

@@ -9,7 +9,8 @@
  * Log in, Register and Post a listing print once: a saved main menu that holds them shows them in its
  * own order and the header leaves out its copies; with no saved menu, or signed in, the header is as before.
  * The footer skips its links the saved footer menu holds, and its post button when the menu holds the post
- * link or the setting is off. The search sidebar button has its own translation entry. Runs the real views on stub cores.
+ * link or the setting is off. The search sidebar button has its own translation entry, and
+ * a search_sidebar widget replaces the post box. Runs the real views on stub cores.
  * Usage:  php tests/menu-links.php
  */
 
@@ -100,6 +101,13 @@ $pin('search sidebar: the default box shows once', 1, substr_count($side, 'sf-fi
 $pin('header: its post button keeps the shared entry', 1, substr_count($render(['view' => 'header', 'po' => $poFile]), 'Post a listing'));
 $pin('footer: its post links keep the shared entry', 0, substr_count($render(['view' => 'footer', 'po' => $poFile]), 'Sell yours'));
 unlink($poFile);
+
+$box = static fn (string $html): int => substr_count($html, 'sf-filters__promo');
+$withWidget = $render(['view' => 'search-sidebar', 'widgets' => ['search_sidebar' => '<div class="my-widget">Not listed?</div>']]);
+$pin('search sidebar: a widget replaces the default box', 0, $box($withWidget));
+$pin('search sidebar: the widget prints once', 1, substr_count($withWidget, '<div class="my-widget">Not listed?</div>'));
+$pin('search sidebar: an empty location keeps the default box', 1, $box($render(['view' => 'search-sidebar', 'widgets' => ['search_sidebar' => "  \n "]])));
+$pin('search sidebar: a footer widget does not replace the box', 1, $box($render(['view' => 'search-sidebar', 'widgets' => ['footer' => '<p>x</p>']])));
 
 if ($fail) {
     fwrite(STDERR, "FAIL\n  " . implode("\n  ", $fail) . "\n");

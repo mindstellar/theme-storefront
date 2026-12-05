@@ -9,7 +9,8 @@
  * Loads functions.php on stub core functions, renders common/header.php, common/footer.php or
  * common/search-sidebar.php and prints the page.
  * Usage: php tests/lib/menu-links-run.php '<json>'  with keys view, main, footer (saved menu items or null),
- * friendly, logged, register, post, prefs (theme settings), po (a catalogue read through core's gettext).
+ * friendly, logged, register, post, prefs (theme settings), po (a catalogue read through core's gettext),
+ * widgets (HTML per widget location).
  */
 
 namespace mindstellar\menu {
@@ -50,7 +51,7 @@ namespace {
 
     $sf_case = (array) json_decode((string) ($argv[1] ?? '{}'), true) + array(
         'view' => 'header', 'main' => null, 'footer' => null, 'friendly' => true,
-        'logged' => false, 'register' => true, 'post' => true, 'prefs' => array(), 'po' => null,
+        'logged' => false, 'register' => true, 'post' => true, 'prefs' => array(), 'po' => null, 'widgets' => array(),
     );
     define('OC_ADMIN', false);
 
@@ -130,6 +131,10 @@ namespace {
     {
         return array();
     }
+    function osc_show_widgets($location)
+    {
+        echo $GLOBALS['sf_case']['widgets'][$location] ?? '';
+    }
     function osc_search_user()
     {
         return array();
@@ -181,7 +186,7 @@ namespace {
     }
     foreach (array(
         'osc_add_filter', 'osc_add_hook', 'osc_add_theme_support', 'osc_add_route_hook', 'osc_run_hook',
-        'osc_current_web_theme_path', 'osc_show_flash_message', 'osc_show_widgets', 'osc_reset_static_pages',
+        'osc_current_web_theme_path', 'osc_show_flash_message', 'osc_reset_static_pages',
         'osc_has_static_pages', 'osc_is_home_page', 'osc_is_search_page', 'osc_is_contact_page',
         'osc_count_web_enabled_locales', 'osc_page_description', 'osc_page_title', 'osc_logged_user_id',
         'osc_user_dashboard_url', 'osc_user_list_items_url', 'osc_user_alerts_url', 'osc_user_profile_url',
