@@ -57,7 +57,7 @@ if (!function_exists('storefront_asset')) {
 if (!function_exists('storefront_can_post')) {
     function storefront_can_post()
     {
-        if (function_exists('osc_site_mode') && osc_site_mode() === 'shop') {
+        if (osc_site_mode() === 'shop') {
             return false;
         }
 
@@ -65,14 +65,14 @@ if (!function_exists('storefront_can_post')) {
     }
 }
 
-/** Whether the visitor's next listing costs nothing, so "free" copy is true. Always true on core 7.0. */
+/** Whether the visitor's next listing costs nothing, so "free" copy is true. */
 if (!function_exists('storefront_posting_is_free')) {
     function storefront_posting_is_free(): bool
     {
-        if (!function_exists('osc_billing_credits_enabled') || !osc_billing_credits_enabled()) {
+        if (!osc_billing_credits_enabled()) {
             return true;
         }
-        if (!osc_is_web_user_logged_in() || !method_exists('mindstellar\\billing\\ListingCheckout', 'postingRule')) {
+        if (!osc_is_web_user_logged_in()) {
             return false;
         }
 
@@ -123,29 +123,6 @@ if (!function_exists('storefront_required_mark')) {
     function storefront_required_mark()
     {
         return ' <span class="sf-req" aria-hidden="true">*</span><span class="sf-sr-only"> ' . osc_esc_html(__('(required field)', 'storefront')) . '</span>';
-    }
-}
-
-/**
- * The required mark for a listing form label when core's Listings settings make that field required.
- * Older cores have no such settings and mark nothing.
- *
- * @param string $field 'price', 'photos', 'country', 'region' or 'city'
- *
- * @return string
- */
-if (!function_exists('storefront_listing_mark')) {
-    function storefront_listing_mark($field)
-    {
-        if ($field === 'price') {
-            $required = function_exists('osc_item_price_required') && osc_item_price_required();
-        } elseif ($field === 'photos') {
-            $required = function_exists('osc_item_photos_min') && osc_item_photos_min() > 0;
-        } else {
-            $required = function_exists('osc_item_location_required') && osc_item_location_required($field);
-        }
-
-        return $required ? storefront_required_mark() : '';
     }
 }
 
@@ -221,9 +198,6 @@ if (!function_exists('storefront_theme_install')) {
         }
         if (!osc_get_preference('hero_show_chips', 'storefront')) {
             osc_set_preference('hero_show_chips', '1', 'storefront');
-        }
-        if (!osc_get_preference('location_input_type', 'storefront')) {
-            osc_set_preference('location_input_type', 'autocomplete', 'storefront');
         }
         if (!osc_get_preference('search_location_type', 'storefront')) {
             osc_set_preference('search_location_type', 'autocomplete', 'storefront');
@@ -651,28 +625,19 @@ if (!function_exists('sf_account_user')) {
 }
 
 /**
- * Core's Messages link for the header, with the theme's icon. '' on core 7.0, with messaging
+ * Core's Messages link for the header, with the theme's icon. '' with messaging
  * off, for a guest and for a shopper. $class places it: in the nav, or in the bar on a phone.
  */
 if (!function_exists('sf_messaging_link')) {
     function sf_messaging_link(string $class = 'sf-nav__msg'): string
     {
-        if (!function_exists('osc_messaging_link')) {
-            return '';
-        }
-
         return osc_messaging_link(array('class' => $class, 'icon' => storefront_icon('message-circle', 20)));
     }
 }
 
 /**
- * Whether the avatar-upload UI should be offered.
- *
- * Two gates: the core build must actually ship the avatar helpers (older cores
- * don't, and the theme bundles into whatever core it lands on), and the operator
- * must have the feature switched on. Existing avatars still *display* wherever
- * osc_has_user_avatar() is true even if uploads are switched off — this only
- * governs the editing affordance.
+ * Whether the avatar-upload UI should be offered: the operator must have the feature on.
+ * Existing avatars still display when uploads are off; this only governs the editing affordance.
  */
 if (!function_exists('sf_avatars_enabled')) {
     function sf_avatars_enabled()
@@ -682,7 +647,7 @@ if (!function_exists('sf_avatars_enabled')) {
 }
 
 /**
- * True when this user has an uploaded avatar, guarded for cores without the API.
+ * True when this user has an uploaded avatar.
  */
 if (!function_exists('sf_has_avatar')) {
     function sf_has_avatar($userId = null)
@@ -776,7 +741,7 @@ if (!function_exists('storefront_countries')) {
         }
         // Names are translated per request; the cached rows stay untranslated.
 
-        return function_exists('_osc_location_list') ? (array) _osc_location_list($countries, 'country') : $countries;
+        return (array) _osc_location_list($countries, 'country');
     }
 }
 
@@ -1102,18 +1067,11 @@ if (!function_exists('storefront_admin_actions')) {
                     osc_add_flash_ok_message(__('The logo has been uploaded correctly.', 'storefront'), 'admin');
                 } elseif ($ext === 'jpg' || $ext === 'jpeg' || $ext === 'png') {
                     try {
-                        if (class_exists('mindstellar\\image\\Processor')) {
-                            $processor = \mindstellar\image\Processor::site();
-                            $image     = $processor->open($file['tmp_name']);
-                            $fileExt   = $processor->defaultExt($image);
-                            $filename  = 'storefront_logo' . $suffix . '.' . $fileExt;
-                            $processor->save($image, osc_uploads_path() . $filename, $fileExt);
-                        } else {
-                            $img      = ImageResizer::fromFile($file['tmp_name']);
-                            $fileExt  = $img->getExt();
-                            $filename = 'storefront_logo' . $suffix . '.' . $fileExt;
-                            $img->saveToFile(osc_uploads_path() . $filename);
-                        }
+                        $processor = \mindstellar\image\Processor::site();
+                        $image     = $processor->open($file['tmp_name']);
+                        $fileExt   = $processor->defaultExt($image);
+                        $filename  = 'storefront_logo' . $suffix . '.' . $fileExt;
+                        $processor->save($image, osc_uploads_path() . $filename, $fileExt);
                     } catch (Exception $e) {
                         osc_add_flash_error_message(__('An error has occurred, please try again.', 'storefront'), 'admin');
                         osc_redirect_to($adminUrl('header'));
@@ -1160,21 +1118,11 @@ if (!function_exists('storefront_admin_actions')) {
                 $setCheckbox('hero_show_decor');
                 $setCheckbox('hero_show_chips');
                 $setCheckbox('home_show_featured');
-                if (!storefront_core_place_field()) {
-                    $set('location_input_type');
-                }
                 $set('search_location_type');
                 storefront_save_text('keyword_placeholder');
                 osc_set_preference('defaultShowAs@all', Params::getParam('defaultShowAs@all'), 'storefront');
                 osc_set_preference('defaultShowAs@search', Params::getParam('defaultShowAs@all'));
                 storefront_save_text('footer_message');
-                if (!storefront_has_menus()) {
-                    $set('social_facebook');
-                    $set('social_twitter');
-                    $set('social_instagram');
-                    $set('social_youtube');
-                    $set('social_linkedin');
-                }
                 $setCheckbox('footer_post_button');
                 $setCheckbox('footer_link');
 
@@ -1272,13 +1220,11 @@ osc_remove_hook('search_form', 'osc_search_distance_field');
 if (!function_exists('storefront_page_templates')) {
     function storefront_page_templates(): void
     {
-        if (function_exists('osc_register_page_template')) {
-            osc_register_page_template('theme.full_width', array(
-                'label'       => __('Full width', 'storefront'),
-                'description' => __('The page uses the whole width of the content area.', 'storefront'),
-                'render'      => 'page.php',
-            ));
-        }
+        osc_register_page_template('theme.full_width', array(
+            'label'       => __('Full width', 'storefront'),
+            'description' => __('The page uses the whole width of the content area.', 'storefront'),
+            'render'      => 'page.php',
+        ));
     }
 }
 
@@ -1286,45 +1232,32 @@ osc_add_hook('init', 'storefront_page_templates');
 
 osc_add_hook('init', 'storefront_map_place_style');
 
-/** Names the menu places the theme shows in Appearance > Menus. Older cores have no menus. */
+/** Names the menu places the theme shows in Appearance > Menus. */
 if (!function_exists('storefront_menu_places')) {
     function storefront_menu_places(): void
     {
-        if (function_exists('osc_menu')) {
-            osc_add_theme_support('menus', array(
-                'main'   => array('label' => __('Header', 'storefront'), 'depth' => 1, 'default' => array(
-                    array('type' => 'builtin', 'ref' => 'home', 'label' => __('Home', 'storefront')),
-                    array('type' => 'builtin', 'ref' => 'search', 'label' => __('Browse', 'storefront')),
-                    array('type' => 'builtin', 'ref' => 'contact', 'label' => __('Help', 'storefront')),
-                )),
-                'footer' => array('label' => __('Footer', 'storefront'), 'depth' => 1),
-                'social' => array(
-                    'label' => __('Social icons', 'storefront'),
-                    'depth' => 1,
-                    'hint'  => __('Each link shows as an icon picked from its address, such as TikTok or Facebook; other sites get a plain link icon.', 'storefront'),
-                ),
-            ));
-        }
+        osc_add_theme_support('menus', array(
+            'main'   => array('label' => __('Header', 'storefront'), 'depth' => 1, 'default' => array(
+                array('type' => 'builtin', 'ref' => 'home', 'label' => __('Home', 'storefront')),
+                array('type' => 'builtin', 'ref' => 'search', 'label' => __('Browse', 'storefront')),
+                array('type' => 'builtin', 'ref' => 'contact', 'label' => __('Help', 'storefront')),
+            )),
+            'footer' => array('label' => __('Footer', 'storefront'), 'depth' => 1),
+            'social' => array(
+                'label' => __('Social icons', 'storefront'),
+                'depth' => 1,
+                'hint'  => __('Each link shows as an icon picked from its address, such as TikTok or Facebook; other sites get a plain link icon.', 'storefront'),
+            ),
+        ));
     }
 }
 
 osc_add_hook('init', 'storefront_menu_places');
 
-/** True on cores with Appearance > Menus. */
-if (!function_exists('storefront_has_menus')) {
-    function storefront_has_menus(): bool
-    {
-        return function_exists('osc_menu') && class_exists('mindstellar\\menu\\MenuService');
-    }
-}
-
-/** Moves the old social_* fields into the Social icons menu, once, on cores with menus. */
+/** Moves the old social_* fields into the Social icons menu, once. */
 if (!function_exists('storefront_migrate_social_fields')) {
     function storefront_migrate_social_fields(): void
     {
-        if (!storefront_has_menus()) {
-            return;
-        }
         $icons = storefront_social_icons();
         $old   = array();
         $items = array();
@@ -1358,16 +1291,13 @@ if (!function_exists('storefront_migrate_social_fields')) {
 }
 
 /**
- * The menu the owner saved in Appearance > Menus, or null when there is none (or the core has no menus).
+ * The menu the owner saved in Appearance > Menus, or null when there is none.
  *
  * @return array{label:string,items:array<int,array<string,mixed>>}|null
  */
 if (!function_exists('storefront_saved_menu')) {
     function storefront_saved_menu(string $id): ?array
     {
-        if (!storefront_has_menus()) {
-            return null;
-        }
         $saved = \mindstellar\menu\MenuService::getInstance()->load($id);
         if ($saved === null) {
             return null;
@@ -1408,21 +1338,13 @@ if (!function_exists('storefront_menu_has')) {
 }
 
 /**
- * The links of a menu place from Appearance > Menus, saved or the theme's default. Null on
- * cores without menus, and on cores without menu defaults while nothing is saved.
+ * The links of a menu place from Appearance > Menus, saved or the theme's default. 
  *
- * @return array<int,array<string,mixed>>|null
+ * @return array<int,array<string,mixed>>
  */
 if (!function_exists('storefront_menu_links')) {
-    function storefront_menu_links(string $id): ?array
+    function storefront_menu_links(string $id): array
     {
-        if (!storefront_has_menus()) {
-            return null;
-        }
-        $menus = \mindstellar\menu\MenuService::getInstance();
-        if (!method_exists($menus, 'themeDefault') && $menus->load($id) === null) {
-            return null;
-        }
         $items = array();
         foreach (osc_menu($id) as $item) {
             if (!empty($item['url']) && isset($item['label']) && (string) $item['label'] !== '') {

@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // A listing waiting for payment is not live, so it takes no comments yet.
-if (!osc_comments_enabled() || (function_exists('osc_item_is_unpaid') && osc_item_is_unpaid())) {
+if (!osc_comments_enabled() || osc_item_is_unpaid()) {
     return;
 }
-// The delete link opens the theme's confirm dialog, naming what goes; core 7.0 sets no prompt of its own.
+// The delete link opens the theme's confirm dialog, naming what goes.
 ob_start();
 osc_show_item_comments();
 $sf_comments = str_replace('class="oe-comment-delete"', 'class="oe-comment-delete" data-confirm="'

@@ -10,18 +10,16 @@ if (Params::getParam('action') === 'item_edit') {
     $sf_action = 'item_edit_post';
     $sf_edit = true;
 }
-$sf_loc = $sf_edit ? osc_item() : osc_user();
+$sf_args = ['class' => 'sf-field', 'req_class' => 'sf-req', 'hint_class' => 'sf-field__hint', 'item' => $sf_edit ? osc_item() : null];
 
 // Region/City location autocomplete + core's vanilla photo uploader for this form
 // (shared by publish and edit, which renders through this view).
 storefront_enqueue_search();
 osc_enqueue_script('osc-uploader');
 osc_enqueue_style('osc-uploader');
-if (storefront_core_place_field()) {
-    // Queued before the header so core's base styles print ahead of the theme's skin.
-    osc_enqueue_style('osc-ui-common');
-    osc_enqueue_script('osc-place-field');
-}
+// Queued before the header so core's base styles print ahead of the theme's skin.
+osc_enqueue_style('osc-ui-common');
+osc_enqueue_script('osc-place-field');
 osc_current_web_theme_path('common/header.php');
 ?>
 <section class="sf-form sf-post">
@@ -49,112 +47,11 @@ osc_current_web_theme_path('common/header.php');
             <input type="hidden" name="secret" value="<?php echo osc_esc_html(osc_item_secret()); ?>" />
         <?php } ?>
 
-        <h2 class="sf-form__legend"><?php _e('General information', 'storefront'); ?></h2>
-
         <div class="sf-field">
             <label for="catId"><?php _e('Category', 'storefront'); ?><?php echo storefront_required_mark(); ?></label>
             <?php ItemForm::category_select(null, null, __('Select a category', 'storefront')); ?>
         </div>
-        <div class="sf-field">
-            <label for="<?php echo osc_esc_html(ItemForm::locale_field_id('title', osc_current_user_locale())); ?>"><?php _e('Title', 'storefront'); ?><?php echo storefront_required_mark(); ?></label>
-            <?php ItemForm::title_input('title', osc_current_user_locale(), osc_esc_html(osc_item_title())); ?>
-        </div>
-        <div class="sf-field">
-            <label for="<?php echo osc_esc_html(ItemForm::locale_field_id('description', osc_current_user_locale())); ?>"><?php _e('Description', 'storefront'); ?><?php echo storefront_required_mark(); ?></label>
-            <?php ItemForm::description_textarea('description', osc_current_user_locale(), osc_esc_html(osc_item_description())); ?>
-        </div>
-        <?php if (osc_price_enabled_at_items()) { ?>
-        <div class="sf-field control-group-price">
-            <label for="price"><?php _e('Price', 'storefront'); ?><?php echo storefront_listing_mark('price'); ?></label>
-            <?php ItemForm::price_input_text(); ?>
-            <label class="sf-sr-only" for="currency"><?php _e('Currency', 'storefront'); ?></label>
-            <?php ItemForm::currency_select(); ?>
-        </div>
-        <?php } ?>
-
-        <?php if (osc_images_enabled_at_items()) { ?>
-        <h2 class="sf-form__legend"><?php _e('Photos', 'storefront'); ?><?php echo storefront_listing_mark('photos'); ?></h2>
-        <div class="sf-field">
-            <?php ItemForm::ajax_photos(); ?>
-        </div>
-        <?php } ?>
-
-        <h2 class="sf-form__legend"><?php _e('Listing location', 'storefront'); ?></h2>
-        <?php if (storefront_core_place_field()) {
-            osc_place_field([
-                'item'       => $sf_edit ? osc_item() : null,
-                'label'      => osc_item_place_style() !== 'single' ? '' : __('Location', 'storefront'),
-                'class'      => 'sf-field',
-                'part_class' => 'sf-field',
-                'hint_class' => 'sf-field__hint',
-                'req_class'  => 'sf-req',
-            ]);
-        } else { ?>
-            <div class="sf-field">
-                <label for="countryId"><?php _e('Country', 'storefront'); ?><?php echo storefront_listing_mark('country'); ?></label>
-                <?php ItemForm::country_select(osc_get_countries(), $sf_loc); ?>
-            </div>
-            <?php if (storefront_setting('location_input_type', 'autocomplete') === 'dropdown') {
-                // Cores without the place field: cascading selects, kept in sync by js/storefront-search.js.
-                $sf_cc  = $sf_edit ? osc_item_country_code() : osc_user_field('fk_c_country_code');
-                $sf_rid = $sf_edit ? osc_item_region_id() : osc_user_field('fk_i_region_id');
-                ?>
-                <div class="sf-field">
-                    <label for="regionId"><?php _e('Region', 'storefront'); ?><?php echo storefront_listing_mark('region'); ?></label>
-                    <?php ItemForm::region_select(osc_get_regions($sf_cc), $sf_loc); ?>
-                </div>
-                <div class="sf-field">
-                    <label for="cityId"><?php _e('City', 'storefront'); ?><?php echo storefront_listing_mark('city'); ?></label>
-                    <?php ItemForm::city_select(osc_get_cities($sf_rid), $sf_loc); ?>
-                </div>
-            <?php } else { ?>
-                <?php // Plain text inputs; the data-ac config is promoted onto the inner input by js/storefront.js. ?>
-                <div class="sf-field" data-ac-field="location_regions"
-                     data-ac-url="<?php echo osc_esc_html(osc_base_url(true)); ?>"
-                     data-ac-target="#regionId" data-ac-scope="#countryId" data-ac-scope-param="country"
-                     data-ac-clears="#city,#cityId">
-                    <label for="region"><?php _e('Region', 'storefront'); ?><?php echo storefront_listing_mark('region'); ?></label>
-                    <?php ItemForm::region_text($sf_loc); ?>
-                </div>
-                <div class="sf-field" data-ac-field="location_cities"
-                     data-ac-url="<?php echo osc_esc_html(osc_base_url(true)); ?>"
-                     data-ac-target="#cityId" data-ac-scope="#regionId" data-ac-scope-param="region">
-                    <label for="city"><?php _e('City', 'storefront'); ?><?php echo storefront_listing_mark('city'); ?></label>
-                    <?php ItemForm::city_text($sf_loc); ?>
-                </div>
-            <?php } ?>
-        <?php } ?>
-        <div class="sf-field">
-            <label for="cityArea"><?php _e('City area', 'storefront'); ?></label>
-            <?php ItemForm::city_area_text($sf_loc); ?>
-        </div>
-        <div class="sf-field">
-            <label for="address"><?php _e('Address', 'storefront'); ?></label>
-            <?php ItemForm::address_text($sf_loc); ?>
-        </div>
-
-        <?php if (!osc_is_web_user_logged_in()) { ?>
-        <h2 class="sf-form__legend"><?php echo osc_esc_html(__('Your contact information', 'storefront')); ?></h2>
-        <div class="sf-field">
-            <label for="contactName"><?php _e('Name', 'storefront'); ?><?php echo function_exists('osc_item_contact_name_required') && osc_item_contact_name_required() ? storefront_required_mark() : ''; ?></label>
-            <?php ItemForm::contact_name_text(); ?>
-        </div>
-        <div class="sf-field">
-            <label for="contactEmail"><?php _e('E-mail', 'storefront'); ?><?php echo storefront_required_mark(); ?></label>
-            <?php ItemForm::contact_email_text(); ?>
-        </div>
-        <div class="sf-field sf-field--check">
-            <label for="showEmail"><?php ItemForm::show_email_checkbox(); ?> <?php _e('Show e-mail on the listing page', 'storefront'); ?></label>
-        </div>
-        <?php } ?>
-
-        <?php
-        if ($sf_edit) {
-            ItemForm::plugin_edit_item();
-        } else {
-            ItemForm::plugin_post_item();
-        }
-        ?>
+        <?php osc_item_form_fields($sf_args); ?>
 
         <?php
         // Show the challenge exactly when core will verify it: the item-post toggle
@@ -173,8 +70,8 @@ osc_current_web_theme_path('common/header.php');
                 if ($sf_edit) {
                     echo osc_esc_html(__('Update', 'storefront'));
                 } else {
-                    // Core 7.1 says "Save and pay" when the listing is held for payment.
-                    echo osc_esc_html(function_exists('osc_item_post_submit_label') ? osc_item_post_submit_label() : __('Publish', 'storefront'));
+                    // Core says "Save and pay" when the listing is held for payment.
+                    echo osc_esc_html(osc_item_post_submit_label());
                 } ?>
             </button>
         </div>

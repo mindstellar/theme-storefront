@@ -424,12 +424,13 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* Forms */
-.field > label, .sf-field > label, .sf-field label:not(.sf-check) {
+.field > label, .sf-field > label, .sf-field > .oe-item-field__label, .sf-field label:not(.sf-check) {
     display: block; font-size: 13px; margin-bottom: 5px;
     color: var(--color-muted);
     font-weight: 600;
 }
 .sf-req, .osc-required { color: var(--color-accent-2-ink); font-weight: 700; }
+.sf-req.oe-item-field__req, .sf-req.oe-place__req { margin-inline-start: .25em; }
 .input, .sf-input, .sf-textarea, .sf-select,
 .sf-field input[type="text"], .sf-field input[type="email"],
 .sf-field input[type="password"], .sf-field input[type="tel"],
@@ -460,7 +461,8 @@ select.sf-select, .sf-field select { cursor: pointer; }
     font-size: 14px; font-weight: 400; color: var(--color-text); margin: 0;
 }
 .sf-field--check input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--color-accent); }
-.sf-field__hint { margin: var(--space-1) 0 0; font-size: 13px; line-height: 1.45; color: var(--color-muted); }
+.sf-field__hint,
+.sf-field .osc-field-help { margin: var(--space-1) 0 0; font-size: 13px; line-height: 1.45; color: var(--color-muted); }
 .sf-field input[type="file"],
 .meta_list input[type="file"] { max-width: 100%; font: inherit; font-size: 13px; color: var(--color-muted); }
 .sf-field input[type="file"]::file-selector-button,
@@ -1871,6 +1873,9 @@ body.sf-list .sf-card__desc {
 .sf-form--narrow { max-width: 440px; }
 .sf-form__legend { font-family: var(--font-heading); font-weight: 800; font-size: 20px; margin: var(--space-6) 0 var(--space-4); }
 .sf-form__legend:first-of-type { margin-top: 0; }
+/* Core prints the post form's groups as fieldsets; they read like the form's section headings. */
+.oe-item-form__group { border: 0; margin: var(--space-6) 0 0; padding: 0; min-width: 0; }
+.oe-item-form__legend { font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: var(--color-text); margin: 0 0 var(--space-4); padding: 0; }
 .sf-form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 /* Post / edit listing page */
 .sf-post, .sf-contact-page { margin-inline: auto; }
@@ -1880,12 +1885,18 @@ body.sf-list .sf-card__desc {
     margin-bottom: var(--space-2); font-family: var(--font-heading); font-weight: 800; font-size: 12px;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-ink);
 }
-.sf-field.control-group-price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 130px); gap: 0 var(--space-3); }
-.sf-field.control-group-price > label { grid-column: 1 / -1; }
-.sf-field.sf-field--check label:not(.sf-check) {
+.sf-field.oe-item-field--price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 130px); gap: 0 var(--space-3); }
+.sf-field.oe-item-field--price > label { grid-column: 1 / -1; }
+.sf-field.oe-item-field--price > input { grid-column: 1; grid-row: 2; }
+.sf-field.oe-item-field--price > select { grid-column: 2; grid-row: 2; }
+.sf-field.oe-item-field--price > .oe-field-error,
+.sf-field.oe-item-field--price > .osc-field-help { grid-column: 1 / -1; }
+.sf-field.sf-field--check label:not(.sf-check), .sf-field label.oe-item-field__check {
     display: flex; align-items: center; gap: var(--space-2); margin: 0;
     font-size: 14px; font-weight: 400; color: var(--color-text); cursor: pointer;
 }
+.sf-field label.oe-item-field__check { margin-top: var(--space-2); }
+.sf-form .oe-item-field--photos { margin-top: var(--space-4); }
 /* Core's photo uploader, on the theme's tokens. */
 .sf-form .osc-uploader {
     --osc-rule: var(--color-divider); --osc-rule-strong: color-mix(in srgb, var(--color-text) 30%, transparent);
@@ -1910,6 +1921,20 @@ body.sf-list .sf-card__desc {
 .sf-form__group > .sf-form__legend { margin: 0 0 var(--space-4); padding: 0; }
 .sf-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); }
 @media (max-width: 560px) { .sf-field-grid { grid-template-columns: 1fr; } }
+
+#item-post .meta_list { margin-bottom: var(--space-4); }
+
+/* Post form: on wide screens fields core marks half width sit two to a row inside each group; the
+   rest span both. Source order is kept, so tab order stays top to bottom, left to right. */
+@media (min-width: 641px) {
+    #item-post .oe-item-form__group, #item-post .meta_list, #item-post .meta-section {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4);
+    }
+    #item-post .meta_list, #item-post .meta-section { row-gap: var(--space-4); }
+    #item-post .meta_list .meta { margin-bottom: 0; }
+    #item-post .oe-item-form__group > *, #item-post .meta_list > *, #item-post .meta-section > * { grid-column: 1 / -1; min-width: 0; }
+    #item-post .oe-item-field--half { grid-column: auto; }
+}
 
 /* Avatar editor */
 .sf-avatar-edit { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }

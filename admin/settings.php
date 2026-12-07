@@ -134,20 +134,6 @@ osc_admin_field_row(__('Home page', 'storefront'), array(
 ));
 
 osc_admin_form_section(__('Search & Location', 'storefront'), array('spaced' => true));
-if (!storefront_core_place_field()) {
-    $locationType = (string) osc_get_preference('location_input_type', 'storefront') ?: 'autocomplete';
-    osc_admin_select(array(
-        'name'     => 'location_input_type',
-        'width'    => 'text',
-        'label'    => __('Post & edit form location', 'storefront'),
-        'options'  => array(
-            'autocomplete' => __('Autocomplete (type-ahead)', 'storefront'),
-            'dropdown'     => __('Dropdowns (cascading selects)', 'storefront'),
-        ),
-        'selected' => $locationType,
-        'help'     => __('How the location field behaves on the listing post/edit form.', 'storefront'),
-    ));
-}
 osc_admin_select(array(
     'name'     => 'search_location_type',
     'width'    => 'text',
@@ -180,16 +166,12 @@ osc_admin_select(array(
     'help'     => __('How search results are displayed by default.', 'storefront'),
 ));
 
-$hasMenus = storefront_has_menus();
-osc_admin_form_section(__('Footer & Social', 'storefront'), $hasMenus ? array(
+osc_admin_form_section(__('Footer & Social', 'storefront'), array(
     'spaced'     => true,
     'intro_html' => sprintf(
         __('Social links are set in %s.', 'storefront'),
         '<a href="' . osc_esc_html(osc_admin_base_url(true) . '?page=appearance&action=menus') . '">' . osc_esc_html(__('Appearance → Menus → Social icons', 'storefront')) . '</a>'
     ),
-) : array(
-    'spaced' => true,
-    'intro'  => __('Leave any field empty to hide that icon from the footer.', 'storefront'),
 ));
 osc_admin_textarea(array(
     'name'      => 'footer_message',
@@ -200,24 +182,6 @@ osc_admin_textarea(array(
     'rows'  => 2,
     'help'  => __('Brand tagline shown in the footer. Leave empty to use the default.', 'storefront'),
 ));
-if (!$hasMenus) {
-    $socials = array(
-        'social_facebook'  => array(__('Facebook', 'storefront'), 'https://facebook.com/…'),
-        'social_twitter'   => array(__('X (Twitter)', 'storefront'), 'https://x.com/…'),
-        'social_instagram' => array(__('Instagram', 'storefront'), 'https://instagram.com/…'),
-        'social_youtube'   => array(__('YouTube', 'storefront'), 'https://youtube.com/…'),
-        'social_linkedin'  => array(__('LinkedIn', 'storefront'), 'https://linkedin.com/…'),
-    );
-    foreach ($socials as $key => [$label, $placeholder]) {
-        osc_admin_text(array(
-            'type'        => 'url',
-            'name'        => $key,
-            'label'       => $label,
-            'value'       => $pref($key),
-            'placeholder' => $placeholder,
-        ));
-    }
-}
 osc_admin_field_row('', array(
     array('type' => 'checkbox', 'name' => 'footer_post_button', 'id' => 'footer_post_button',
           'label' => __('Show the post button in the footer', 'storefront'), 'checked' => $footerPostButton),

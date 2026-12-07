@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Requires Shopclass 7.2.
+- The post form follows the field order set in Listing basics inside each section, and shows custom fields right after Description. Photos moved into General information.
+- On wide screens the post form puts half-width fields side by side, such as Price, Name, E-mail and Phone.
+- The post form takes its groups, headings, City area and Address from Listing basics; a group with nothing to ask is left out.
+
 ## 2.7.2
 
 ### Changed

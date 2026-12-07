@@ -54,20 +54,6 @@
     // first on these pages; this still guards, degrading to a plain field if it isn't.
     function bindLocationAutocomplete() {
         if (typeof oscAutocomplete !== 'function') { return; }
-        // Item-post location fields are core-rendered plain inputs we can't annotate
-        // inline; copy any wrapper [data-ac-field] config onto the inner input first.
-        // Only cores without osc_place_field need this; remove it when 7.0 support ends.
-        var corePlace = !!document.querySelector('[data-osc-place]');
-        document.querySelectorAll('[data-ac-field]').forEach(function (wrap) {
-            if (corePlace) { return; }
-            var input = wrap.querySelector('input[type="text"]');
-            if (!input || input.hasAttribute('data-ac')) { return; }
-            input.setAttribute('data-ac', wrap.getAttribute('data-ac-field'));
-            ['url', 'target', 'scope', 'scope-param', 'clears'].forEach(function (k) {
-                var v = wrap.getAttribute('data-ac-' + k);
-                if (v !== null) { input.setAttribute('data-ac-' + k, v); }
-            });
-        });
         document.querySelectorAll('input[data-ac]').forEach(function (input) {
             var action = input.getAttribute('data-ac');
             var base = input.getAttribute('data-ac-url');
@@ -135,9 +121,6 @@
     }
     function bindLocationDropdownCascade() {
         var pairs = [{ country: '#sCountry', region: '#sRegion', city: '#sCity' }]; // search rail
-        if (!document.querySelector('[data-osc-place]')) {
-            pairs.push({ country: '#countryId', region: '#regionId', city: '#cityId' }); // item-post on cores without the place field
-        }
         pairs.forEach(function (ids) {
             var countryEl = document.querySelector(ids.country);
             var regionEl = document.querySelector(ids.region);

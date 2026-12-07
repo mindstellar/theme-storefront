@@ -28,7 +28,7 @@ $sf_place = $sf_acct
 $sf_page = isset($sf_page) ? (string) $sf_page : '';
 
 // A shopper (shop mode, signed in, not an admin) has no listings, alerts or wallet.
-$sf_shopper = function_exists('osc_is_shopper') && osc_is_shopper();
+$sf_shopper = osc_is_shopper();
 
 // Live listings only: the figure a seller watches, one COUNT on their own rows.
 $sf_active = $sf_shopper ? 0 : (int) Item::getInstance()->countItemTypesByUserID(osc_logged_user_id(), 'active');

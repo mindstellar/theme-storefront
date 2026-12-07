@@ -54,10 +54,6 @@ if (is_file(ABS_PATH . 'oc-admin/themes/modern/parts/ui.php')) {
 $root = dirname(__DIR__);
 require_once $root . '/inc/text-settings.php';
 require_once $root . '/inc/place-field.php';
-function storefront_has_menus()
-{
-    return false;
-}
 
 if ((int) $admin->query('SELECT COUNT(*) FROM ' . DB_TABLE_PREFIX . "t_locale WHERE pk_c_code = 'en_US'")->fetch_row()[0] === 0) {
     seed_locale($admin);

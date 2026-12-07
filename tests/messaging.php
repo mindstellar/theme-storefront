@@ -6,7 +6,7 @@
  */
 
 /**
- * Messaging stays optional: core calls are guarded, views print core's markup through sf_messaging_link(),
+ * Views print core's markup through sf_messaging_link(),
  * and the stylesheet covers the messaging classes with theme tokens.
  * Usage:  php tests/messaging.php
  */
@@ -14,33 +14,7 @@
 $root = dirname(__DIR__);
 $fail = [];
 
-$files = [];
-$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
-foreach ($it as $f) {
-    $path = $f->getPathname();
-    // CI checks out core into ./core; only the theme's own files are scanned.
-    if (substr($path, -4) === '.php' && !preg_match('#/(node_modules|tests|dist)/#', $path)
-        && strpos($path, $root . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR) !== 0) {
-        $files[] = $path;
-    }
-}
-
 $call = '/\b(osc_messaging_\w+|osc_item_uses_messaging|osc_push_\w+)\s*\(/';
-foreach ($files as $path) {
-    $rel = substr($path, strlen($root) + 1);
-    $lines = file($path);
-    foreach ($lines as $n => $line) {
-        if (!preg_match($call, $line, $m) || preg_match('/^\s*(\*|\/\/)/', $line)) {
-            continue;
-        }
-        // A call counts as guarded when function_exists() for it sits on the line or just above.
-        $near = implode('', array_slice($lines, max(0, $n - 4), 5));
-        if (!preg_match('/function_exists\(\s*\'' . preg_quote($m[1], '/') . '\'/', $near)) {
-            $fail[] = "unguarded {$m[1]}() at $rel:" . ($n + 1);
-        }
-    }
-}
-
 // Core owns the messaging markup: the views reach it only through sf_messaging_link().
 foreach (['common/header.php', 'common/account-header.php'] as $view) {
     $src = file_get_contents("$root/$view");

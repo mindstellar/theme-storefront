@@ -115,7 +115,7 @@ $sf_post_in_menu = storefront_menu_has('footer', osc_item_post_url_in_category()
             <h2><?php _e('Account', 'storefront'); ?></h2>
             <?php if (osc_is_web_user_logged_in()) { ?>
                 <a href="<?php echo osc_user_dashboard_url(); ?>"><?php _e('Dashboard', 'storefront'); ?></a>
-                <?php if (!(function_exists('osc_is_shopper') && osc_is_shopper())) { ?>
+                <?php if (!(osc_is_shopper())) { ?>
                     <a href="<?php echo osc_user_list_items_url(); ?>"><?php _e('My listings', 'storefront'); ?></a>
                     <a href="<?php echo osc_user_alerts_url(); ?>"><?php _e('Alerts', 'storefront'); ?></a>
                 <?php } ?>

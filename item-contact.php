@@ -17,9 +17,8 @@
  * draws the site chrome and a page title around the form itself.
  */
 $sf_contact_page = !defined('STOREFRONT_CONTACT_IN_DIALOG');
-// Core 7.1 on-site messaging: the message goes to the seller's inbox, and core draws that form.
-$sf_messaging = function_exists('osc_item_contact_form') && function_exists('osc_item_uses_messaging')
-    && osc_item_uses_messaging();
+// On-site messaging: the message goes to the seller's inbox, and core draws that form.
+$sf_messaging = osc_item_uses_messaging();
 if ($sf_contact_page) {
     osc_current_web_theme_path('common/header.php'); ?>
 <section class="sf-form sf-contact-page">

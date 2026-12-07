@@ -27,7 +27,7 @@ $sf_seller_id = (int) osc_item_user_id();
 $sf_expired   = osc_item_is_expired();
 $sf_inactive  = osc_item_is_inactive();
 // Core prints its own notice, with a pay link, for a listing waiting for payment.
-$sf_unpaid    = function_exists('osc_item_is_unpaid') && osc_item_is_unpaid();
+$sf_unpaid    = osc_item_is_unpaid();
 $sf_is_owner  = ($sf_seller_id === (int) osc_logged_user_id()) && osc_logged_user_id() != 0;
 $sf_price_state = storefront_price_state();
 
@@ -215,7 +215,7 @@ $sf_next = storefront_adjacent_item_url('next');
         <?php } ?>
 
         <?php if ($sf_is_owner) {
-            $sf_pay_url = function_exists('osc_item_pay_url') ? osc_item_pay_url() : ''; ?>
+            $sf_pay_url = osc_item_pay_url(); ?>
         <div class="sf-detail__owner">
             <p class="sf-detail__owner-label"><?php _e('This is your listing.', 'storefront'); ?></p>
             <div class="sf-detail__owner-actions">

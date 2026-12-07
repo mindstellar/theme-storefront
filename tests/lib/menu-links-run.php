@@ -123,6 +123,10 @@ namespace {
     {
         return $value;
     }
+    function osc_settings_text_value($key, $section, $code)
+    {
+        return (string) ($GLOBALS['sf_case']['prefs'][$key] ?? '');
+    }
     function osc_get_preference($key, $section = 'osclass')
     {
         return $section === 'storefront' ? (string) ($GLOBALS['sf_case']['prefs'][$key] ?? '') : '';

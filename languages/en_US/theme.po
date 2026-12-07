@@ -72,7 +72,7 @@ msgstr[1] "%s views"
 msgid "About"
 msgstr "About"
 
-#: functions.php:1232
+#: functions.php:1180
 msgid "Above the copyright line, on every page"
 msgstr "Above the copyright line, on every page"
 
@@ -80,7 +80,7 @@ msgstr "Above the copyright line, on every page"
 msgid "Account"
 msgstr "Account"
 
-#: functions.php:1243
+#: functions.php:1191
 msgid "Account dashboard"
 msgstr "Account dashboard"
 
@@ -112,10 +112,6 @@ msgstr "active listing"
 msgid "active listings"
 msgstr "active listings"
 
-#: item-post.php:132
-msgid "Address"
-msgstr "Address"
-
 #: item.php:256
 msgid "Admin"
 msgstr "Admin"
@@ -123,21 +119,21 @@ msgstr "Admin"
 #: common/account-header.php:41
 #: common/account-header.php:88
 #: common/footer.php:120
-#: common/header.php:80
+#: common/header.php:73
 msgid "Alerts"
 msgstr "Alerts"
 
-#: functions.php:912
+#: functions.php:877
 #: main.php:66
 msgid "All categories"
 msgstr "All categories"
 
-#: functions.php:758
+#: functions.php:723
 msgid "All listings"
 msgstr "All listings"
 
-#: functions.php:1079
-#: functions.php:1118
+#: functions.php:1044
+#: functions.php:1076
 msgid "An error has occurred, please try again."
 msgstr "An error has occurred, please try again."
 
@@ -160,7 +156,7 @@ msgstr "Any region"
 msgid "Appearance"
 msgstr "Appearance"
 
-#: admin/settings.php:188
+#: admin/settings.php:173
 msgid "Appearance → Menus → Social icons"
 msgstr "Appearance → Menus → Social icons"
 
@@ -168,7 +164,7 @@ msgstr "Appearance → Menus → Social icons"
 msgid "Apply filters"
 msgstr "Apply filters"
 
-#: item-contact.php:78
+#: item-contact.php:77
 msgid "Attachment"
 msgstr "Attachment"
 
@@ -177,7 +173,6 @@ msgid "Auto (follow device)"
 msgstr "Auto (follow device)"
 
 #: admin/settings.php:144
-#: admin/settings.php:158
 msgid "Autocomplete (type-ahead)"
 msgstr "Autocomplete (type-ahead)"
 
@@ -186,7 +181,7 @@ msgstr "Autocomplete (type-ahead)"
 msgid "Back to home"
 msgstr "Back to home"
 
-#: item-contact.php:26
+#: item-contact.php:25
 msgid "Back to listing"
 msgstr "Back to listing"
 
@@ -194,11 +189,11 @@ msgstr "Back to listing"
 msgid "Back to top"
 msgstr "Back to top"
 
-#: functions.php:1236
+#: functions.php:1184
 msgid "Below the filters on the search page"
 msgstr "Below the filters on the search page"
 
-#: functions.php:1240
+#: functions.php:1188
 msgid "Beside a listing"
 msgstr "Beside a listing"
 
@@ -212,16 +207,15 @@ msgstr "Block"
 msgid "Blocked"
 msgstr "Blocked"
 
-#: functions.php:1067
+#: functions.php:1032
 msgid "Brand settings updated correctly."
 msgstr "Brand settings updated correctly."
 
-#: admin/settings.php:201
+#: admin/settings.php:183
 msgid "Brand tagline shown in the footer. Leave empty to use the default."
 msgstr "Brand tagline shown in the footer. Leave empty to use the default."
 
-#: common/header.php:34
-#: functions.php:1297
+#: functions.php:1242
 #: search.php:25
 msgid "Browse"
 msgstr "Browse"
@@ -261,8 +255,8 @@ msgstr ""
 "your own for free in a couple of minutes."
 
 #: common/footer.php:207
-#: item-contact.php:89
-#: item-contact.php:91
+#: item-contact.php:88
+#: item-contact.php:90
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -271,7 +265,7 @@ msgstr "Cancel"
 msgid "Categories"
 msgstr "Categories"
 
-#: item-post.php:55
+#: item-post.php:51
 #: main.php:66
 msgid "Category"
 msgstr "Category"
@@ -290,14 +284,8 @@ msgstr "Check with seller"
 
 #: common/search-sidebar.php:168
 #: common/search-sidebar.php:57
-#: item-post.php:107
-#: item-post.php:122
 msgid "City"
 msgstr "City"
-
-#: item-post.php:128
-msgid "City area"
-msgstr "City area"
 
 #: search.php:99
 msgid "Clear all"
@@ -357,11 +345,10 @@ msgstr "Could not subscribe. Please try again."
 
 #: common/search-sidebar.php:115
 #: common/search-sidebar.php:145
-#: item-post.php:94
 msgid "Country"
 msgstr "Country"
 
-#: admin/settings.php:156
+#: admin/settings.php:142
 msgid "Country, region & city"
 msgstr "Country, region & city"
 
@@ -374,17 +361,13 @@ msgstr "Create a free account"
 msgid "Credits"
 msgstr "Credits"
 
-#: item-post.php:70
-msgid "Currency"
-msgstr "Currency"
-
 #: admin/settings.php:102
 msgid "Dark"
 msgstr "Dark"
 
 #: common/account-header.php:39
 #: common/footer.php:117
-#: common/header.php:78
+#: common/header.php:71
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -392,7 +375,7 @@ msgstr "Dashboard"
 msgid "Deactivate"
 msgstr "Deactivate"
 
-#: admin/settings.php:174
+#: admin/settings.php:160
 msgid "Default results view"
 msgstr "Default results view"
 
@@ -433,7 +416,6 @@ msgstr "Delete your account"
 msgid "Delete your comment? This cannot be undone."
 msgstr "Delete your comment? This cannot be undone."
 
-#: item-post.php:63
 #: item.php:356
 msgid "Description"
 msgstr "Description"
@@ -446,19 +428,11 @@ msgstr "Details"
 msgid "Download"
 msgstr "Download"
 
-#: admin/settings.php:145
-msgid "Dropdowns (cascading selects)"
-msgstr "Dropdowns (cascading selects)"
-
 #: common/item-sidebar.php:19
 msgid "Duplicated listing"
 msgstr "Duplicated listing"
 
-#: item-post.php:143
-msgid "E-mail"
-msgstr "E-mail"
-
-#: functions.php:1304
+#: functions.php:1249
 msgid ""
 "Each link shows as an icon picked from its address, such as TikTok or "
 "Facebook; other sites get a plain link icon."
@@ -476,7 +450,7 @@ msgstr "Edit"
 msgid "Edit profile"
 msgstr "Edit profile"
 
-#: item-post.php:36
+#: item-post.php:34
 msgid "Edit your listing"
 msgstr "Edit your listing"
 
@@ -491,8 +465,7 @@ msgstr "Enter a valid e-mail address."
 msgid "Expired"
 msgstr "Expired"
 
-#: admin/settings.php:205
-#: functions.php:1447
+#: functions.php:1369
 msgid "Facebook"
 msgstr "Facebook"
 
@@ -508,7 +481,7 @@ msgstr "Feature"
 msgid "Featured"
 msgstr "Featured"
 
-#: item-post.php:40
+#: item-post.php:38
 msgid "Fields marked * are required."
 msgstr "Fields marked * are required."
 
@@ -551,16 +524,16 @@ msgstr "Filters"
 msgid "Flagged"
 msgstr "Flagged"
 
-#: functions.php:1231
-#: functions.php:1300
+#: functions.php:1179
+#: functions.php:1245
 msgid "Footer"
 msgstr "Footer"
 
-#: admin/settings.php:184
+#: admin/settings.php:169
 msgid "Footer & Social"
 msgstr "Footer & Social"
 
-#: admin/settings.php:196
+#: admin/settings.php:178
 msgid "Footer tagline"
 msgstr "Footer tagline"
 
@@ -569,25 +542,21 @@ msgstr "Footer tagline"
 msgid "Free"
 msgstr "Free"
 
-#: item-post.php:32
+#: item-post.php:30
 msgid "Free to post"
 msgstr "Free to post"
 
-#: functions.php:883
+#: functions.php:848
 msgid "From %s"
 msgstr "From %s"
 
-#: functions.php:1277
+#: functions.php:1224
 msgid "Full width"
 msgstr "Full width"
 
-#: admin/settings.php:176
+#: admin/settings.php:162
 msgid "Gallery"
 msgstr "Gallery"
-
-#: item-post.php:52
-msgid "General information"
-msgstr "General information"
 
 #: common/search-sidebar.php:253
 #: common/search-sidebar.php:261
@@ -598,7 +567,7 @@ msgstr "Get an email alert"
 msgid "Grid view"
 msgstr "Grid view"
 
-#: functions.php:1295
+#: functions.php:1240
 msgid "Header"
 msgstr "Header"
 
@@ -606,8 +575,7 @@ msgstr "Header"
 msgid "Headline"
 msgstr "Headline"
 
-#: common/header.php:35
-#: functions.php:1298
+#: functions.php:1243
 msgid "Help"
 msgstr "Help"
 
@@ -616,8 +584,7 @@ msgid "Highlighted"
 msgstr "Highlighted"
 
 #: common/head-seo.php:130
-#: common/header.php:33
-#: functions.php:1296
+#: functions.php:1241
 #: item.php:122
 #: search.php:25
 msgid "Home"
@@ -631,15 +598,11 @@ msgstr "Home / Hero"
 msgid "Home page"
 msgstr "Home page"
 
-#: admin/settings.php:180
+#: admin/settings.php:166
 msgid "How search results are displayed by default."
 msgstr "How search results are displayed by default."
 
-#: admin/settings.php:148
-msgid "How the location field behaves on the listing post/edit form."
-msgstr "How the location field behaves on the listing post/edit form."
-
-#: admin/settings.php:161
+#: admin/settings.php:147
 msgid ""
 "How the location filter behaves on the search page. \"Region & city\" suits "
 "single-country sites — it hides the country choice and scopes results to "
@@ -662,8 +625,7 @@ msgstr "Indigo"
 msgid "Individual"
 msgstr "Individual"
 
-#: admin/settings.php:207
-#: functions.php:1449
+#: functions.php:1371
 msgid "Instagram"
 msgstr "Instagram"
 
@@ -687,11 +649,7 @@ msgstr "Language"
 msgid "Latest listings"
 msgstr "Latest listings"
 
-#: admin/settings.php:192
-msgid "Leave any field empty to hide that icon from the footer."
-msgstr "Leave any field empty to hide that icon from the footer."
-
-#: admin/settings.php:169
+#: admin/settings.php:155
 msgid "Leave empty to use the default placeholder."
 msgstr "Leave empty to use the default placeholder."
 
@@ -707,8 +665,7 @@ msgstr "Link copied to clipboard."
 msgid "Link selected — press Ctrl+C to copy."
 msgstr "Link selected — press Ctrl+C to copy."
 
-#: admin/settings.php:209
-#: functions.php:1451
+#: functions.php:1373
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
@@ -716,7 +673,7 @@ msgstr "LinkedIn"
 msgid "Links"
 msgstr "Links"
 
-#: admin/settings.php:177
+#: admin/settings.php:163
 msgid "List"
 msgstr "List"
 
@@ -732,23 +689,23 @@ msgstr "Listing"
 msgid "Listing #%d"
 msgstr "Listing #%d"
 
-#: functions.php:1008
+#: functions.php:973
 msgid "Listing activated."
 msgstr "Listing activated."
 
-#: functions.php:1005
+#: functions.php:970
 msgid "Listing blocked — hidden from the site and search."
 msgstr "Listing blocked — hidden from the site and search."
 
-#: functions.php:1007
+#: functions.php:972
 msgid "Listing deactivated."
 msgstr "Listing deactivated."
 
-#: functions.php:1012
+#: functions.php:977
 msgid "Listing is no longer featured."
 msgstr "Listing is no longer featured."
 
-#: functions.php:1011
+#: functions.php:976
 msgid "Listing is now featured."
 msgstr "Listing is now featured."
 
@@ -756,19 +713,15 @@ msgstr "Listing is now featured."
 msgid "Listing link"
 msgstr "Listing link"
 
-#: item-post.php:82
-msgid "Listing location"
-msgstr "Listing location"
-
 #: item.php:530
 msgid "Listing navigation"
 msgstr "Listing navigation"
 
-#: functions.php:1239
+#: functions.php:1187
 msgid "Listing sidebar"
 msgstr "Listing sidebar"
 
-#: functions.php:1006
+#: functions.php:971
 msgid "Listing unblocked."
 msgstr "Listing unblocked."
 
@@ -777,7 +730,6 @@ msgid "Live"
 msgstr "Live"
 
 #: common/search-sidebar.php:107
-#: item-post.php:86
 #: item.php:485
 #: main.php:59
 #: main.php:62
@@ -785,7 +737,7 @@ msgid "Location"
 msgstr "Location"
 
 #: common/footer.php:124
-#: common/header.php:99
+#: common/header.php:92
 #: item.php:330
 msgid "Log in"
 msgstr "Log in"
@@ -795,7 +747,7 @@ msgid "Log in to contact the seller."
 msgstr "Log in to contact the seller."
 
 #: common/footer.php:122
-#: common/header.php:93
+#: common/header.php:86
 msgid "Log out"
 msgstr "Log out"
 
@@ -815,7 +767,7 @@ msgstr "Manage all"
 msgid "Mark spam"
 msgstr "Mark spam"
 
-#: functions.php:1009
+#: functions.php:974
 msgid "Marked as spam."
 msgstr "Marked as spam."
 
@@ -841,11 +793,11 @@ msgstr "Member since %s"
 msgid "Menu"
 msgstr "Menu"
 
-#: item-contact.php:72
+#: item-contact.php:71
 msgid "Message"
 msgstr "Message"
 
-#: item-contact.php:27
+#: item-contact.php:26
 #: item.php:334
 #: item.php:560
 #: item.php:571
@@ -864,7 +816,7 @@ msgstr "Min"
 msgid "Minimum price"
 msgstr "Minimum price"
 
-#: common/header.php:41
+#: common/header.php:34
 msgid "More"
 msgstr "More"
 
@@ -875,13 +827,9 @@ msgstr "Most recent"
 #: common/account-header.php:40
 #: common/account-header.php:87
 #: common/footer.php:119
-#: common/header.php:79
+#: common/header.php:72
 msgid "My listings"
 msgstr "My listings"
-
-#: item-post.php:139
-msgid "Name"
-msgstr "Name"
 
 #: search.php:79
 msgid "Nearest first"
@@ -915,7 +863,7 @@ msgstr "No listings match"
 msgid "No listings yet — be the first to post one."
 msgstr "No listings yet — be the first to post one."
 
-#: functions.php:1010
+#: functions.php:975
 msgid "No longer marked as spam."
 msgstr "No longer marked as spam."
 
@@ -927,7 +875,7 @@ msgstr "No photo for this listing"
 msgid "No results for \"%s\". Try widening your filters or clearing the search."
 msgstr "No results for \"%s\". Try widening your filters or clearing the search."
 
-#: functions.php:923
+#: functions.php:888
 msgid "No subcategories"
 msgstr "No subcategories"
 
@@ -939,7 +887,7 @@ msgstr "Not spam"
 msgid "Offensive content"
 msgstr "Offensive content"
 
-#: functions.php:1244
+#: functions.php:1192
 msgid "On the signed-in user's dashboard"
 msgstr "On the signed-in user's dashboard"
 
@@ -951,7 +899,7 @@ msgstr "Open in admin"
 msgid "Open in full map"
 msgstr "Open in full map"
 
-#: item-contact.php:68
+#: item-contact.php:67
 msgid "optional"
 msgstr "optional"
 
@@ -959,7 +907,7 @@ msgstr "optional"
 msgid "Other details"
 msgstr "Other details"
 
-#: functions.php:841
+#: functions.php:806
 msgid "Over %s"
 msgstr "Over %s"
 
@@ -967,7 +915,7 @@ msgstr "Over %s"
 msgid "Overrides the big home headline. Leave empty to use the site title."
 msgstr "Overrides the big home headline. Leave empty to use the site title."
 
-#: functions.php:735
+#: functions.php:700
 msgid "Paused: delete this alert and save the search again."
 msgstr "Paused: delete this alert and save the search again."
 
@@ -980,7 +928,7 @@ msgstr "Pay to publish"
 msgid "Pending"
 msgstr "Pending"
 
-#: item-contact.php:68
+#: item-contact.php:67
 msgid "Phone number"
 msgstr "Phone number"
 
@@ -992,10 +940,6 @@ msgstr "Photo %1$d of %2$d"
 msgid "Photo viewer"
 msgstr "Photo viewer"
 
-#: item-post.php:76
-msgid "Photos"
-msgstr "Photos"
-
 #: common/search-sidebar.php:250
 msgid "Please sign in to subscribe."
 msgstr "Please sign in to subscribe."
@@ -1003,10 +947,6 @@ msgstr "Please sign in to subscribe."
 #: main.php:78
 msgid "Popular:"
 msgstr "Popular:"
-
-#: admin/settings.php:142
-msgid "Post & edit form location"
-msgstr "Post & edit form location"
 
 #: inc/core-pages.php:125
 msgid "Post a free listing"
@@ -1018,9 +958,9 @@ msgstr "Post a free listing in under two minutes."
 
 #: common/footer.php:59
 #: common/footer.php:96
-#: common/header.php:110
+#: common/header.php:103
 #: inc/core-pages.php:125
-#: item-post.php:36
+#: item-post.php:34
 msgid "Post a listing"
 msgstr "Post a listing"
 
@@ -1040,15 +980,11 @@ msgstr "Previous listing"
 msgid "Previous photo"
 msgstr "Previous photo"
 
-#: item-post.php:68
-msgid "Price"
-msgstr "Price"
-
-#: functions.php:751
+#: functions.php:716
 msgid "Price %1$s – %2$s"
 msgstr "Price %1$s – %2$s"
 
-#: functions.php:753
+#: functions.php:718
 msgid "Price from %s"
 msgstr "Price from %s"
 
@@ -1056,7 +992,7 @@ msgstr "Price from %s"
 msgid "Price range"
 msgstr "Price range"
 
-#: functions.php:755
+#: functions.php:720
 msgid "Price up to %s"
 msgstr "Price up to %s"
 
@@ -1073,7 +1009,7 @@ msgid "Primary"
 msgstr "Primary"
 
 #: common/account-header.php:78
-#: common/header.php:81
+#: common/header.php:74
 msgid "Profile"
 msgstr "Profile"
 
@@ -1089,10 +1025,6 @@ msgstr "Promoted listings"
 msgid "Public profile"
 msgstr "Public profile"
 
-#: item-post.php:177
-msgid "Publish"
-msgstr "Publish"
-
 #: inc/core-pages.php:122
 msgid "Quick links"
 msgstr "Quick links"
@@ -1107,17 +1039,15 @@ msgstr "Refine by category"
 
 #: common/search-sidebar.php:158
 #: common/search-sidebar.php:48
-#: item-post.php:103
-#: item-post.php:116
 msgid "Region"
 msgstr "Region"
 
-#: admin/settings.php:157
+#: admin/settings.php:143
 msgid "Region & city"
 msgstr "Region & city"
 
 #: common/footer.php:126
-#: common/header.php:102
+#: common/header.php:95
 msgid "Register"
 msgstr "Register"
 
@@ -1154,7 +1084,7 @@ msgstr "Reset"
 msgid "Save"
 msgstr "Save"
 
-#: admin/settings.php:231
+#: admin/settings.php:195
 msgid "Save settings"
 msgstr "Save settings"
 
@@ -1168,7 +1098,7 @@ msgstr "Search"
 msgid "Search & Location"
 msgstr "Search & Location"
 
-#: admin/settings.php:165
+#: admin/settings.php:151
 msgid "Search box placeholder"
 msgstr "Search box placeholder"
 
@@ -1180,7 +1110,7 @@ msgstr "Search filters"
 msgid "Search listings"
 msgstr "Search listings"
 
-#: admin/settings.php:154
+#: admin/settings.php:140
 msgid "Search page location"
 msgstr "Search page location"
 
@@ -1188,7 +1118,7 @@ msgstr "Search page location"
 msgid "Search results"
 msgstr "Search results"
 
-#: functions.php:1235
+#: functions.php:1183
 msgid "Search sidebar"
 msgstr "Search sidebar"
 
@@ -1200,7 +1130,7 @@ msgstr "See all"
 msgid "See all listings"
 msgstr "See all listings"
 
-#: item-post.php:56
+#: item-post.php:52
 msgid "Select a category"
 msgstr "Select a category"
 
@@ -1208,7 +1138,7 @@ msgstr "Select a category"
 msgid "Seller"
 msgstr "Seller"
 
-#: item-contact.php:74
+#: item-contact.php:73
 msgid "Sellers reply faster when they know what you want to ask."
 msgstr "Sellers reply faster when they know what you want to ask."
 
@@ -1216,7 +1146,7 @@ msgstr "Sellers reply faster when they know what you want to ask."
 msgid "Selling something?"
 msgstr "Selling something?"
 
-#: item-contact.php:93
+#: item-contact.php:92
 msgid "Send message"
 msgstr "Send message"
 
@@ -1240,17 +1170,13 @@ msgstr "Share this listing"
 msgid "Share…"
 msgstr "Share…"
 
-#: admin/settings.php:227
+#: admin/settings.php:191
 msgid "Show \"Powered by Shopclass\" credit"
 msgstr "Show \"Powered by Shopclass\" credit"
 
 #: admin/settings.php:129
 msgid "Show decorative graphic"
 msgstr "Show decorative graphic"
-
-#: item-post.php:147
-msgid "Show e-mail on the listing page"
-msgstr "Show e-mail on the listing page"
 
 #: admin/settings.php:133
 msgid "Show featured (promoted) listings on the home page"
@@ -1268,7 +1194,7 @@ msgstr "Show phone number"
 msgid "Show popular-category chips"
 msgstr "Show popular-category chips"
 
-#: admin/settings.php:223
+#: admin/settings.php:187
 msgid "Show the post button in the footer"
 msgstr "Show the post button in the footer"
 
@@ -1301,12 +1227,12 @@ msgstr "Skip to content"
 msgid "Social"
 msgstr "Social"
 
-#: functions.php:1302
-#: functions.php:1349
+#: functions.php:1247
+#: functions.php:1282
 msgid "Social icons"
 msgstr "Social icons"
 
-#: admin/settings.php:187
+#: admin/settings.php:172
 msgid "Social links are set in %s."
 msgstr "Social links are set in %s."
 
@@ -1342,13 +1268,13 @@ msgstr "Spam or misleading listing"
 msgid "Status"
 msgstr "Status"
 
-#: functions.php:1203
-#: functions.php:1215
+#: functions.php:1151
+#: functions.php:1163
 msgid "Storefront: Brand"
 msgstr "Storefront: Brand"
 
-#: functions.php:1208
-#: functions.php:1216
+#: functions.php:1156
+#: functions.php:1164
 msgid "Storefront: Settings"
 msgstr "Storefront: Settings"
 
@@ -1402,7 +1328,7 @@ msgstr "Teal"
 msgid "Tell us what's wrong. Reports are confidential."
 msgstr "Tell us what's wrong. Reports are confidential."
 
-#: functions.php:1091
+#: functions.php:1056
 msgid ""
 "That SVG could not be used — it may be malformed, unsafe, or over the size "
 "limit."
@@ -1418,20 +1344,20 @@ msgstr ""
 "The listing may have sold, expired or been removed — or the link was "
 "mistyped. Try searching for what you were after."
 
-#: functions.php:1144
+#: functions.php:1102
 msgid "The logo has been removed."
 msgstr "The logo has been removed."
 
-#: functions.php:1102
-#: functions.php:1127
+#: functions.php:1067
+#: functions.php:1085
 msgid "The logo has been uploaded correctly."
 msgstr "The logo has been uploaded correctly."
 
-#: functions.php:1278
+#: functions.php:1225
 msgid "The page uses the whole width of the content area."
 msgstr "The page uses the whole width of the content area."
 
-#: item-contact.php:42
+#: item-contact.php:41
 msgid ""
 "The seller will see your name and email. Never pay in advance — meet in a "
 "public place and inspect the item first."
@@ -1447,7 +1373,7 @@ msgstr ""
 "The wordmark shown when no logo image is set, and the accessible site name "
 "in every case."
 
-#: functions.php:1182
+#: functions.php:1130
 msgid "Theme settings updated correctly."
 msgstr "Theme settings updated correctly."
 
@@ -1459,7 +1385,7 @@ msgstr "This is how buyers and sellers see you across the marketplace."
 msgid "This is your listing."
 msgstr "This is your listing."
 
-#: functions.php:988
+#: functions.php:953
 msgid "This listing doesn't exist."
 msgstr "This listing doesn't exist."
 
@@ -1479,19 +1405,15 @@ msgstr "This listing is not active yet."
 msgid "This page couldn't be found."
 msgstr "This page couldn't be found."
 
-#: functions.php:1452
+#: functions.php:1374
 msgid "TikTok"
 msgstr "TikTok"
-
-#: item-post.php:59
-msgid "Title"
-msgstr "Title"
 
 #: search.php:111
 msgid "Try widening your filters or clearing the search."
 msgstr "Try widening your filters or clearing the search."
 
-#: functions.php:1448
+#: functions.php:1370
 msgid "Twitter / X"
 msgstr "Twitter / X"
 
@@ -1503,7 +1425,7 @@ msgstr "Typically within 24 hours"
 msgid "Unblock"
 msgstr "Unblock"
 
-#: functions.php:842
+#: functions.php:807
 msgid "Under %s"
 msgstr "Under %s"
 
@@ -1515,19 +1437,19 @@ msgstr "under maintenance"
 msgid "Unfeature"
 msgstr "Unfeature"
 
-#: functions.php:981
+#: functions.php:946
 msgid "Unknown action."
 msgstr "Unknown action."
 
-#: functions.php:1129
+#: functions.php:1087
 msgid "Unsupported file type — upload an SVG, JPG or PNG."
 msgstr "Unsupported file type — upload an SVG, JPG or PNG."
 
-#: functions.php:883
+#: functions.php:848
 msgid "Up to %s"
 msgstr "Up to %s"
 
-#: item-post.php:174
+#: item-post.php:71
 msgid "Update"
 msgstr "Update"
 
@@ -1596,7 +1518,7 @@ msgstr "We'll be back soon"
 msgid "What are you looking for?"
 msgstr "What are you looking for?"
 
-#: functions.php:846
+#: functions.php:811
 msgid "With photos"
 msgstr "With photos"
 
@@ -1604,7 +1526,7 @@ msgstr "With photos"
 msgid "With photos only"
 msgstr "With photos only"
 
-#: functions.php:849
+#: functions.php:814
 msgid "Within %s"
 msgstr "Within %s"
 
@@ -1612,15 +1534,11 @@ msgstr "Within %s"
 msgid "Wrong category"
 msgstr "Wrong category"
 
-#: admin/settings.php:206
-msgid "X (Twitter)"
-msgstr "X (Twitter)"
-
 #: item.php:384
 msgid "Yes"
 msgstr "Yes"
 
-#: functions.php:970
+#: functions.php:935
 msgid "You are not allowed to do that."
 msgstr "You are not allowed to do that."
 
@@ -1633,11 +1551,7 @@ msgstr "You are subscribed to this search."
 msgid "Your account"
 msgstr "Your account"
 
-#: item-post.php:137
-msgid "Your contact information"
-msgstr "Your contact information"
-
-#: item-contact.php:64
+#: item-contact.php:63
 msgid "Your e-mail address"
 msgstr "Your e-mail address"
 
@@ -1649,7 +1563,7 @@ msgstr "Your latest listings"
 msgid "Your main logo, shown in the site header."
 msgstr "Your main logo, shown in the site header."
 
-#: item-contact.php:40
+#: item-contact.php:39
 msgid ""
 "Your message goes to the seller on this site. Read the reply under Messages "
 "in your account. Never pay in advance — meet in a public place and inspect "
@@ -1659,7 +1573,7 @@ msgstr ""
 "in your account. Never pay in advance — meet in a public place and inspect "
 "the item first."
 
-#: item-contact.php:60
+#: item-contact.php:59
 msgid "Your name"
 msgstr "Your name"
 
@@ -1671,8 +1585,7 @@ msgstr "Your orders"
 msgid "Your recent orders"
 msgstr "Your recent orders"
 
-#: admin/settings.php:208
-#: functions.php:1450
+#: functions.php:1372
 msgid "YouTube"
 msgstr "YouTube"
 

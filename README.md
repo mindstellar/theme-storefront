@@ -4,8 +4,8 @@ The default Shopclass theme for classifieds sites. It has a card-grid layout, th
 
 ## Requirements
 
-- Shopclass 7.0.0 or later. Sites on an older core stay on Storefront 1.3.x.
-- PHP 8.0 or later
+- Shopclass 7.2.0 or later. Sites on 7.0 and 7.1 stay on Storefront 2.7.x.
+- PHP 8.2 or later
 - No plugins needed.
 
 ## Install
@@ -26,7 +26,7 @@ Shopclass bundles Storefront and activates it on a fresh install. To install it 
    - **Colour palette**: Teal, Indigo or Violet.
    - **Colour scheme**: Light, Dark or Auto (follow device).
    - **Home / Hero**: **Headline** and **Tagline**, plus switches for the decorative graphic, the popular-category chips and the featured listings row.
-   - **Search & Location**: **Post & edit form location** (autocomplete or dropdowns; on Shopclass 7.1 and newer core's **Location field** setting takes over, a dropdowns site keeps dropdowns and an autocomplete site gets core's one box), **Search page location** (country, region and city; region and city; or autocomplete), **Search box placeholder** and **Default results view** (gallery or list).
+   - **Search & Location**: **Search page location** (country, region and city; region and city; or autocomplete), **Search box placeholder** and **Default results view** (gallery or list).
    - **Footer & Social**: **Footer tagline**, links for Facebook, X, Instagram, YouTube and LinkedIn, the footer post button and the "Powered by Shopclass" credit.
 3. Press **Save**. An empty text field restores its default.
 
