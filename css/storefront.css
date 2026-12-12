@@ -3502,6 +3502,7 @@ body.sf-list .sf-card__desc {
 .sf .oe-page .oe-role-state.refused { background: color-mix(in srgb, var(--color-accent-2) 22%, transparent); color: var(--color-accent-2-ink); }
 .sf .oe-page .oe-role-reason { grid-column: 1 / -1; margin: 6px 0 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); font-size: 13px; overflow-wrap: anywhere; }
 .sf .oe-page .oe-role-reason b { display: block; color: var(--color-muted); }
+.sf .oe-page .oe-role-ask[open] > summary { display: none; }
 .sf .oe-page .oe-role-item .oe-role-more { grid-column: 1 / -1; margin: 8px 0 0; }
 .sf .oe-page .oe-btn[disabled] { opacity: .45; cursor: not-allowed; }
 @media (max-width: 720px) {
