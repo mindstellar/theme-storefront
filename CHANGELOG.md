@@ -4,6 +4,9 @@
 
 ### Changed
 - Requires Shopclass 7.2.
+- Account pages use core's grouped account menu as the tab row, with a Menu row on phones; the theme's own tabs and settings sub-tabs are gone.
+- The header account dropdown lists core's account menu entries.
+- Addresses and API access have a page heading.
 - The post form follows the field order set in Listing basics inside each section, and shows custom fields right after Description. Photos moved into General information.
 - On wide screens the post form puts half-width fields side by side, such as Price, Name, E-mail and Phone.
 - The post form takes its groups, headings, City area and Address from Listing basics; a group with nothing to ask is left out.

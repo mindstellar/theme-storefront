@@ -123,6 +123,13 @@ namespace {
     {
         return $value;
     }
+    function osc_account_nav_items($items = null, $markCurrent = true)
+    {
+        return array(
+            array('name' => 'Dashboard', 'url' => '/dash', 'class' => 'opt_dashboard'),
+            array('name' => 'Log out', 'url' => '/out', 'class' => 'opt_logout'),
+        );
+    }
     function osc_settings_text_value($key, $section, $code)
     {
         return (string) ($GLOBALS['sf_case']['prefs'][$key] ?? '');

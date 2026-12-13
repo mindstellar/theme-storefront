@@ -234,26 +234,6 @@
         });
     }
 
-    // Account tab strips scroll sideways on a phone: bring the current tab into view,
-    // and mark each end that has more tabs past it, so CSS can fade that edge.
-    function bindTabStrips() {
-        document.querySelectorAll('.sf-account-tabs, .sf-settings-nav').forEach(function (strip) {
-            var active = strip.querySelector('.is-active');
-            if (active && strip.scrollWidth > strip.clientWidth) {
-                var a = active.getBoundingClientRect(), s = strip.getBoundingClientRect();
-                strip.scrollLeft += (a.left - s.left) - (s.width - a.width) / 2;
-            }
-            function mark() {
-                var more = strip.scrollWidth - strip.clientWidth - Math.abs(strip.scrollLeft) > 4;
-                strip.toggleAttribute('data-more', more);
-                strip.toggleAttribute('data-more-start', Math.abs(strip.scrollLeft) > 4);
-            }
-            mark();
-            strip.addEventListener('scroll', mark, { passive: true });
-            window.addEventListener('resize', mark);
-        });
-    }
-
     // Confirm guard for destructive links (e.g. owner delete). A real CSP blocks
     // inline onclick, so the confirmation lives here, not in the markup. When the
     // shared branded dialog (#sf-confirm, in the footer) is present it carries the
@@ -355,7 +335,6 @@
         bindMenus();
         bindNavSelects();
         bindDialogs();
-        bindTabStrips();
         bindConfirms();
         bindFlashDismiss();
         bindProfileMonogram();

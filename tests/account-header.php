@@ -6,9 +6,8 @@
  */
 
 /**
- * On a core with osc_account_nav() the account header draws the name band and the page heading
- * and no tab list of its own; on an older core it still draws its tabs and settings sub-tabs.
- * Runs the real partial on stub core functions.
+ * The account header draws the name band and the page heading and no tab list of its own:
+ * core draws the menu. Runs the real partial on stub core functions.
  * Usage:  php tests/account-header.php
  */
 
@@ -40,12 +39,8 @@ if ($count($new, $cls('sf-manage-head')) !== 1) {
     $fail[] = 'core nav: the page heading is missing';
 }
 
-$old = $dom('0', 'user-profile');
-if ($count($old, $cls('sf-account-tabs')) !== 1 || $count($old, $cls('sf-account-tab')) < 3) {
-    $fail[] = 'older core: the theme tabs are missing';
-}
-if ($count($old, $cls('sf-settings-nav__tab')) !== 2) {
-    $fail[] = 'older core: the settings sub-tabs are missing';
+if ($count($dom('1', 'user-api_access'), $cls('sf-manage-head')) !== 1) {
+    $fail[] = 'API access has no page heading';
 }
 
 if ($fail) {

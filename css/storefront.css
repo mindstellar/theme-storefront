@@ -2034,22 +2034,7 @@ body.sf-list .sf-card__desc {
 .sf-account-head__sep { color: color-mix(in srgb, var(--color-text) 35%, transparent); }
 .sf-account-head__actions { display: flex; gap: var(--space-2); flex: none; }
 
-/* Tab strip — one row, current tab underlined; scrolls sideways on small screens
-   rather than stacking, so content stays above the fold. */
-.sf-account-tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 2px solid var(--color-divider); }
-.sf-account-tab {
-    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-    padding: 10px 14px; margin-bottom: -2px; border-bottom: 2px solid transparent;
-    color: var(--color-muted); font-size: 14px; font-weight: 600;
-}
-.sf-account-tab svg { opacity: .85; }
-.sf-account-tab:hover { color: var(--color-text); text-decoration: none; }
-.sf-account-tab.is-active { color: var(--color-accent-ink); border-bottom-color: var(--color-accent); }
-.sf-account-tab.is-active svg { opacity: 1; }
-.sf-account-tabs + .sf-settings-nav { margin-top: calc(var(--space-3) - var(--space-6)); }
 @media (max-width: 640px) {
-    .sf-account-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .sf-account-tabs::-webkit-scrollbar { display: none; }
     .sf-account-head__actions { width: 100%; }
     .sf-account-head__actions .sf-btn { flex: 1 1 auto; }
 }
@@ -2135,16 +2120,6 @@ body.sf-list .sf-card__desc {
     .sf-manage__actions .sf-btn { width: auto; min-width: 44px; padding-inline: var(--space-3); gap: 6px; }
     .sf-manage__actlabel { display: inline; }
 }
-
-/* Account settings sub-navigation — a segmented control for Profile / Username /
-   E-mail / Password, inside the Profile section. */
-/* One-line segmented control — scrolls horizontally on narrow screens rather than
-   wrapping a lone "Password" onto a second row (which reads as a layout hiccup). */
-.sf-settings-nav { display: flex; flex-wrap: nowrap; gap: var(--space-1); padding: var(--space-1); background: var(--color-neutral-100); border-radius: var(--radius-md); overflow-x: auto; scrollbar-width: none; }
-.sf-settings-nav::-webkit-scrollbar { display: none; }
-.sf-settings-nav__tab { flex: none; white-space: nowrap; padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font-family: var(--font-heading); font-weight: 800; font-size: 13px; color: var(--color-muted); }
-.sf-settings-nav__tab:hover { color: var(--color-text); text-decoration: none; }
-.sf-settings-nav__tab.is-active { background: var(--color-surface); color: var(--color-accent-ink); box-shadow: var(--shadow-sm); }
 
 /* Per-listing view count, account grids only */
 .sf-card__views { display: inline-flex; align-items: center; gap: 4px; }
@@ -2641,20 +2616,18 @@ body.sf-list .sf-card__desc {
 .sf .oe-page h2 { font-family: var(--font-heading); font-weight: 800; }
 
 /* Account pages: the theme's band (account_page_before) replaces core's heading,
-   which stays for screen readers. An older core's side menu is hidden the same way. */
-.sf .oe-doc:has(> .oe-account) > .oe-h1,
-.sf .oe-page .oe-account-nav:not(:has(.oe-account-nav-menu)) {
+   which stays for screen readers. */
+.sf .oe-doc:has(> .oe-account) > .oe-h1 {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.sf .oe-page .oe-account { display: block; }
 
 /* Core's account menu as the tab row under the name band. The page's main column is
    flattened so the band, the menu and the heading can be ordered as one stack. */
-.sf .oe-page .oe-account:has(.oe-account-nav-menu) { display: flex; flex-direction: column; }
-.sf .oe-page .oe-account:has(.oe-account-nav-menu) > .oe-account-main,
-.sf .oe-page .oe-account:has(.oe-account-nav-menu) .oe-account-main > .sf-account { display: contents; }
-.sf .oe-page .oe-account:has(.oe-account-nav-menu) .oe-account-main > * { order: 4; }
+.sf .oe-page .oe-account { display: flex; flex-direction: column; }
+.sf .oe-page .oe-account > .oe-account-main,
+.sf .oe-page .oe-account-main > .sf-account { display: contents; }
+.sf .oe-page .oe-account-main > * { order: 4; }
 .sf .oe-page .oe-account-main > .sf-account > .sf-account-head { order: 1; margin-bottom: var(--space-4); }
 .sf .oe-page .oe-account-nav { order: 2; margin-bottom: var(--space-6); }
 .sf .oe-page .oe-account-main > .sf-account > .sf-manage-head { order: 3; margin-bottom: var(--space-4); }
