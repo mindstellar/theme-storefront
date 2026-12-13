@@ -2624,7 +2624,7 @@ body.sf-list .sf-card__desc {
 
 /* Core's account menu as the tab row under the name band. The page's main column is
    flattened so the band, the menu and the heading can be ordered as one stack. */
-.sf .oe-page .oe-account { display: flex; flex-direction: column; }
+.sf .oe-page .oe-account { display: flex; flex-direction: column; align-items: stretch; }
 .sf .oe-page .oe-account > .oe-account-main,
 .sf .oe-page .oe-account-main > .sf-account { display: contents; }
 .sf .oe-page .oe-account-main > * { order: 4; }
