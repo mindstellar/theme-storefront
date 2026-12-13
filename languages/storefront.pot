@@ -82,7 +82,7 @@ msgstr ""
 msgid "Account dashboard"
 msgstr ""
 
-#: common/account-header.php:147
+#: common/account-header.php:152
 msgid "Account settings"
 msgstr ""
 
@@ -102,11 +102,11 @@ msgstr ""
 msgid "Active filters"
 msgstr ""
 
-#: common/account-header.php:164
+#: common/account-header.php:170
 msgid "active listing"
 msgstr ""
 
-#: common/account-header.php:164
+#: common/account-header.php:170
 msgid "active listings"
 msgstr ""
 
@@ -114,8 +114,8 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: common/account-header.php:41
-#: common/account-header.php:88
+#: common/account-header.php:44
+#: common/account-header.php:92
 #: common/footer.php:120
 #: common/header.php:73
 msgid "Alerts"
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Buy and sell locally — real listings, real people, near you."
 msgstr ""
 
-#: common/account-header.php:95
+#: common/account-header.php:99
 msgid "Buy credits"
 msgstr ""
 
@@ -314,7 +314,7 @@ msgstr ""
 msgid "Compact logo (optional)"
 msgstr ""
 
-#: common/account-header.php:111
+#: common/account-header.php:115
 #: item.php:303
 msgid "Company"
 msgstr ""
@@ -327,7 +327,7 @@ msgstr ""
 msgid "Contact support"
 msgstr ""
 
-#: common/account-header.php:90
+#: common/account-header.php:94
 msgid "Conversation"
 msgstr ""
 
@@ -352,8 +352,8 @@ msgstr ""
 msgid "Create a free account"
 msgstr ""
 
-#: common/account-header.php:47
-#: common/account-header.php:94
+#: common/account-header.php:50
+#: common/account-header.php:98
 msgid "Credits"
 msgstr ""
 
@@ -361,7 +361,7 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: common/account-header.php:39
+#: common/account-header.php:42
 #: common/footer.php:117
 #: common/header.php:71
 msgid "Dashboard"
@@ -404,7 +404,7 @@ msgstr ""
 msgid "Delete this?"
 msgstr ""
 
-#: common/account-header.php:93
+#: common/account-header.php:97
 msgid "Delete your account"
 msgstr ""
 
@@ -440,7 +440,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: common/account-header.php:91
+#: common/account-header.php:95
 msgid "Edit profile"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgstr ""
 msgid "Indigo"
 msgstr ""
 
-#: common/account-header.php:111
+#: common/account-header.php:115
 #: item.php:303
 msgid "Individual"
 msgstr ""
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Logos"
 msgstr ""
 
-#: common/account-header.php:173
+#: common/account-header.php:179
 msgid "Manage all"
 msgstr ""
 
@@ -769,7 +769,7 @@ msgstr ""
 msgid "Maximum price"
 msgstr ""
 
-#: common/account-header.php:118
+#: common/account-header.php:122
 #: item.php:312
 msgid "Member since %s"
 msgstr ""
@@ -789,7 +789,7 @@ msgstr ""
 msgid "Message seller"
 msgstr ""
 
-#: common/account-header.php:89
+#: common/account-header.php:93
 msgid "Messages"
 msgstr ""
 
@@ -809,8 +809,8 @@ msgstr ""
 msgid "Most recent"
 msgstr ""
 
-#: common/account-header.php:40
-#: common/account-header.php:87
+#: common/account-header.php:43
+#: common/account-header.php:91
 #: common/footer.php:119
 #: common/header.php:72
 msgid "My listings"
@@ -991,7 +991,7 @@ msgstr ""
 msgid "Primary"
 msgstr ""
 
-#: common/account-header.php:78
+#: common/account-header.php:81
 #: common/header.php:74
 msgid "Profile"
 msgstr ""
@@ -1004,7 +1004,7 @@ msgstr ""
 msgid "Promoted listings"
 msgstr ""
 
-#: common/account-header.php:127
+#: common/account-header.php:131
 msgid "Public profile"
 msgstr ""
 
@@ -1137,7 +1137,7 @@ msgstr ""
 msgid "Sets the primary and secondary accent colours across the site."
 msgstr ""
 
-#: common/account-header.php:44
+#: common/account-header.php:47
 msgid "Settings"
 msgstr ""
 
@@ -1191,8 +1191,8 @@ msgstr ""
 msgid "Sign in"
 msgstr ""
 
-#: common/account-header.php:80
-#: common/account-header.php:92
+#: common/account-header.php:83
+#: common/account-header.php:96
 msgid "Sign-in details"
 msgstr ""
 
@@ -1345,7 +1345,7 @@ msgstr ""
 msgid "Theme settings updated correctly."
 msgstr ""
 
-#: common/account-header.php:168
+#: common/account-header.php:174
 msgid "This is how buyers and sellers see you across the marketplace."
 msgstr ""
 
@@ -1514,7 +1514,7 @@ msgstr ""
 msgid "You are subscribed to this search."
 msgstr ""
 
-#: common/account-header.php:134
+#: common/account-header.php:139
 #: common/footer.php:114
 msgid "Your account"
 msgstr ""
@@ -1523,7 +1523,7 @@ msgstr ""
 msgid "Your e-mail address"
 msgstr ""
 
-#: common/account-header.php:86
+#: common/account-header.php:90
 msgid "Your latest listings"
 msgstr ""
 
@@ -1542,11 +1542,11 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
-#: common/account-header.php:96
+#: common/account-header.php:100
 msgid "Your orders"
 msgstr ""
 
-#: common/account-header.php:86
+#: common/account-header.php:90
 msgid "Your recent orders"
 msgstr ""
 

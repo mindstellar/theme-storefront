@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Partial: the account chrome on core's account pages, hung on core's
- * account_page_before hook: an identity band, the account tabs, the settings
- * sub-tabs, and the page's own heading. Core draws everything below it.
+ * account_page_before hook: an identity band and the page's own heading. Core
+ * draws the account menu and everything below it; older cores get the theme's tabs.
  * Reads $sf_page, the core page slug the hook passed.
  */
 
@@ -33,52 +33,56 @@ $sf_shopper = osc_is_shopper();
 // Live listings only: the figure a seller watches, one COUNT on their own rows.
 $sf_active = $sf_shopper ? 0 : (int) Item::getInstance()->countItemTypesByUserID(osc_logged_user_id(), 'active');
 
-$sf_settings = in_array($sf_page, array('user-profile', 'user-signin', 'user-delete_account'), true);
-// The pay step is about one listing, so it sits under My listings, not Credits.
-$sf_tabs = array(
-    array('name' => __('Dashboard', 'storefront'),   'url' => osc_user_dashboard_url(),  'icon' => 'layout', 'current' => $sf_page === 'user-dashboard'),
-    array('name' => __('My listings', 'storefront'), 'url' => osc_user_list_items_url(), 'icon' => 'list',   'current' => in_array($sf_page, array('user-items', 'billing-publish'), true), 'seller' => true),
-    array('name' => __('Alerts', 'storefront'),      'url' => osc_user_alerts_url(),     'icon' => 'bell',   'current' => $sf_page === 'user-alerts', 'seller' => true),
-    // "Settings", not "Profile": the sub-tabs below own "Profile". `soft` keeps it
-    // active without a second aria-current, which the sub-tab carries.
-    array('name' => __('Settings', 'storefront'),    'url' => osc_user_profile_url(),    'icon' => 'settings', 'soft' => true, 'current' => $sf_settings),
-);
-if (osc_billing_enabled()) {
-    $sf_tabs[] = array('name' => __('Credits', 'storefront'), 'url' => osc_billing_wallet_url(), 'icon' => 'credit-card', 'current' => osc_get_osclass_location() === 'billing' && $sf_page !== 'billing-publish', 'seller' => true);
-}
-if ($sf_shopper) {
-    $sf_tabs = array_values(array_filter($sf_tabs, static fn (array $sf_t): bool => empty($sf_t['seller'])));
-}
-
-// Entries plugins and core add through user_menu_filter, such as a plugin's account page.
-// The ones the tabs above already cover are skipped.
-$sf_covered = array('opt_dashboard', 'opt_items', 'opt_alerts', 'opt_account', 'opt_signin', 'opt_publicprofile', 'opt_logout', 'opt_billing_wallet', 'opt_billing_buy');
-$sf_where   = static function (string $url): array {
-    $parts = parse_url($url) ?: array();
-    parse_str((string) ($parts['query'] ?? ''), $query);
-
-    return array($parts['path'] ?? '', $query['page'] ?? '', $query['action'] ?? '', $query['route'] ?? '');
-};
-$sf_here = $sf_where((string) ($_SERVER['REQUEST_URI'] ?? ''));
-foreach ((array) osc_apply_filter('user_menu_filter', array()) as $sf_extra) {
-    if (!is_array($sf_extra) || empty($sf_extra['url']) || empty($sf_extra['name']) || in_array($sf_extra['class'] ?? '', $sf_covered, true)) {
-        continue;
+// Core draws the account menu itself. Older cores have no osc_account_nav(), so the theme keeps its own tabs for them.
+$sf_core_nav = function_exists('osc_account_nav');
+if (!$sf_core_nav) {
+    $sf_settings = in_array($sf_page, array('user-profile', 'user-signin', 'user-delete_account'), true);
+    // The pay step is about one listing, so it sits under My listings, not Credits.
+    $sf_tabs = array(
+        array('name' => __('Dashboard', 'storefront'),   'url' => osc_user_dashboard_url(),  'icon' => 'layout', 'current' => $sf_page === 'user-dashboard'),
+        array('name' => __('My listings', 'storefront'), 'url' => osc_user_list_items_url(), 'icon' => 'list',   'current' => in_array($sf_page, array('user-items', 'billing-publish'), true), 'seller' => true),
+        array('name' => __('Alerts', 'storefront'),      'url' => osc_user_alerts_url(),     'icon' => 'bell',   'current' => $sf_page === 'user-alerts', 'seller' => true),
+        // "Settings", not "Profile": the sub-tabs below own "Profile". `soft` keeps it
+        // active without a second aria-current, which the sub-tab carries.
+        array('name' => __('Settings', 'storefront'),    'url' => osc_user_profile_url(),    'icon' => 'settings', 'soft' => true, 'current' => $sf_settings),
+    );
+    if (osc_billing_enabled()) {
+        $sf_tabs[] = array('name' => __('Credits', 'storefront'), 'url' => osc_billing_wallet_url(), 'icon' => 'credit-card', 'current' => osc_get_osclass_location() === 'billing' && $sf_page !== 'billing-publish', 'seller' => true);
     }
-    $sf_msg = ($sf_extra['class'] ?? '') === 'opt_messages';
-    $sf_tabs[] = array(
-        'name'    => (string) $sf_extra['name'],
-        'url'     => (string) $sf_extra['url'],
-        'icon'    => $sf_msg ? 'message-circle' : 'zap',
-        'current' => $sf_msg ? in_array($sf_page, array('user-messages', 'user-conversation'), true) : $sf_where((string) $sf_extra['url']) === $sf_here,
+    if ($sf_shopper) {
+        $sf_tabs = array_values(array_filter($sf_tabs, static fn (array $sf_t): bool => empty($sf_t['seller'])));
+    }
+
+    // Entries plugins and core add through user_menu_filter, such as a plugin's account page.
+    // The ones the tabs above already cover are skipped.
+    $sf_covered = array('opt_dashboard', 'opt_items', 'opt_alerts', 'opt_account', 'opt_signin', 'opt_publicprofile', 'opt_logout', 'opt_billing_wallet', 'opt_billing_buy');
+    $sf_where   = static function (string $url): array {
+        $parts = parse_url($url) ?: array();
+        parse_str((string) ($parts['query'] ?? ''), $query);
+
+        return array($parts['path'] ?? '', $query['page'] ?? '', $query['action'] ?? '', $query['route'] ?? '');
+    };
+    $sf_here = $sf_where((string) ($_SERVER['REQUEST_URI'] ?? ''));
+    foreach ((array) osc_apply_filter('user_menu_filter', array()) as $sf_extra) {
+        if (!is_array($sf_extra) || empty($sf_extra['url']) || empty($sf_extra['name']) || in_array($sf_extra['class'] ?? '', $sf_covered, true)) {
+            continue;
+        }
+        $sf_msg = ($sf_extra['class'] ?? '') === 'opt_messages';
+        $sf_tabs[] = array(
+            'name'    => (string) $sf_extra['name'],
+            'url'     => (string) $sf_extra['url'],
+            'icon'    => $sf_msg ? 'message-circle' : 'zap',
+            'current' => $sf_msg ? in_array($sf_page, array('user-messages', 'user-conversation'), true) : $sf_where((string) $sf_extra['url']) === $sf_here,
+        );
+    }
+
+    $sf_settings_tabs = array(
+        // Delete account is reached from the profile page, so it keeps Profile lit.
+        array('name' => __('Profile', 'storefront'),          'url' => osc_user_profile_url(),      'current' => in_array($sf_page, array('user-profile', 'user-delete_account'), true)),
+        // Core draws email, username and password on one page.
+        array('name' => __('Sign-in details', 'storefront'), 'url' => osc_change_user_email_url(), 'current' => $sf_page === 'user-signin'),
     );
 }
-
-$sf_settings_tabs = array(
-    // Delete account is reached from the profile page, so it keeps Profile lit.
-    array('name' => __('Profile', 'storefront'),          'url' => osc_user_profile_url(),      'current' => in_array($sf_page, array('user-profile', 'user-delete_account'), true)),
-    // Core draws email, username and password on one page.
-    array('name' => __('Sign-in details', 'storefront'), 'url' => osc_change_user_email_url(), 'current' => $sf_page === 'user-signin'),
-);
 
 // The heading each page had when the theme drew it; core's own h1 is kept for
 // screen readers and hidden on screen (css/storefront.css).
@@ -131,6 +135,7 @@ $sf_titles = array(
     <?php } ?>
 </header>
 
+<?php if (!$sf_core_nav) { ?>
 <nav class="sf-account-tabs" aria-label="<?php echo osc_esc_html(__('Your account', 'storefront')); ?>">
     <?php foreach ($sf_tabs as $sf_tab) { ?>
         <a class="sf-account-tab<?php echo $sf_tab['current'] ? ' is-active' : ''; ?>"
@@ -152,6 +157,7 @@ $sf_titles = array(
             </a>
         <?php } ?>
     </nav>
+<?php } ?>
 <?php } ?>
 
 <?php if (isset($sf_titles[$sf_page])) { ?>
