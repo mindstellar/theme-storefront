@@ -3386,16 +3386,16 @@ body.sf-list .sf-card__desc {
 }
 
 /* Sign-in details: full-width cards laid out like the Profile cards. */
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) { max-width: none; box-shadow: var(--shadow-sm); }
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > h2 { font-size: 18px; margin: 0 0 var(--space-2); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) { max-width: none; box-shadow: var(--shadow-sm); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > h2 { font-size: 18px; margin: 0 0 var(--space-2); }
 @media (min-width: 900px) {
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) {
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) {
         display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: var(--space-8); align-items: start;
     }
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > h2 { grid-column: 1; grid-row: 1 / span 20; margin: 0; padding-top: 6px; }
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > :not(h2) { grid-column: 2; }
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > h2 { grid-column: 1; grid-row: 1 / span 20; margin: 0; padding-top: 6px; }
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > :not(h2) { grid-column: 2; }
 }
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > .oe-muted { margin: 0 0 var(--space-4); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > .oe-muted { margin: 0 0 var(--space-4); }
 
 /* Delete account: the Profile page's danger card. */
 .sf .oe-page .oe-account-main > form.osc-user-delete-account {
