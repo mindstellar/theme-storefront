@@ -3174,18 +3174,6 @@ body.sf-list .sf-card__desc {
 }
 .sf .oe-page .oe-account-main > form:not(:has(.oe-group)) { max-width: 440px; }
 
-/* A tab strip fades each end that has more tabs past it (storefront-core.js sets data-more, data-more-start). */
-:is(.sf-account-tabs, .sf-settings-nav):is([data-more], [data-more-start]) {
-    --sf-fade-start: #000; --sf-fade-end: #000;
-    -webkit-mask-image: linear-gradient(to right, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-    mask-image: linear-gradient(to right, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-}
-:is(.sf-account-tabs, .sf-settings-nav)[data-more] { --sf-fade-end: transparent; }
-:is(.sf-account-tabs, .sf-settings-nav)[data-more-start] { --sf-fade-start: transparent; }
-[dir="rtl"] :is(.sf-account-tabs, .sf-settings-nav):is([data-more], [data-more-start]) {
-    -webkit-mask-image: linear-gradient(to left, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-    mask-image: linear-gradient(to left, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-}
 .sf .oe-page .oe-check input[type=checkbox] { accent-color: var(--color-accent); width: 16px; height: 16px; }
 /* A failed form shows its reason inside the form, so the same flash above the page is left out. */
 .sf:has(.oe-form-error, .sf-form-error) .flashmessage-error { display: none; }
@@ -3389,7 +3377,7 @@ body.sf-list .sf-card__desc {
 :root[data-theme="dark"] .sf-filters__promo :is(h3, p) { color: var(--color-text); }
 :root[data-theme="dark"] .sf-state--ok { background: color-mix(in srgb, var(--color-accent) 20%, var(--color-surface)); color: var(--color-accent-ink); }
 :root[data-theme="dark"] .sf-state--warn { background: color-mix(in srgb, var(--color-accent-2) 20%, var(--color-surface)); color: var(--color-accent-2-ink); }
-:root[data-theme="dark"] :is(.sf .oe-page .oe-tabs [aria-current], .sf-settings-nav__tab.is-active) {
+:root[data-theme="dark"] .sf .oe-page .oe-tabs [aria-current] {
     background: var(--color-neutral-300); box-shadow: var(--shadow-md);
 }
 @media (prefers-color-scheme: dark) {
@@ -3401,7 +3389,7 @@ body.sf-list .sf-card__desc {
     :root[data-theme="auto"] .sf-filters__promo :is(h3, p) { color: var(--color-text); }
     :root[data-theme="auto"] .sf-state--ok { background: color-mix(in srgb, var(--color-accent) 20%, var(--color-surface)); color: var(--color-accent-ink); }
     :root[data-theme="auto"] .sf-state--warn { background: color-mix(in srgb, var(--color-accent-2) 20%, var(--color-surface)); color: var(--color-accent-2-ink); }
-    :root[data-theme="auto"] :is(.sf .oe-page .oe-tabs [aria-current], .sf-settings-nav__tab.is-active) {
+    :root[data-theme="auto"] .sf .oe-page .oe-tabs [aria-current] {
         background: var(--color-neutral-300); box-shadow: var(--shadow-md);
     }
 }
