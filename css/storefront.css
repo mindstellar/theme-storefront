@@ -2034,22 +2034,7 @@ body.sf-list .sf-card__desc {
 .sf-account-head__sep { color: color-mix(in srgb, var(--color-text) 35%, transparent); }
 .sf-account-head__actions { display: flex; gap: var(--space-2); flex: none; }
 
-/* Tab strip — one row, current tab underlined; scrolls sideways on small screens
-   rather than stacking, so content stays above the fold. */
-.sf-account-tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 2px solid var(--color-divider); }
-.sf-account-tab {
-    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-    padding: 10px 14px; margin-bottom: -2px; border-bottom: 2px solid transparent;
-    color: var(--color-muted); font-size: 14px; font-weight: 600;
-}
-.sf-account-tab svg { opacity: .85; }
-.sf-account-tab:hover { color: var(--color-text); text-decoration: none; }
-.sf-account-tab.is-active { color: var(--color-accent-ink); border-bottom-color: var(--color-accent); }
-.sf-account-tab.is-active svg { opacity: 1; }
-.sf-account-tabs + .sf-settings-nav { margin-top: calc(var(--space-3) - var(--space-6)); }
 @media (max-width: 640px) {
-    .sf-account-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .sf-account-tabs::-webkit-scrollbar { display: none; }
     .sf-account-head__actions { width: 100%; }
     .sf-account-head__actions .sf-btn { flex: 1 1 auto; }
 }
@@ -2135,16 +2120,6 @@ body.sf-list .sf-card__desc {
     .sf-manage__actions .sf-btn { width: auto; min-width: 44px; padding-inline: var(--space-3); gap: 6px; }
     .sf-manage__actlabel { display: inline; }
 }
-
-/* Account settings sub-navigation — a segmented control for Profile / Username /
-   E-mail / Password, inside the Profile section. */
-/* One-line segmented control — scrolls horizontally on narrow screens rather than
-   wrapping a lone "Password" onto a second row (which reads as a layout hiccup). */
-.sf-settings-nav { display: flex; flex-wrap: nowrap; gap: var(--space-1); padding: var(--space-1); background: var(--color-neutral-100); border-radius: var(--radius-md); overflow-x: auto; scrollbar-width: none; }
-.sf-settings-nav::-webkit-scrollbar { display: none; }
-.sf-settings-nav__tab { flex: none; white-space: nowrap; padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font-family: var(--font-heading); font-weight: 800; font-size: 13px; color: var(--color-muted); }
-.sf-settings-nav__tab:hover { color: var(--color-text); text-decoration: none; }
-.sf-settings-nav__tab.is-active { background: var(--color-surface); color: var(--color-accent-ink); box-shadow: var(--shadow-sm); }
 
 /* Per-listing view count, account grids only */
 .sf-card__views { display: inline-flex; align-items: center; gap: 4px; }
@@ -2640,14 +2615,60 @@ body.sf-list .sf-card__desc {
 .sf .oe-page .oe-h1 { font-family: var(--font-heading); font-weight: 800; font-size: 32px; letter-spacing: -.01em; margin: 0 0 var(--space-4); }
 .sf .oe-page h2 { font-family: var(--font-heading); font-weight: 800; }
 
-/* Account pages: the theme's band and tabs (account_page_before) replace core's
-   heading and side menu, which stay in the page for screen readers only. */
-.sf .oe-doc:has(> .oe-account) > .oe-h1,
-.sf .oe-page .oe-account-nav {
+/* Account pages: the theme's band (account_page_before) replaces core's heading,
+   which stays for screen readers. */
+.sf .oe-doc:has(> .oe-account) > .oe-h1 {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.sf .oe-page .oe-account { display: block; }
+
+/* Core's account menu as the tab row under the name band. The page's main column is
+   flattened so the band, the menu and the heading can be ordered as one stack. */
+.sf .oe-page .oe-account { display: flex; flex-direction: column; align-items: stretch; }
+.sf .oe-page .oe-account > .oe-account-main,
+.sf .oe-page .oe-account-main > .sf-account { display: contents; }
+.sf .oe-page .oe-account-main > * { order: 4; }
+.sf .oe-page .oe-account-main > .sf-account > .sf-account-head { order: 1; margin-bottom: var(--space-4); }
+.sf .oe-page .oe-account-nav { order: 2; margin-bottom: var(--space-6); }
+.sf .oe-page .oe-account-main > .sf-account > .sf-manage-head { order: 3; margin-bottom: var(--space-4); }
+.sf .oe-page .oe-account-nav h2, .sf .oe-page .oe-account-nav-heading,
+.sf .oe-page .oe-account-nav-toggle { display: none; }
+.sf .oe-page .oe-account-nav-menu { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 2px solid var(--color-divider); }
+.sf .oe-page .oe-account-nav-section { display: contents; }
+.sf .oe-page .oe-account-nav-menu ul { display: contents; list-style: none; margin: 0; padding: 0; }
+.sf .oe-page .oe-account-nav-menu::details-content { display: contents; }
+.sf .oe-page .oe-account-nav-menu li { display: flex; }
+.sf .oe-page .oe-account-nav-section li:first-child,
+.sf .oe-page .oe-account-nav-end li:first-child { margin-inline-start: var(--space-2); padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--color-divider); }
+.sf .oe-page .oe-account-nav-menu a {
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    padding: 10px 14px; margin: 0 0 -2px; border-radius: 0; border-bottom: 2px solid transparent;
+    color: var(--color-muted); font-size: 14px; font-weight: 600; text-decoration: none; background: none;
+}
+.sf .oe-page .oe-account-nav-menu a:hover { color: var(--color-text); background: none; text-decoration: none; }
+.sf .oe-page .oe-account-nav-menu a[aria-current="page"] { color: var(--color-accent-ink); border-bottom-color: var(--color-accent); background: none; }
+.sf .oe-page .oe-nav-icon { inline-size: 16px; block-size: 16px; flex: none; color: inherit; opacity: .85; }
+@media (max-width: 60rem) {
+    .sf .oe-page .oe-account-nav-toggle {
+        display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+        padding: 10px 14px; border: 1px solid var(--color-divider); border-radius: var(--radius-md); background: var(--color-surface);
+    }
+    .sf .oe-page .oe-account-nav-toggle::-webkit-details-marker { display: none; }
+    .sf .oe-page .oe-account-nav-toggle > span { color: var(--color-muted); }
+    .sf .oe-page .oe-account-nav-toggle::after { content: ""; margin-inline-start: auto; inline-size: 8px; block-size: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .sf .oe-page .oe-account-nav-menu[open] > .oe-account-nav-toggle::after { transform: rotate(-135deg); }
+    .sf .oe-page .oe-account-nav-menu { display: block; border-bottom: 0; }
+    .sf .oe-page .oe-account-nav-menu::details-content { display: block; }
+    .sf .oe-page .oe-account-nav-menu[open] > .oe-account-nav-toggle { margin-bottom: var(--space-2); }
+    .sf .oe-page .oe-account-nav-menu ul { display: block; }
+    .sf .oe-page .oe-account-nav-section { display: block; }
+    .sf .oe-page .oe-account-nav-heading { display: block; margin: var(--space-3) 0 var(--space-1); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+    .sf .oe-page .oe-account-nav-section li:first-child,
+    .sf .oe-page .oe-account-nav-end li:first-child { margin: 0; padding: 0; border: 0; }
+    .sf .oe-page .oe-account-nav-end { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-divider); }
+    .sf .oe-page .oe-account-nav-menu a { display: flex; margin: 0; padding: 10px 12px; border-bottom: 0; border-radius: var(--radius-sm); }
+    .sf .oe-page .oe-account-nav-menu a[aria-current="page"] { background: var(--color-neutral-100); }
+}
 .sf .oe-page .oe-account-main > .sf-account { margin-bottom: var(--space-6); }
 .sf .oe-page .oe-dashboard-intro, .sf .oe-page .oe-dashboard-actions,
 .sf .oe-page .oe-dashboard-title,
@@ -3153,18 +3174,6 @@ body.sf-list .sf-card__desc {
 }
 .sf .oe-page .oe-account-main > form:not(:has(.oe-group)) { max-width: 440px; }
 
-/* A tab strip fades each end that has more tabs past it (storefront-core.js sets data-more, data-more-start). */
-:is(.sf-account-tabs, .sf-settings-nav):is([data-more], [data-more-start]) {
-    --sf-fade-start: #000; --sf-fade-end: #000;
-    -webkit-mask-image: linear-gradient(to right, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-    mask-image: linear-gradient(to right, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-}
-:is(.sf-account-tabs, .sf-settings-nav)[data-more] { --sf-fade-end: transparent; }
-:is(.sf-account-tabs, .sf-settings-nav)[data-more-start] { --sf-fade-start: transparent; }
-[dir="rtl"] :is(.sf-account-tabs, .sf-settings-nav):is([data-more], [data-more-start]) {
-    -webkit-mask-image: linear-gradient(to left, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-    mask-image: linear-gradient(to left, var(--sf-fade-start), #000 28px, #000 calc(100% - 28px), var(--sf-fade-end));
-}
 .sf .oe-page .oe-check input[type=checkbox] { accent-color: var(--color-accent); width: 16px; height: 16px; }
 /* A failed form shows its reason inside the form, so the same flash above the page is left out. */
 .sf:has(.oe-form-error, .sf-form-error) .flashmessage-error { display: none; }
@@ -3368,7 +3377,7 @@ body.sf-list .sf-card__desc {
 :root[data-theme="dark"] .sf-filters__promo :is(h3, p) { color: var(--color-text); }
 :root[data-theme="dark"] .sf-state--ok { background: color-mix(in srgb, var(--color-accent) 20%, var(--color-surface)); color: var(--color-accent-ink); }
 :root[data-theme="dark"] .sf-state--warn { background: color-mix(in srgb, var(--color-accent-2) 20%, var(--color-surface)); color: var(--color-accent-2-ink); }
-:root[data-theme="dark"] :is(.sf .oe-page .oe-tabs [aria-current], .sf-settings-nav__tab.is-active) {
+:root[data-theme="dark"] .sf .oe-page .oe-tabs [aria-current] {
     background: var(--color-neutral-300); box-shadow: var(--shadow-md);
 }
 @media (prefers-color-scheme: dark) {
@@ -3380,22 +3389,22 @@ body.sf-list .sf-card__desc {
     :root[data-theme="auto"] .sf-filters__promo :is(h3, p) { color: var(--color-text); }
     :root[data-theme="auto"] .sf-state--ok { background: color-mix(in srgb, var(--color-accent) 20%, var(--color-surface)); color: var(--color-accent-ink); }
     :root[data-theme="auto"] .sf-state--warn { background: color-mix(in srgb, var(--color-accent-2) 20%, var(--color-surface)); color: var(--color-accent-2-ink); }
-    :root[data-theme="auto"] :is(.sf .oe-page .oe-tabs [aria-current], .sf-settings-nav__tab.is-active) {
+    :root[data-theme="auto"] .sf .oe-page .oe-tabs [aria-current] {
         background: var(--color-neutral-300); box-shadow: var(--shadow-md);
     }
 }
 
 /* Sign-in details: full-width cards laid out like the Profile cards. */
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) { max-width: none; box-shadow: var(--shadow-sm); }
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > h2 { font-size: 18px; margin: 0 0 var(--space-2); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) { max-width: none; box-shadow: var(--shadow-sm); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > h2 { font-size: 18px; margin: 0 0 var(--space-2); }
 @media (min-width: 900px) {
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) {
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) {
         display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: var(--space-8); align-items: start;
     }
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > h2 { grid-column: 1; grid-row: 1 / span 20; margin: 0; padding-top: 6px; }
-    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > :not(h2) { grid-column: 2; }
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > h2 { grid-column: 1; grid-row: 1 / span 20; margin: 0; padding-top: 6px; }
+    .sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > :not(h2) { grid-column: 2; }
 }
-.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password) > .oe-muted { margin: 0 0 var(--space-4); }
+.sf .oe-page .oe-account-main > .oe-panel:is(#email, #username, #password, #sign-out-all) > .oe-muted { margin: 0 0 var(--space-4); }
 
 /* Delete account: the Profile page's danger card. */
 .sf .oe-page .oe-account-main > form.osc-user-delete-account {

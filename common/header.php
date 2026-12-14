@@ -61,18 +61,8 @@
                             <?php echo storefront_icon('chevron-down', 16); ?>
                         </button>
                         <?php
-                        // Through user_menu_filter, the same hook osc_private_user_menu() applies, so a
-                        // plugin adding an account entry reaches this theme without knowing it exists.
-                        // Only the entries above the separator are filtered: log out stays put below it,
-                        // where a plugin cannot displace it. Core's 'class' is carried onto the anchor
-                        // for plugin CSS; the markup stays the theme's own, since the core helper emits
-                        // a <ul> this dropdown has no place for.
-                        $sf_account_menu = osc_apply_filter('user_menu_filter', array(
-                            array('name' => __('Dashboard', 'storefront'),   'url' => osc_user_dashboard_url(),  'class' => 'opt_dashboard'),
-                            array('name' => __('My listings', 'storefront'), 'url' => osc_user_list_items_url(), 'class' => 'opt_items'),
-                            array('name' => __('Alerts', 'storefront'),      'url' => osc_user_alerts_url(),     'class' => 'opt_alerts'),
-                            array('name' => __('Profile', 'storefront'),     'url' => osc_user_profile_url(),    'class' => 'opt_account'),
-                        ));
+                        // Core's account menu entries; log out stays below the separator.
+                        $sf_account_menu = array_filter(osc_account_nav_items(null, false), static fn (array $sf_e): bool => ($sf_e['class'] ?? '') !== 'opt_logout');
                         ?>
                         <div class="sf-account__menu" id="sf-account-menu" role="menu" hidden>
                             <?php foreach ($sf_account_menu as $sf_item) {
