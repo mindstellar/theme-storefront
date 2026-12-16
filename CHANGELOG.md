@@ -1,15 +1,21 @@
 # Changelog
 
-## Unreleased
+## 2.8.0
 
 ### Changed
-- Requires Shopclass 7.2.
-- Account pages use core's grouped account menu as the tab row, with a Menu row on phones; the theme's own tabs and settings sub-tabs are gone.
-- The header account dropdown lists core's account menu entries.
-- Addresses and API access have a page heading.
-- The post form follows the field order set in Listing basics inside each section, and shows custom fields right after Description. Photos moved into General information.
-- On wide screens the post form puts half-width fields side by side, such as Price, Name, E-mail and Phone.
-- The post form takes its groups, headings, City area and Address from Listing basics; a group with nothing to ask is left out.
+- Links and forms keep the visitor's language on Shopclass 7.3 and later.
+- Requires Shopclass 7.2.0.beta2.
+- The account tabs and header menu show the same grouped account links.
+- Phones show a Menu button above the account page.
+- Addresses and API access have page headings.
+- The posting form follows the groups, headings and field order in Listing basics.
+- Custom fields follow Description, and photos appear under General information.
+- Short fields sit side by side on wide screens. Empty groups stay hidden.
+- Role requests use the full row and hide the Ask button while open.
+
+### Fixed
+- Account tabs stay in a row across browsers.
+- Account cards, including Sign out of all devices, fill the available width.
 
 ## 2.7.2
 
