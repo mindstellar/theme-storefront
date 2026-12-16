@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Changed
-- Requires Shopclass 7.2.
+- Requires Shopclass 7.3.
+- Suggests 4:3 photo sizes (480x360, 960x720, 1600x1200) and cards pick the sharpest photo size for the screen.
 - Account pages use core's grouped account menu as the tab row, with a Menu row on phones; the theme's own tabs and settings sub-tabs are gone.
 - The header account dropdown lists core's account menu entries.
 - Addresses and API access have a page heading.

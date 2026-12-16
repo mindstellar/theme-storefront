@@ -9,8 +9,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Language: \n"
 
-#: common/loop.php:123
-#: common/loop.php:70
+#: common/loop.php:121
+#: common/loop.php:69
 msgid "—"
 msgstr ""
 
@@ -32,14 +32,14 @@ msgstr ""
 msgid "%1$s · %2$d credits"
 msgstr ""
 
-#: item.php:315
+#: item.php:267
 #: main.php:104
 msgid "%d listing"
 msgid_plural "%d listings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: item.php:151
+#: common/item-gallery.php:38
 msgid "%d photos"
 msgstr ""
 
@@ -59,7 +59,7 @@ msgstr ""
 msgid "%s to be emailed when a new listing matches this search."
 msgstr ""
 
-#: item.php:438
+#: item.php:390
 msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] ""
@@ -70,7 +70,7 @@ msgstr[1] ""
 msgid "About"
 msgstr ""
 
-#: functions.php:1180
+#: functions.php:1186
 msgid "Above the copyright line, on every page"
 msgstr ""
 
@@ -78,7 +78,7 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: functions.php:1191
+#: functions.php:1197
 msgid "Account dashboard"
 msgstr ""
 
@@ -86,7 +86,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: item.php:272
+#: item.php:224
 msgid "Activate"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Addresses"
 msgstr ""
 
-#: item.php:256
+#: item.php:208
 msgid "Admin"
 msgstr ""
 
@@ -189,21 +189,21 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: functions.php:1184
+#: functions.php:1190
 msgid "Below the filters on the search page"
 msgstr ""
 
-#: functions.php:1188
+#: functions.php:1194
 msgid "Beside a listing"
 msgstr ""
 
-#: item.php:269
+#: item.php:221
 msgid "Block"
 msgstr ""
 
 #: common/loop.php:27
 #: common/manage-list.php:55
-#: item.php:259
+#: item.php:211
 msgid "Blocked"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgstr ""
 msgid "Brand tagline shown in the footer. Leave empty to use the default."
 msgstr ""
 
-#: functions.php:1242
+#: functions.php:1248
 #: search.php:25
 msgid "Browse"
 msgstr ""
@@ -272,11 +272,11 @@ msgstr ""
 msgid "Change language"
 msgstr ""
 
-#: common/loop.php:116
-#: common/loop.php:56
+#: common/loop.php:114
+#: common/loop.php:55
 #: common/manage-list.php:110
-#: item.php:195
-#: item.php:555
+#: item.php:147
+#: item.php:507
 msgid "Check with seller"
 msgstr ""
 
@@ -293,10 +293,10 @@ msgstr ""
 msgid "Clear filters"
 msgstr ""
 
-#: item.php:572
-#: item.php:586
-#: item.php:619
-#: item.php:630
+#: common/item-lightbox.php:18
+#: item.php:524
+#: item.php:538
+#: item.php:571
 msgid "Close"
 msgstr ""
 
@@ -317,7 +317,7 @@ msgid "Compact logo (optional)"
 msgstr ""
 
 #: common/account-header.php:66
-#: item.php:303
+#: item.php:255
 msgid "Company"
 msgstr ""
 
@@ -333,7 +333,7 @@ msgstr ""
 msgid "Conversation"
 msgstr ""
 
-#: item.php:595
+#: item.php:547
 msgid "Copy"
 msgstr ""
 
@@ -350,7 +350,7 @@ msgstr ""
 msgid "Country, region & city"
 msgstr ""
 
-#: item.php:331
+#: item.php:283
 msgid "Create a free account"
 msgstr ""
 
@@ -366,7 +366,7 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: item.php:271
+#: item.php:223
 msgid "Deactivate"
 msgstr ""
 
@@ -375,15 +375,15 @@ msgid "Default results view"
 msgstr ""
 
 #: common/footer.php:208
-#: common/loop.php:88
+#: common/loop.php:87
 #: common/manage-list.php:77
-#: item.php:230
+#: item.php:182
 msgid "Delete"
 msgstr ""
 
-#: common/loop.php:88
+#: common/loop.php:87
 #: common/manage-list.php:82
-#: item.php:227
+#: item.php:179
 msgid "Delete “%s”? This cannot be undone."
 msgstr ""
 
@@ -392,10 +392,10 @@ msgstr ""
 msgid "Delete comment"
 msgstr ""
 
-#: common/loop.php:88
+#: common/loop.php:87
 #: common/manage-list.php:78
-#: item.php:228
-#: item.php:229
+#: item.php:180
+#: item.php:181
 msgid "Delete listing"
 msgstr ""
 
@@ -411,15 +411,15 @@ msgstr ""
 msgid "Delete your comment? This cannot be undone."
 msgstr ""
 
-#: item.php:356
+#: item.php:308
 msgid "Description"
 msgstr ""
 
-#: item.php:458
+#: item.php:410
 msgid "Details"
 msgstr ""
 
-#: item.php:641
+#: common/item-lightbox.php:31
 msgid "Download"
 msgstr ""
 
@@ -427,15 +427,15 @@ msgstr ""
 msgid "Duplicated listing"
 msgstr ""
 
-#: functions.php:1249
+#: functions.php:1255
 msgid ""
 "Each link shows as an icon picked from its address, such as TikTok or "
 "Facebook; other sites get a plain link icon."
 msgstr ""
 
-#: common/loop.php:87
+#: common/loop.php:86
 #: common/manage-list.php:75
-#: item.php:225
+#: item.php:177
 msgid "Edit"
 msgstr ""
 
@@ -454,22 +454,22 @@ msgstr ""
 #: common/item-sidebar.php:20
 #: common/loop.php:29
 #: common/manage-list.php:57
-#: item.php:262
+#: item.php:214
 msgid "Expired"
 msgstr ""
 
-#: functions.php:1369
+#: functions.php:1375
 msgid "Facebook"
 msgstr ""
 
-#: item.php:276
+#: item.php:228
 msgid "Feature"
 msgstr ""
 
-#: common/loop.php:106
+#: common/loop.php:104
 #: common/loop.php:34
 #: common/manage-list.php:65
-#: item.php:263
+#: item.php:215
 #: main.php:122
 msgid "Featured"
 msgstr ""
@@ -511,8 +511,8 @@ msgstr ""
 msgid "Flagged"
 msgstr ""
 
-#: functions.php:1179
-#: functions.php:1245
+#: functions.php:1185
+#: functions.php:1251
 msgid "Footer"
 msgstr ""
 
@@ -524,8 +524,8 @@ msgstr ""
 msgid "Footer tagline"
 msgstr ""
 
-#: item.php:193
-#: item.php:553
+#: item.php:145
+#: item.php:505
 msgid "Free"
 msgstr ""
 
@@ -537,7 +537,7 @@ msgstr ""
 msgid "From %s"
 msgstr ""
 
-#: functions.php:1224
+#: functions.php:1230
 msgid "Full width"
 msgstr ""
 
@@ -554,7 +554,7 @@ msgstr ""
 msgid "Grid view"
 msgstr ""
 
-#: functions.php:1240
+#: functions.php:1246
 msgid "Header"
 msgstr ""
 
@@ -562,7 +562,7 @@ msgstr ""
 msgid "Headline"
 msgstr ""
 
-#: functions.php:1243
+#: functions.php:1249
 msgid "Help"
 msgstr ""
 
@@ -571,8 +571,8 @@ msgid "Highlighted"
 msgstr ""
 
 #: common/head-seo.php:130
-#: functions.php:1241
-#: item.php:122
+#: functions.php:1247
+#: item.php:107
 #: search.php:25
 msgid "Home"
 msgstr ""
@@ -596,7 +596,7 @@ msgid ""
 "your site's default country."
 msgstr ""
 
-#: item.php:260
+#: item.php:212
 msgid "Inactive"
 msgstr ""
 
@@ -605,15 +605,15 @@ msgid "Indigo"
 msgstr ""
 
 #: common/account-header.php:66
-#: item.php:303
+#: item.php:255
 msgid "Individual"
 msgstr ""
 
-#: functions.php:1371
+#: functions.php:1377
 msgid "Instagram"
 msgstr ""
 
-#: item.php:327
+#: item.php:279
 msgid "It's your own listing — you can't contact yourself."
 msgstr ""
 
@@ -641,15 +641,15 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: item.php:593
+#: item.php:545
 msgid "Link copied to clipboard."
 msgstr ""
 
-#: item.php:594
+#: item.php:546
 msgid "Link selected — press Ctrl+C to copy."
 msgstr ""
 
-#: functions.php:1373
+#: functions.php:1379
 msgid "LinkedIn"
 msgstr ""
 
@@ -669,7 +669,7 @@ msgstr ""
 msgid "Listing"
 msgstr ""
 
-#: item.php:435
+#: item.php:387
 msgid "Listing #%d"
 msgstr ""
 
@@ -693,15 +693,15 @@ msgstr ""
 msgid "Listing is now featured."
 msgstr ""
 
-#: item.php:591
+#: item.php:543
 msgid "Listing link"
 msgstr ""
 
-#: item.php:530
+#: item.php:482
 msgid "Listing navigation"
 msgstr ""
 
-#: functions.php:1187
+#: functions.php:1193
 msgid "Listing sidebar"
 msgstr ""
 
@@ -709,12 +709,12 @@ msgstr ""
 msgid "Listing unblocked."
 msgstr ""
 
-#: item.php:264
+#: item.php:216
 msgid "Live"
 msgstr ""
 
 #: common/search-sidebar.php:107
-#: item.php:485
+#: item.php:437
 #: main.php:59
 #: main.php:62
 msgid "Location"
@@ -722,11 +722,11 @@ msgstr ""
 
 #: common/footer.php:124
 #: common/header.php:82
-#: item.php:330
+#: item.php:282
 msgid "Log in"
 msgstr ""
 
-#: item.php:329
+#: item.php:281
 msgid "Log in to contact the seller."
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "Manage all"
 msgstr ""
 
-#: item.php:274
+#: item.php:226
 msgid "Mark spam"
 msgstr ""
 
@@ -769,7 +769,7 @@ msgid "Maximum price"
 msgstr ""
 
 #: common/account-header.php:73
-#: item.php:312
+#: item.php:264
 msgid "Member since %s"
 msgstr ""
 
@@ -782,9 +782,9 @@ msgid "Message"
 msgstr ""
 
 #: item-contact.php:26
-#: item.php:334
-#: item.php:560
-#: item.php:571
+#: item.php:286
+#: item.php:512
+#: item.php:523
 msgid "Message seller"
 msgstr ""
 
@@ -817,21 +817,21 @@ msgstr ""
 msgid "Nearest first"
 msgstr ""
 
-#: item.php:345
+#: item.php:297
 msgid ""
 "Never pay in advance. Meet in a public place and inspect the item before "
 "paying."
 msgstr ""
 
-#: item.php:310
+#: item.php:262
 msgid "New seller"
 msgstr ""
 
-#: item.php:538
+#: item.php:490
 msgid "Next listing"
 msgstr ""
 
-#: item.php:637
+#: common/item-lightbox.php:27
 msgid "Next photo"
 msgstr ""
 
@@ -847,7 +847,7 @@ msgstr ""
 msgid "No longer marked as spam."
 msgstr ""
 
-#: item.php:173
+#: common/item-gallery.php:59
 msgid "No photo for this listing"
 msgstr ""
 
@@ -859,7 +859,7 @@ msgstr ""
 msgid "No subcategories"
 msgstr ""
 
-#: item.php:273
+#: item.php:225
 msgid "Not spam"
 msgstr ""
 
@@ -867,15 +867,15 @@ msgstr ""
 msgid "Offensive content"
 msgstr ""
 
-#: functions.php:1192
+#: functions.php:1198
 msgid "On the signed-in user's dashboard"
 msgstr ""
 
-#: item.php:281
+#: item.php:233
 msgid "Open in admin"
 msgstr ""
 
-#: item.php:500
+#: item.php:452
 msgid "Open in full map"
 msgstr ""
 
@@ -883,7 +883,7 @@ msgstr ""
 msgid "optional"
 msgstr ""
 
-#: item.php:470
+#: item.php:422
 msgid "Other details"
 msgstr ""
 
@@ -899,7 +899,7 @@ msgstr ""
 msgid "Paused: delete this alert and save the search again."
 msgstr ""
 
-#: item.php:223
+#: item.php:175
 msgid "Pay to publish"
 msgstr ""
 
@@ -912,11 +912,11 @@ msgstr ""
 msgid "Phone number"
 msgstr ""
 
-#: item.php:162
+#: common/item-gallery.php:48
 msgid "Photo %1$d of %2$d"
 msgstr ""
 
-#: item.php:629
+#: common/item-lightbox.php:17
 msgid "Photo viewer"
 msgstr ""
 
@@ -952,11 +952,11 @@ msgstr ""
 msgid "Powered by %s"
 msgstr ""
 
-#: item.php:533
+#: item.php:485
 msgid "Previous listing"
 msgstr ""
 
-#: item.php:636
+#: common/item-lightbox.php:26
 msgid "Previous photo"
 msgstr ""
 
@@ -1026,7 +1026,7 @@ msgstr ""
 msgid "Register"
 msgstr ""
 
-#: item.php:515
+#: item.php:467
 msgid "Related listings"
 msgstr ""
 
@@ -1042,12 +1042,12 @@ msgstr ""
 msgid "Replace"
 msgstr ""
 
-#: item.php:211
+#: item.php:163
 msgid "Report"
 msgstr ""
 
 #: common/item-sidebar.php:15
-#: item.php:618
+#: item.php:570
 msgid "Report this listing"
 msgstr ""
 
@@ -1093,7 +1093,7 @@ msgstr ""
 msgid "Search results"
 msgstr ""
 
-#: functions.php:1183
+#: functions.php:1189
 msgid "Search sidebar"
 msgstr ""
 
@@ -1109,7 +1109,7 @@ msgstr ""
 msgid "Select a category"
 msgstr ""
 
-#: item.php:287
+#: item.php:239
 msgid "Seller"
 msgstr ""
 
@@ -1129,15 +1129,15 @@ msgstr ""
 msgid "Sets the primary and secondary accent colours across the site."
 msgstr ""
 
-#: item.php:206
+#: item.php:158
 msgid "Share"
 msgstr ""
 
-#: item.php:585
+#: item.php:537
 msgid "Share this listing"
 msgstr ""
 
-#: item.php:603
+#: item.php:555
 msgid "Share…"
 msgstr ""
 
@@ -1153,11 +1153,11 @@ msgstr ""
 msgid "Show featured (promoted) listings on the home page"
 msgstr ""
 
-#: item.php:494
+#: item.php:446
 msgid "Show map"
 msgstr ""
 
-#: item.php:338
+#: item.php:290
 msgid "Show phone number"
 msgstr ""
 
@@ -1195,8 +1195,8 @@ msgstr ""
 msgid "Social"
 msgstr ""
 
-#: functions.php:1247
-#: functions.php:1282
+#: functions.php:1253
+#: functions.php:1288
 msgid "Social icons"
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
-#: item.php:261
+#: item.php:213
 msgid "Spam"
 msgstr ""
 
@@ -1287,7 +1287,7 @@ msgstr ""
 msgid "Teal"
 msgstr ""
 
-#: item.php:622
+#: item.php:574
 msgid "Tell us what's wrong. Reports are confidential."
 msgstr ""
 
@@ -1312,7 +1312,7 @@ msgstr ""
 msgid "The logo has been uploaded correctly."
 msgstr ""
 
-#: functions.php:1225
+#: functions.php:1231
 msgid "The page uses the whole width of the content area."
 msgstr ""
 
@@ -1336,7 +1336,7 @@ msgstr ""
 msgid "This is how buyers and sellers see you across the marketplace."
 msgstr ""
 
-#: item.php:220
+#: item.php:172
 msgid "This is your listing."
 msgstr ""
 
@@ -1344,15 +1344,15 @@ msgstr ""
 msgid "This listing doesn't exist."
 msgstr ""
 
-#: item.php:133
+#: item.php:118
 msgid "This listing has expired — you can no longer contact the seller."
 msgstr ""
 
-#: item.php:325
+#: item.php:277
 msgid "This listing has expired."
 msgstr ""
 
-#: item.php:134
+#: item.php:119
 msgid "This listing is not active yet."
 msgstr ""
 
@@ -1360,7 +1360,7 @@ msgstr ""
 msgid "This page couldn't be found."
 msgstr ""
 
-#: functions.php:1374
+#: functions.php:1380
 msgid "TikTok"
 msgstr ""
 
@@ -1368,7 +1368,7 @@ msgstr ""
 msgid "Try widening your filters or clearing the search."
 msgstr ""
 
-#: functions.php:1370
+#: functions.php:1376
 msgid "Twitter / X"
 msgstr ""
 
@@ -1376,7 +1376,7 @@ msgstr ""
 msgid "Typically within 24 hours"
 msgstr ""
 
-#: item.php:270
+#: item.php:222
 msgid "Unblock"
 msgstr ""
 
@@ -1388,7 +1388,7 @@ msgstr ""
 msgid "under maintenance"
 msgstr ""
 
-#: item.php:275
+#: item.php:227
 msgid "Unfeature"
 msgstr ""
 
@@ -1417,9 +1417,9 @@ msgstr ""
 msgid "Urgent"
 msgstr ""
 
-#: common/loop.php:86
+#: common/item-gallery.php:38
+#: common/loop.php:85
 #: common/manage-list.php:132
-#: item.php:151
 msgid "View"
 msgstr ""
 
@@ -1435,11 +1435,11 @@ msgstr ""
 msgid "View listing"
 msgstr ""
 
-#: item.php:145
+#: common/item-gallery.php:27
 msgid "View photo full size"
 msgstr ""
 
-#: common/loop.php:78
+#: common/loop.php:77
 #: common/manage-list.php:130
 msgid "views"
 msgstr ""
@@ -1452,7 +1452,7 @@ msgstr ""
 msgid "Violet"
 msgstr ""
 
-#: item.php:492
+#: item.php:444
 msgid "We couldn't load the map for this location."
 msgstr ""
 
@@ -1489,7 +1489,7 @@ msgstr ""
 msgid "Wrong category"
 msgstr ""
 
-#: item.php:384
+#: item.php:336
 msgid "Yes"
 msgstr ""
 
@@ -1536,7 +1536,7 @@ msgstr ""
 msgid "Your recent orders"
 msgstr ""
 
-#: functions.php:1372
+#: functions.php:1378
 msgid "YouTube"
 msgstr ""
 

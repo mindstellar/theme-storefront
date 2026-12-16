@@ -99,7 +99,7 @@ $sf_action = static function (array $action, string $class, string $icon = '') u
         <a class="sf-manage__listing" href="<?php echo osc_esc_html(osc_item_url()); ?>">
             <span class="sf-manage__thumb">
                 <?php if (osc_images_enabled_at_items() && osc_has_item_resources()) { ?>
-                    <img loading="lazy" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>" alt="" width="56" height="56" />
+                    <?php echo osc_resource_image(array('alt' => '', 'sizes' => '56px')); ?>
                 <?php } else { ?>
                     <span class="sf-card__noimg" aria-hidden="true"></span>
                 <?php } ?>

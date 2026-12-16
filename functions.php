@@ -1174,6 +1174,12 @@ if (OC_ADMIN) {
 // The theme prints its own feed link with a friendlier title than core's.
 osc_add_theme_support('head', array('feed' => false));
 
+osc_add_theme_support('image-sizes', array(
+    'thumbnail' => '480x360',
+    'preview'   => '960x720',
+    'normal'    => '1600x1200',
+));
+
 osc_add_theme_support('widget_locations', array(
     'footer'         => array(
         'label'       => __('Footer', 'storefront'),
