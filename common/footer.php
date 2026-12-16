@@ -41,7 +41,7 @@ $sf_post_in_menu = storefront_menu_has('footer', osc_item_post_url_in_category()
 <footer class="sf-footer">
     <div class="sf-container sf-footer__grid">
         <div class="sf-footer__brand">
-            <a class="sf-logo" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php echo storefront_logo(); ?></a>
+            <a class="sf-logo" href="<?php echo osc_esc_html(storefront_home_url()); ?>"><?php echo storefront_logo(); ?></a>
             <p class="sf-footer__tagline">
                 <?php
                 $sf_footer_message = storefront_text_setting('footer_message', '');

@@ -76,7 +76,7 @@ $sf_render_region_city_selects = function ($sf_country_code) use ($sf_region_par
     </div>
 
     <form class="sf-filters__form nocsrf" action="<?php echo osc_base_url(true); ?>" method="get">
-        <?php echo osc_language_field(); ?>
+        <?php echo storefront_language_field(); ?>
         <input type="hidden" name="page" value="search" />
         <?php // Preserve sort across a filter change. ?>
         <input type="hidden" name="sOrder" value="<?php echo osc_esc_html(osc_search_order()); ?>" />

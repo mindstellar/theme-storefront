@@ -22,7 +22,7 @@ $sf_title = trim((string) search_title());
 if ($sf_title === '') { $sf_title = __('Browse listings', 'storefront'); }
 ?>
 <div class="sf-crumbs">
-    <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'storefront'); ?></a> &nbsp;/&nbsp; <?php _e('Browse', 'storefront'); ?>
+    <a href="<?php echo osc_esc_html(storefront_home_url()); ?>"><?php _e('Home', 'storefront'); ?></a> &nbsp;/&nbsp; <?php _e('Browse', 'storefront'); ?>
 </div>
 
 <?php osc_run_hook('search_ads_listing_top'); ?>

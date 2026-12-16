@@ -40,7 +40,7 @@ osc_current_web_theme_path('common/header.php');
 
     <ul id="error_list"></ul>
     <form name="item" action="<?php echo osc_base_url(true); ?>" method="post" enctype="multipart/form-data" id="item-post">
-        <?php echo osc_language_field(); ?>
+        <?php echo storefront_language_field(); ?>
         <input type="hidden" name="action" value="<?php echo osc_esc_html($sf_action); ?>" />
         <input type="hidden" name="page" value="item" />
         <?php if ($sf_edit) { ?>

@@ -8,7 +8,7 @@
 ?>
 <?php if (!osc_is_web_user_logged_in() || osc_logged_user_id() != osc_item_user_id()) { ?>
 <form class="sf-report" action="<?php echo osc_base_url(true); ?>" method="post" name="mask_as_form" id="mask_as_form">
-    <?php echo osc_language_field(); ?>
+    <?php echo storefront_language_field(); ?>
     <input type="hidden" name="id" value="<?php echo osc_item_id(); ?>" />
     <input type="hidden" name="action" value="mark" />
     <input type="hidden" name="page" value="item" />

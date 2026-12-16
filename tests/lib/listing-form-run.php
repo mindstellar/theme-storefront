@@ -22,6 +22,7 @@ require_once $core . 'tests/lib/api-admin-kit.php';
 
 ob_start();
 $admin = api_admin_boot('storefront_listing_form');
+require_once $root . '/inc/url.php';
 foreach (['hSettings', 'hAdminUi', 'hPlugins', 'hWidgets', 'hFields', 'hForms', 'hItems', 'hCategories'] as $helper) {
     require_once ABS_PATH . 'oc-includes/osclass/helpers/' . $helper . '.php';
 }

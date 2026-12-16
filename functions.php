@@ -7,6 +7,7 @@
 
 define('STOREFRONT_THEME_VERSION', '2.7.2');
 define('STOREFRONT_THEME_FOLDER', __DIR__);
+require_once STOREFRONT_THEME_FOLDER . '/inc/url.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/place-field.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/text-settings.php';
 
@@ -933,7 +934,7 @@ if (!function_exists('storefront_admin_item_action')) {
 
         if (!osc_is_admin_user_logged_in()) {
             osc_add_flash_error_message(__('You are not allowed to do that.', 'storefront'));
-            osc_redirect_to(osc_home_url());
+            osc_redirect_to(storefront_home_url());
         }
 
         // Fails closed: on a bad/missing token this redirects with an error instead
@@ -944,14 +945,14 @@ if (!function_exists('storefront_admin_item_action')) {
         $allowed = array('block', 'unblock', 'deactivate', 'activate', 'spam', 'unspam', 'premium', 'unpremium');
         if (!in_array($action, $allowed, true)) {
             osc_add_flash_error_message(__('Unknown action.', 'storefront'));
-            osc_redirect_to(osc_home_url());
+            osc_redirect_to(storefront_home_url());
         }
 
         $id  = (int) Params::getParam('id');
         $row = $id ? Item::getInstance()->findByPrimaryKey($id) : array();
         if (empty($row)) {
             osc_add_flash_error_message(__("This listing doesn't exist.", 'storefront'));
-            osc_redirect_to(osc_home_url());
+            osc_redirect_to(storefront_home_url());
         }
 
         $mItem = new ItemActions(true); // admin context
