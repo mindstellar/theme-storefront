@@ -14,7 +14,7 @@
 $sf_is_item = osc_is_ad_page();
 $sf_site    = osc_page_title();
 $sf_desc    = meta_description();
-$sf_url     = osc_get_canonical() !== '' ? osc_get_canonical() : osc_base_url();
+$sf_url     = osc_get_canonical() !== '' ? osc_get_canonical() : osc_home_url();
 
 // The listing's own photos on an item page, else the operator's raster logo. An
 // SVG logo is skipped: og:image needs a bitmap with real dimensions.
@@ -127,7 +127,7 @@ if ($sf_is_item) {
     // Mirrors the .sf-crumbs trail at the top of item.php. The last crumb is the
     // page itself, so it carries no url — same as the markup, which does not
     // link it.
-    $sf_crumbs = array(array('@type' => 'ListItem', 'position' => 1, 'name' => __('Home', 'storefront'), 'item' => osc_base_url()));
+    $sf_crumbs = array(array('@type' => 'ListItem', 'position' => 1, 'name' => __('Home', 'storefront'), 'item' => osc_home_url()));
     foreach (storefront_item_category_path() as $sf_crumb) {
         $sf_crumbs[] = array('@type' => 'ListItem', 'position' => count($sf_crumbs) + 1, 'name' => $sf_crumb['name'], 'item' => $sf_crumb['url']);
     }

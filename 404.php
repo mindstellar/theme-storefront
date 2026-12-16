@@ -13,6 +13,7 @@ osc_current_web_theme_path('common/header.php');
     </p>
 
     <form class="sf-searchbox nocsrf" action="<?php echo osc_base_url(true); ?>" method="get" role="search" style="max-width:520px; margin:var(--space-6) 0;">
+        <?php echo osc_language_field(); ?>
         <input type="hidden" name="page" value="search" />
         <input class="sf-search__input" type="text" name="sPattern" id="query" value=""
                placeholder="<?php echo osc_esc_html(__('Search listings', 'storefront')); ?>" />
@@ -20,7 +21,7 @@ osc_current_web_theme_path('common/header.php');
     </form>
 
     <div style="display:flex; gap:var(--space-2); flex-wrap:wrap;">
-        <a class="sf-btn sf-btn--secondary" href="<?php echo osc_base_url(); ?>"><?php _e('Back to home', 'storefront'); ?></a>
+        <a class="sf-btn sf-btn--secondary" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to home', 'storefront'); ?></a>
         <a class="sf-btn sf-btn--secondary" href="<?php echo osc_search_show_all_url(); ?>"><?php _e('Browse all listings', 'storefront'); ?></a>
         <a class="sf-btn sf-btn--secondary" href="<?php echo osc_contact_url(); ?>"><?php _e('Contact support', 'storefront'); ?></a>
     </div>

@@ -30,6 +30,7 @@ $sf_action = static function (array $action, string $class, string $icon = '') u
         $url = (string) $action['url'];
         echo '<form class="sf-manage__form nocsrf" method="post" action="' . osc_esc_html($url) . '">';
         if ($sf_local($url)) {
+            echo osc_language_field();
             echo osc_csrf_token_form();
         }
         foreach ((array) ($action['fields'] ?? array()) as $name => $value) {
