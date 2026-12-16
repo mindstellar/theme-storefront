@@ -8,7 +8,8 @@
 /**
  * The listing page gallery prints core's photo sizes: the stage picks from every real size at its slot width
  * with the size of its src, the blurred backdrop and the thumbs take the thumbnail, and the viewer opens on the
- * largest file. The photo list for the script carries the same sizes. Runs the real partials on real core.
+ * largest file. The photo list for the script carries the same sizes, and a listing card does too. Runs the real
+ * partials on real core.
  * Usage:  SHOPCLASS_CORE=/path/to/shopclass/ php tests/item-gallery.php
  */
 
@@ -92,8 +93,16 @@ $pin('one photo prints no thumb strip', [], $i['thumb']);
 
 $r = $run(['photos' => [null]]);
 $i = $imgs($r['gallery']);
-$pin('an old photo with no recorded size uses the box sizes', [['480w', '960w', '1600w'], '960', '720'],
-    [$widths($i['stage'][0]['srcset'] ?? ''), $i['stage'][0]['width'] ?? null, $i['stage'][0]['height'] ?? null]);
+$pin('a photo with no recorded size shows its preview file with no sizes it cannot vouch for', [$r['base'] . '10_preview.jpg', null, null, null],
+    [$i['stage'][0]['src'] ?? null, $i['stage'][0]['srcset'] ?? null, $i['stage'][0]['width'] ?? null, $i['stage'][0]['height'] ?? null]);
+$pin('...and the script gets it with an empty srcset, so a thumb click still swaps it', [$r['base'] . '10_preview.jpg', ''], [$island($r['lightbox'])[0]['src'] ?? null, $island($r['lightbox'])[0]['srcset'] ?? null]);
+
+$r    = $run(['photos' => [[4000, 3000]], 'title' => 'Red bike']);
+$card = $imgs($r['card'])['thumb'][0] ?? [];
+$pin('a listing card picks from every size at the card slot, with the size of its src', [
+    ['480w', '960w', '1600w', '4000w'], '(max-width: 620px) 100vw, 300px', $r['base'] . '10_preview.jpg', '960', '720', 'Red bike', 'lazy',
+], [$widths($card['srcset'] ?? ''), $card['sizes'] ?? null, $card['src'] ?? null, $card['width'] ?? null, $card['height'] ?? null, $card['alt'] ?? null, $card['loading'] ?? null]);
+$pin('core reads the theme\'s suggested 4:3 sizes from functions.php', ['thumbnail' => '480x360', 'preview' => '960x720', 'normal' => '1600x1200'], $r['declared']);
 
 $r = $run(['photos' => []]);
 $pin('no photo prints the empty state and no viewer', [true, ''], [str_contains($r['gallery'], 'sf-gallery__empty'), $r['lightbox']]);

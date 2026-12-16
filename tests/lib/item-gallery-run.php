@@ -9,6 +9,7 @@
  * Prints common/item-gallery.php and common/item-lightbox.php on real Shopclass core (no database) as JSON.
  * Usage: SHOPCLASS_CORE=/path/to/shopclass/ php tests/lib/item-gallery-run.php '<json>'
  *   json: photos [[width, height] or null per photo], keep (keep originals), title
+ * Also prints a listing card from common/loop.php for the first photo, and the sizes functions.php declares.
  */
 
 $case = (array) json_decode((string) ($argv[1] ?? '{}'), true) + array('photos' => array(), 'keep' => true, 'title' => 'Red bike');
@@ -20,6 +21,16 @@ require_once $core . 'tests/lib/boot.php';
 function storefront_icon($name, $size = 16, $class = '')
 {
     return '<svg data-icon="' . $name . '"></svg>';
+}
+
+function storefront_excerpt($text)
+{
+    return (string) $text;
+}
+
+function storefront_distance_search()
+{
+    return false;
 }
 
 foreach (array(
@@ -47,4 +58,27 @@ ob_start();
 require $root . '/common/item-lightbox.php';
 $lightbox = ob_get_clean();
 
-echo json_encode(array('gallery' => $gallery, 'lightbox' => $lightbox, 'base' => osc_base_url() . 'oc-content/uploads/0/'));
+// The card reads the listing's photos and paid upgrades, which this run hands over without a database.
+$card = '';
+if ($rows !== array()) {
+    $item = array(
+        'pk_i_id' => '3', 's_title' => $case['title'], 'fk_i_category_id' => '1', 's_category_name' => 'Cars', 'b_enabled' => 1, 'b_active' => 1, 'b_spam' => 0,
+        'b_premium' => 0, 'dt_pub_date' => '2026-01-01 00:00:00', 'i_price' => null, 'fk_c_currency_code' => 'USD', 's_city' => 'Town',
+        'locale' => array('en_US' => array('s_title' => $case['title'], 's_description' => '')),
+    );
+    (new ReflectionProperty(\mindstellar\billing\ItemUpgradeStore::class, 'primed'))->setValue(null, array(3 => array()));
+    $resources = ItemResource::getInstance();
+    (new ReflectionProperty($resources, 'primed'))->setValue($resources, array(3 => $rows));
+    View::getInstance()->_exportVariableToView('items', array($item));
+    ob_start();
+    require $root . '/common/loop.php';
+    $card = ob_get_clean();
+}
+
+echo json_encode(array(
+    'gallery'  => $gallery,
+    'lightbox' => $lightbox,
+    'card'     => $card,
+    'declared' => \mindstellar\image\ImageSizes::readFrom(array($root . '/functions.php')),
+    'base'     => osc_base_url() . 'oc-content/uploads/0/',
+));

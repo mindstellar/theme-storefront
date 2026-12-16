@@ -20,7 +20,7 @@
     function setImage(img, srcset, src, width, height) {
         if (!img) { return; }
         if (srcset) { img.srcset = srcset; } else { img.removeAttribute('srcset'); }
-        if (width && height) { img.width = width; img.height = height; }
+        if (width && height) { img.width = width; img.height = height; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
         img.src = src;
     }
 
@@ -38,7 +38,7 @@
             thumb.addEventListener('click', function () {
                 current = parseInt(thumb.getAttribute('data-gallery-select'), 10) || 0;
                 var photo = data[current];
-                if (photo && photo.srcset) {
+                if (photo && photo.src) {
                     setImage(stage, photo.srcset, photo.src, photo.width, photo.height);
                     setImage(backdrop, photo.srcset, photo.src);
                 } else {
