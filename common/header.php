@@ -12,7 +12,7 @@
 <a class="sf-skip" href="#sf-main"><?php _e('Skip to content', 'storefront'); ?></a>
 <header class="sf-header">
     <div class="sf-container sf-header__bar">
-        <a class="sf-logo" href="<?php echo osc_base_url(); ?>"><?php echo storefront_logo(); ?></a>
+        <a class="sf-logo" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php echo storefront_logo(); ?></a>
 
         <?php echo sf_messaging_link('sf-nav__msg sf-header__msg'); ?>
 

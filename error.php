@@ -13,7 +13,7 @@ osc_current_web_theme_path('common/header.php');
     <h1 class="sf-section__title"><?php _e('Something went wrong', 'storefront'); ?></h1>
     <p class="sf-empty"><?php echo osc_esc_html($sf_error); ?></p>
     <p class="sf-more">
-        <a class="sf-btn sf-btn--ghost" href="<?php echo osc_base_url(); ?>"><?php _e('Back to home', 'storefront'); ?></a>
+        <a class="sf-btn sf-btn--ghost" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to home', 'storefront'); ?></a>
     </p>
 </section>
 <?php osc_current_web_theme_path('common/footer.php'); ?>

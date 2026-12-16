@@ -86,6 +86,7 @@ $pin('footer: the setting turns the button off', 0, $cta(['prefs' => ['footer_po
 $pin('footer: the setting on keeps it', 1, $cta(['prefs' => ['footer_post_button' => '1']]));
 $pin('footer: posting off, no button', 0, $cta(['post' => false]));
 $pin('footer: the button icon carries its class', 1, substr_count($render(['view' => 'footer']), 'class="sf-btn__icon"'));
+$pin('the logo links to the translated home page', 1, substr_count($render(['view' => 'header']), 'class="sf-logo" href="/es/"'));
 $pin('header: the post button icon carries its class', 1, substr_count($render(['view' => 'header']), 'class="sf-btn__icon"'));
 
 // A translation set only on the "search sidebar button" context renames only that button.
@@ -95,6 +96,7 @@ $pin('the catalogue has the search sidebar button entry', 1, substr_count($po, $
 $poFile = tempnam(sys_get_temp_dir(), 'sf-po');
 file_put_contents($poFile, str_replace($ctx, str_replace('msgstr "Post a listing"', 'msgstr "Sell yours"', $ctx), $po));
 $side = $render(['view' => 'search-sidebar', 'po' => $poFile]);
+$pin('search submits the language once', 1, substr_count($side, 'name="lang" value="es"'));
 preg_match('#<div class="sf-filters__promo">.*?</div>#s', $side, $box);
 $pin('search sidebar: the button reads its own entry', 1, substr_count($box[0] ?? '', '>Sell yours</a>'));
 $pin('search sidebar: the default box shows once', 1, substr_count($side, 'sf-filters__promo'));

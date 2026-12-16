@@ -119,7 +119,7 @@ $sf_next = storefront_adjacent_item_url('next');
 ?>
 
 <div class="sf-crumbs">
-    <a href="<?php echo osc_base_url(); ?>"><?php _e('Home', 'storefront'); ?></a> &nbsp;/&nbsp;
+    <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'storefront'); ?></a> &nbsp;/&nbsp;
     <?php foreach (storefront_item_category_path() as $sf_crumb) { ?>
         <a href="<?php echo osc_esc_html($sf_crumb['url']); ?>"><?php echo osc_esc_html($sf_crumb['name']); ?></a> &nbsp;/&nbsp;
     <?php } ?>
@@ -242,6 +242,7 @@ $sf_next = storefront_adjacent_item_url('next');
             $sf_admin_action = static function ($action, $label, $icon, $danger = false) use ($sf_item_id, $sf_icon) {
                 ?>
                 <form method="post" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" class="sf-admin__form">
+                    <?php echo osc_language_field(); ?>
                     <input type="hidden" name="route" value="storefront-item-admin" />
                     <input type="hidden" name="id" value="<?php echo (int) $sf_item_id; ?>" />
                     <input type="hidden" name="admin_action" value="<?php echo osc_esc_html($action); ?>" />

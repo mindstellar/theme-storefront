@@ -39,6 +39,7 @@ $seq = static function (string $html): array {
 $form = static fn (string $html): string => explode('</form>', explode('id="item-post"', $html)[1] ?? '')[0];
 
 $html = $run();
+$pin('the listing form keeps the language once', 1, substr_count($html, 'name=lang value=es'));
 $pin('one call prints core groups, legends and fields in core order, custom fields after Description', [
     'h:General information', 'title', 'description', 'hook', 'price', 'photos',
     'h:Listing location', 'location', 'city_area', 'address',

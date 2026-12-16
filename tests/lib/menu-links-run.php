@@ -55,6 +55,14 @@ namespace {
     );
     define('OC_ADMIN', false);
 
+    function osc_home_url(): string
+    {
+        return '/es/';
+    }
+    function osc_language_field(): string
+    {
+        return '<input type="hidden" name="lang" value="es">';
+    }
     function osc_base_url($with_index = false)
     {
         return 'http://localhost/';
