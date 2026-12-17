@@ -7,7 +7,7 @@ Version: 2.8.0
 Author: Mindstellar
 Author URI: https://mindstellar.com
 Theme update URI: storefront
-Requires Shopclass: 7.2.0.beta2
+Requires Shopclass: 7.3.0
 Tested up to: 7.2.0
 Requires PHP: 8.2
 Modes: classifieds

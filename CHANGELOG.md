@@ -4,7 +4,7 @@
 
 ### Changed
 - Links and forms keep the visitor's language on Shopclass 7.3 and later.
-- Requires Shopclass 7.2.0.beta2.
+- Requires Shopclass 7.3.0. Share tags and structured data now come from Shopclass.
 - The account tabs and header menu show the same grouped account links.
 - Phones show a Menu button above the account page.
 - Addresses and API access have page headings.
