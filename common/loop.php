@@ -17,8 +17,15 @@ $sf_show_views = View::getInstance()->_exists('sfCardViews') && View::getInstanc
 // never expose edit/delete on a listing the visitor doesn't own.
 $sf_card_owner = View::getInstance()->_exists('sfCardOwner') && View::getInstance()->_get('sfCardOwner');
 
+// Child themes may show excerpts in their own grid layouts.
+$sf_descriptions = $sf_type !== 'premiums' && (
+    osc_current_web_theme() !== 'storefront'
+    || (osc_is_search_page() && osc_search_show_as() === 'list')
+    || osc_apply_filter('storefront_grid_descriptions', false)
+);
+
 // Card for a regular listing (current item in an osc_has_items/latest loop).
-$sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
+$sf_item_card = static function () use ($sf_show_views, $sf_card_owner, $sf_descriptions) {
     // On the owner's own grid, surface a status chip for anything that isn't live
     // (blocked / flagged / expired / pending), so a preview card carries the same
     // state signal the manage table does. Active listings stay chip-free.
@@ -61,8 +68,8 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
                 <?php } ?>
             </div>
             <a class="sf-card__title" href="<?php echo $sf_url; ?>"><?php echo osc_esc_html(osc_item_title()); ?></a>
-            <?php // Teaser: shown only in list view (css/storefront.css hides it in the grid). ?>
-            <?php $sf_desc = storefront_excerpt(osc_item_description()); if ($sf_desc !== '') { ?>
+            <?php $sf_desc = $sf_descriptions ? storefront_excerpt(osc_item_description()) : ''; ?>
+            <?php if ($sf_desc !== '') { ?>
                 <p class="sf-card__desc"><?php echo osc_esc_html($sf_desc); ?></p>
             <?php } ?>
             <div class="sf-card__meta">
