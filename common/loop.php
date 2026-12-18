@@ -29,12 +29,13 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
         elseif (osc_item_is_expired()) { $sf_state_kind = 'warn';   $sf_state_label = __('Expired', 'storefront'); $sf_state_ic = 'alert'; }
         elseif (!osc_item_is_active()) { $sf_state_kind = 'muted';  $sf_state_label = __('Pending', 'storefront'); $sf_state_ic = 'clock'; }
     }
+    $sf_url = osc_item_url();
     // Paid upgrades: one badge at most (Urgent before Featured), and Highlighted outlines the card.
     $sf_badge = osc_item_is_urgent() ? array('urgent', __('Urgent', 'storefront'))
         : (osc_item_is_premium() ? array('featured', __('Featured', 'storefront')) : null);
     ?>
     <li class="sf-card<?php echo osc_item_is_highlighted() ? ' sf-card--highlight' : ''; ?>">
-        <a class="sf-card__media" href="<?php echo osc_item_url(); ?>">
+        <a class="sf-card__media" href="<?php echo $sf_url; ?>">
             <?php if (osc_images_enabled_at_items() && osc_has_item_resources()) { ?>
                 <img loading="lazy" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>"
                      alt="<?php echo osc_esc_html(osc_item_title()); ?>" />
@@ -59,7 +60,7 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
                     <span class="sf-state sf-state--<?php echo $sf_state_kind; ?>"><?php echo storefront_icon($sf_state_ic, 12); ?><?php echo osc_esc_html($sf_state_label); ?></span>
                 <?php } ?>
             </div>
-            <a class="sf-card__title" href="<?php echo osc_item_url(); ?>"><?php echo osc_esc_html(osc_item_title()); ?></a>
+            <a class="sf-card__title" href="<?php echo $sf_url; ?>"><?php echo osc_esc_html(osc_item_title()); ?></a>
             <?php // Teaser: shown only in list view (css/storefront.css hides it in the grid). ?>
             <?php $sf_desc = storefront_excerpt(osc_item_description()); if ($sf_desc !== '') { ?>
                 <p class="sf-card__desc"><?php echo osc_esc_html($sf_desc); ?></p>
@@ -83,7 +84,7 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
         </div>
         <?php if ($sf_card_owner) { ?>
         <div class="sf-card__actions">
-            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_item_url(); ?>"><?php echo storefront_icon('eye', 14, 'sf-btn__icon'); ?><span><?php _e('View', 'storefront'); ?></span></a>
+            <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo $sf_url; ?>"><?php echo storefront_icon('eye', 14, 'sf-btn__icon'); ?><span><?php _e('View', 'storefront'); ?></span></a>
             <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_esc_html(osc_item_edit_url()); ?>"><?php echo storefront_icon('edit', 14, 'sf-btn__icon'); ?><span><?php _e('Edit', 'storefront'); ?></span></a>
             <a class="sf-btn sf-btn--ghost sf-btn--sm sf-card__delete" rel="nofollow" href="<?php echo osc_esc_html(osc_item_delete_url()); ?>" data-confirm="<?php echo osc_esc_html(sprintf(__('Delete “%s”? This cannot be undone.', 'storefront'), osc_item_title())); ?>" data-confirm-title="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>" data-confirm-ok="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>"><?php echo storefront_icon('trash', 14, 'sf-btn__icon'); ?><span><?php _e('Delete', 'storefront'); ?></span></a>
         </div>
@@ -94,9 +95,10 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
 
 // Card for a featured/premium listing (current premium in an osc_has_premiums loop).
 $sf_premium_card = static function () {
+    $sf_url = osc_premium_url();
     ?>
     <li class="sf-card sf-card--featured">
-        <a class="sf-card__media" href="<?php echo osc_premium_url(); ?>">
+        <a class="sf-card__media" href="<?php echo $sf_url; ?>">
             <?php if (osc_images_enabled_at_items() && osc_count_premium_resources() && osc_has_premium_resources()) { ?>
                 <img loading="lazy" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>"
                      alt="<?php echo osc_esc_html(osc_premium_title()); ?>" />
@@ -116,7 +118,7 @@ $sf_premium_card = static function () {
                     <span class="sf-card__price"><?php _e('Check with seller', 'storefront'); ?></span>
                 <?php } ?>
             </div>
-            <a class="sf-card__title" href="<?php echo osc_premium_url(); ?>"><?php echo osc_esc_html(osc_premium_title()); ?></a>
+            <a class="sf-card__title" href="<?php echo $sf_url; ?>"><?php echo osc_esc_html(osc_premium_title()); ?></a>
             <div class="sf-card__meta">
                 <span class="sf-card__loc">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
