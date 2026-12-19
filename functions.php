@@ -1173,7 +1173,15 @@ if (OC_ADMIN) {
 }
 
 // The theme prints its own feed link with a friendlier title than core's.
-osc_add_theme_support('head', array('feed' => false));
+// The raster logo is the share image on pages without a listing photo.
+osc_add_theme_support('head', array(
+    'feed'  => false,
+    'image' => static function () {
+        $logo = osc_get_preference('logo', 'storefront');
+
+        return ($logo !== '' && $logo !== false) ? osc_base_url() . 'oc-content/uploads/' . $logo : '';
+    },
+));
 
 osc_add_theme_support('widget_locations', array(
     'footer'         => array(

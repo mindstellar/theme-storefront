@@ -17,11 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # The per-language test saves through core's preferences: the newest 7.2 stable release, or develop.
+      # Test against the latest stable Shopclass 7.3, or develop until its release.
       - name: Pick the Shopclass version
         id: core
         run: |
-          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '{print $3}' | grep -E "^7\.2\.[0-9]+$" | sort -V | tail -n1)"
+          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '$3 ~ /^7\.3\.[0-9]+$/ {print $3}' | sort -V | tail -n1)"
           echo "ref=${ref:-develop}" >> "$GITHUB_OUTPUT"
 
       - name: Check out Shopclass
@@ -35,7 +35,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: mysqli, mbstring
+          extensions: mysqli, mbstring, dom
 
       - name: Install Shopclass dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --working-dir=core
@@ -45,9 +45,11 @@ jobs:
           SHOPCLASS_CORE: ${{ github.workspace }}/core/
           DRIFT_DB_PORT: '33061'
         run: |
+          php tests/account-header.php
           php tests/messaging.php
           php tests/place-field.php
           php tests/menu-links.php
           php tests/text-per-language.php
           php tests/listing-form.php
           php tests/listing-cards.php
+          php tests/head.php
