@@ -50,3 +50,4 @@ jobs:
           php tests/menu-links.php
           php tests/text-per-language.php
           php tests/listing-form.php
+          php tests/listing-cards.php

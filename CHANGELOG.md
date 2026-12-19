@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Performance
+- Listing cards build each URL once and skip hidden grid descriptions.
+
 ## 2.8.0
 
 ### Changed
