@@ -35,7 +35,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: mysqli, mbstring
+          extensions: mysqli, mbstring, dom
 
       - name: Install Shopclass dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --working-dir=core
@@ -45,6 +45,7 @@ jobs:
           SHOPCLASS_CORE: ${{ github.workspace }}/core/
           DRIFT_DB_PORT: '33061'
         run: |
+          php tests/account-header.php
           php tests/messaging.php
           php tests/place-field.php
           php tests/menu-links.php
