@@ -43,8 +43,6 @@ pin('one JSON-LD graph', 1, substr_count($html, 'type="application/ld+json"'));
 pin('one feed link', 1, substr_count($html, 'type="application/rss+xml"'));
 check('the share image uses the Storefront logo', str_contains($html, 'property="og:image" content="' . osc_base_url() . 'oc-content/uploads/test.png"'));
 
-harness_section('active listing');
-osc_set_preference('listing_type_default', 'product');
 osc_set_preference('comment_ratings', '0');
 listing_form_setting(['price' => 'optional']);
 test_instance(Category::class, new class extends Category {
@@ -63,32 +61,38 @@ test_instance(Currency::class, new class extends Currency {
         return [['pk_c_code' => 'EUR', 's_name' => 'Euro', 'b_enabled' => '1', 'i_decimals' => '2']];
     }
 });
-test_instance(View::class, null);
-test_visit(['page' => 'item', 'id' => '9']);
-View::getInstance()->_exportVariableToView('item', [
+$item = [
     'pk_i_id' => '9', 'fk_i_category_id' => '3', 'b_active' => '1', 'b_enabled' => '1', 'b_spam' => '0',
-    'dt_expiration' => '2999-01-01 00:00:00', 's_category_name' => 'Vans', 's_contact_name' => 'Ana',
+    's_category_name' => 'Vans', 's_contact_name' => 'Ana',
     'i_price' => '125500000', 'fk_c_currency_code' => 'EUR',
     'locale' => ['en_US' => ['s_title' => 'Red van', 's_description' => 'Runs well.']],
-]);
-View::getInstance()->_exportVariableToView('canonical', 'https://example.test/item-9');
-View::getInstance()->_exportVariableToView('resources', []);
+];
+foreach (['active' => ['2999-01-01', 'InStock'], 'expired' => ['2000-01-01', 'OutOfStock']] as $status => [$expiry, $stock]) {
+    harness_section("$status listing");
+    test_instance(View::class, null);
+    test_visit(['page' => 'item', 'id' => '9']);
+    View::getInstance()->_exportVariableToView('item', $item + ['dt_expiration' => "$expiry 00:00:00"]);
+    View::getInstance()->_exportVariableToView('canonical', 'https://example.test/item-9');
+    View::getInstance()->_exportVariableToView('resources', []);
 
-$html = $head();
-foreach (['type', 'site_name', 'locale', 'url', 'title', 'description', 'image'] as $tag) {
-    pin("one listing og:$tag", 1, substr_count($html, 'property="og:' . $tag . '"'));
+    $html = $head();
+    foreach (['type', 'site_name', 'locale', 'url', 'title', 'description', 'image'] as $tag) {
+        pin("one listing og:$tag", 1, substr_count($html, 'property="og:' . $tag . '"'));
+    }
+    pin('one listing Twitter card', 1, substr_count($html, 'name="twitter:card"'));
+    preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $scripts);
+    pin('one listing graph', 1, count($scripts[1]));
+    $nodes = [];
+    foreach ($scripts[1] as $script) {
+        $data = json_decode($script, true, 512, JSON_THROW_ON_ERROR);
+        $nodes = array_merge($nodes, $data['@graph']);
+    }
+    $counts = array_count_values(array_column($nodes, '@type'));
+    pin('one breadcrumb trail', 1, $counts['BreadcrumbList'] ?? 0);
+    pin('one product by default', 1, $counts['Product'] ?? 0);
+    $product = array_column($nodes, null, '@type')['Product'] ?? [];
+    pin('offer availability', "https://schema.org/$stock", $product['offers']['availability'] ?? null);
 }
-pin('one listing Twitter card', 1, substr_count($html, 'name="twitter:card"'));
-preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $scripts);
-pin('one listing graph', 1, count($scripts[1]));
-$types = [];
-foreach ($scripts[1] as $script) {
-    $data = json_decode($script, true, 512, JSON_THROW_ON_ERROR);
-    $types = array_merge($types, array_column($data['@graph'], '@type'));
-}
-$counts = array_count_values($types);
-pin('one breadcrumb trail', 1, $counts['BreadcrumbList'] ?? 0);
-pin('one product', 1, $counts['Product'] ?? 0);
 
 osc_set_preference(PageGraph::SOCIAL_PREFERENCE, '0');
 osc_set_preference(PageGraph::JSONLD_PREFERENCE, '0');
