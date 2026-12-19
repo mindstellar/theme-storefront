@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Requires Shopclass 7.3.0. Core now prints share tags and structured data once.
+
 ### Performance
 - Listing cards build each URL once and skip hidden grid descriptions.
 

@@ -4,7 +4,7 @@ The default Shopclass theme for classifieds sites. It has a card-grid layout, th
 
 ## Requirements
 
-- Shopclass 7.2.0.beta2 or later. Sites on 7.0 and 7.1 stay on Storefront 2.7.x.
+- Shopclass 7.3.0 or later. Use Storefront 2.8.0 on Shopclass 7.2 and Storefront 2.7.x on Shopclass 7.0 or 7.1.
 - PHP 8.2 or later
 - No plugins needed.
 

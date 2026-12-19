@@ -26,5 +26,3 @@ $sf_feed_ttl  = $sf_on_search ? __('Search results', 'storefront') : __('Latest 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..800&amp;display=swap" />
 <?php } ?>
-<?php // OpenGraph, Twitter card and JSON-LD for whatever page this is. ?>
-<?php osc_current_web_theme_path('common/head-seo.php'); ?>
