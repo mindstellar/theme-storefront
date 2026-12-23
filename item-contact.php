@@ -61,7 +61,7 @@ if ($sf_contact_page) {
         <?php ContactForm::your_name(); ?>
     </div>
     <div class="sf-field">
-        <label for="yourEmail"><?php _e('Your e-mail address', 'storefront'); ?></label>
+        <label for="yourEmail"><?php _e('Your email address', 'storefront'); ?></label>
         <?php ContactForm::your_email(); ?>
     </div>
     <div class="sf-field">

@@ -454,8 +454,8 @@ msgid "Edit your listing"
 msgstr "Edit your listing"
 
 #: common/search-sidebar.php:252
-msgid "Enter a valid e-mail address."
-msgstr "Enter a valid e-mail address."
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
 
 #: common/item-sidebar.php:21
 #: common/loop.php:29
@@ -507,10 +507,10 @@ msgstr "Fill in the details below. Listings are reviewed and go live within minu
 
 #: functions.php:113
 msgid ""
-"Fill in the details below. We e-mail you a link to confirm your listing "
+"Fill in the details below. We email you a link to confirm your listing "
 "before it goes live."
 msgstr ""
-"Fill in the details below. We e-mail you a link to confirm your listing "
+"Fill in the details below. We email you a link to confirm your listing "
 "before it goes live."
 
 #: common/search-sidebar.php:70
@@ -1534,8 +1534,8 @@ msgid "Your account"
 msgstr "Your account"
 
 #: item-contact.php:64
-msgid "Your e-mail address"
-msgstr "Your e-mail address"
+msgid "Your email address"
+msgstr "Your email address"
 
 #: common/account-header.php:39
 msgid "Your latest listings"
