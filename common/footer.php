@@ -119,9 +119,9 @@ $sf_post_in_menu = storefront_menu_has('footer', osc_item_post_url_in_category()
                     <a href="<?php echo osc_user_list_items_url(); ?>"><?php _e('My listings', 'storefront'); ?></a>
                     <a href="<?php echo osc_user_alerts_url(); ?>"><?php _e('Alerts', 'storefront'); ?></a>
                 <?php } ?>
-                <a href="<?php echo osc_user_logout_url(); ?>"><?php _e('Log out', 'storefront'); ?></a>
+                <a href="<?php echo osc_user_logout_url(); ?>"><?php _e('Sign out', 'storefront'); ?></a>
             <?php } else { ?>
-                <a href="<?php echo osc_user_login_url(); ?>"><?php _e('Log in', 'storefront'); ?></a>
+                <a href="<?php echo osc_user_login_url(); ?>"><?php _e('Sign in', 'storefront'); ?></a>
                 <?php if (osc_user_registration_enabled()) { ?>
                     <a href="<?php echo osc_register_account_url(); ?>"><?php _e('Register', 'storefront'); ?></a>
                 <?php } ?>

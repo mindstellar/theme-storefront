@@ -6,7 +6,7 @@
  */
 
 /**
- * Log in, Register and Post a listing print once: a saved main menu that holds them shows them in its
+ * Sign in, Register and Post a listing print once: a saved main menu that holds them shows them in its
  * own order and the header leaves out its copies; with no saved menu, or signed in, the header is as before.
  * The footer skips its links the saved footer menu holds, and its post button when the menu holds the post
  * link or the setting is off. The search sidebar button has its own translation entry, and
@@ -48,26 +48,26 @@ $nav = static function (array $case) use ($render): array {
 };
 $item = static fn (string $label, string $url): array => ['label' => $label, 'url' => $url];
 
-$friendly = [$item('Register', 'http://localhost/user/register'), $item('Log in', 'http://localhost/user/login'), $item('Publish a listing', 'http://localhost/item/new')];
-$plain    = [$item('Register', 'http://localhost/index.php?page=register&action=register'), $item('Log in', 'http://localhost/index.php?page=login'), $item('Publish a listing', 'http://localhost/index.php?page=item&action=item_add')];
-$theme    = ['Log in -> http://localhost/user/login [login]', 'Register -> http://localhost/user/register [register]', 'Post a listing -> http://localhost/item/new [cta]'];
+$friendly = [$item('Register', 'http://localhost/user/register'), $item('Sign in', 'http://localhost/user/login'), $item('Publish a listing', 'http://localhost/item/new')];
+$plain    = [$item('Register', 'http://localhost/index.php?page=register&action=register'), $item('Sign in', 'http://localhost/index.php?page=login'), $item('Publish a listing', 'http://localhost/index.php?page=item&action=item_add')];
+$theme    = ['Sign in -> http://localhost/user/login [login]', 'Register -> http://localhost/user/register [register]', 'Post a listing -> http://localhost/item/new [cta]'];
 
 $pin('no saved main menu: the theme prints its own links', $theme, $nav([]));
 $pin('saved main menu holds all three: each once, in menu order', [
-    'Register -> http://localhost/user/register', 'Log in -> http://localhost/user/login', 'Publish a listing -> http://localhost/item/new',
+    'Register -> http://localhost/user/register', 'Sign in -> http://localhost/user/login', 'Publish a listing -> http://localhost/item/new',
 ], $nav(['main' => $friendly]));
 $pin('plain URLs on both sides', [
-    'Register -> http://localhost/index.php?page=register&action=register', 'Log in -> http://localhost/index.php?page=login',
+    'Register -> http://localhost/index.php?page=register&action=register', 'Sign in -> http://localhost/index.php?page=login',
     'Publish a listing -> http://localhost/index.php?page=item&action=item_add',
 ], $nav(['main' => $plain, 'friendly' => false]));
 $pin('a menu with plain URLs on a friendly site still counts', 3, count($nav(['main' => $plain])));
 $pin('a menu without them leaves the theme links', array_merge(['Home -> http://localhost/'], $theme), $nav(['main' => [$item('Home', 'http://localhost/')]]));
-$pin('only Log in in the menu', [
-    'Log in -> http://localhost/user/login', 'Register -> http://localhost/user/register [register]', 'Post a listing -> http://localhost/item/new [cta]',
+$pin('only Sign in in the menu', [
+    'Sign in -> http://localhost/user/login', 'Register -> http://localhost/user/register [register]', 'Post a listing -> http://localhost/item/new [cta]',
 ], $nav(['main' => [$friendly[1]]]));
 $pin('signed in: account menu stays, the menu post link replaces the button', ['Publish a listing -> http://localhost/item/new'], $nav(['main' => [$friendly[2]], 'logged' => true]));
 $pin('signed in, no saved menu: the button stays', ['Post a listing -> http://localhost/item/new [cta]'], $nav(['logged' => true]));
-$pin('posting off: no button', ['Log in -> http://localhost/user/login [login]', 'Register -> http://localhost/user/register [register]'], $nav(['post' => false]));
+$pin('posting off: no button', ['Sign in -> http://localhost/user/login [login]', 'Register -> http://localhost/user/register [register]'], $nav(['post' => false]));
 if (strpos($render(['logged' => true, 'main' => $friendly]), 'class="sf-account"') === false) {
     $fail[] = 'signed in: the account menu is gone';
 }

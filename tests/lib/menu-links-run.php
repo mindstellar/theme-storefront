@@ -135,7 +135,7 @@ namespace {
     {
         return array(
             array('name' => 'Dashboard', 'url' => '/dash', 'class' => 'opt_dashboard'),
-            array('name' => 'Log out', 'url' => '/out', 'class' => 'opt_logout'),
+            array('name' => 'Sign out', 'url' => '/out', 'class' => 'opt_logout'),
         );
     }
     function osc_settings_text_value($key, $section, $code)

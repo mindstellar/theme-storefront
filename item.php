@@ -327,8 +327,8 @@ $sf_next = storefront_adjacent_item_url('next');
                 <?php } elseif ($sf_is_owner) { ?>
                     <p class="sf-seller__note"><?php _e("It's your own listing — you can't contact yourself.", 'storefront'); ?></p>
                 <?php } elseif ($sf_must_login) { ?>
-                    <p class="sf-seller__note"><?php _e('Log in to contact the seller.', 'storefront'); ?></p>
-                    <a class="sf-btn sf-btn--primary" href="<?php echo osc_user_login_url(); ?>"><?php _e('Log in', 'storefront'); ?></a>
+                    <p class="sf-seller__note"><?php _e('Sign in to contact the seller.', 'storefront'); ?></p>
+                    <a class="sf-btn sf-btn--primary" href="<?php echo osc_user_login_url(); ?>"><?php _e('Sign in', 'storefront'); ?></a>
                     <a class="sf-btn sf-btn--ghost" href="<?php echo osc_register_account_url(); ?>"><?php _e('Create a free account', 'storefront'); ?></a>
                 <?php } else { ?>
                     <button type="button" class="sf-btn sf-btn--primary" data-dialog-open="sf-dialog-contact">

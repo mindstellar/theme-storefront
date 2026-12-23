@@ -73,13 +73,13 @@
                                    href="<?php echo osc_esc_html($sf_item['url']); ?>"><?php echo osc_esc_html($sf_item['name']); ?></a>
                             <?php } ?>
                             <hr class="sf-account__sep" />
-                            <a class="sf-account__item sf-account__item--logout" role="menuitem" href="<?php echo osc_esc_html(osc_user_logout_url()); ?>"><?php echo storefront_icon('log-out', 15); ?><span><?php _e('Log out', 'storefront'); ?></span></a>
+                            <a class="sf-account__item sf-account__item--logout" role="menuitem" href="<?php echo osc_esc_html(osc_user_logout_url()); ?>"><?php echo storefront_icon('log-out', 15); ?><span><?php _e('Sign out', 'storefront'); ?></span></a>
                         </div>
                     </div>
                 <?php } else { ?>
                     <?php // A link the saved main menu already shows is not printed again. ?>
                     <?php if (!storefront_menu_has('main', osc_user_login_url(), osc_base_url() . 'index.php?page=login')) { ?>
-                        <a class="sf-nav__link sf-nav__login" href="<?php echo osc_user_login_url(); ?>"><?php _e('Log in', 'storefront'); ?></a>
+                        <a class="sf-nav__link sf-nav__login" href="<?php echo osc_user_login_url(); ?>"><?php _e('Sign in', 'storefront'); ?></a>
                     <?php } ?>
                     <?php if (osc_user_registration_enabled() && !storefront_menu_has('main', osc_register_account_url(), osc_base_url() . 'index.php?page=register&action=register')) { ?>
                         <a class="sf-nav__link sf-nav__register" href="<?php echo osc_register_account_url(); ?>"><?php _e('Register', 'storefront'); ?></a>
