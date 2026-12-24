@@ -53,6 +53,13 @@ Add rules in a child theme or a CSS plugin. For example:
 
 ## For developers
 
+Storefront skips the hidden `.sf-card__desc` paragraph on grids. List views and child themes keep it.
+If your CSS or JavaScript uses grid descriptions, add this filter in a plugin. Your CSS still controls visibility.
+
+```php
+osc_add_filter('storefront_grid_descriptions', static fn () => true);
+```
+
 - Hooks fired:
 
   | Hook | Where |

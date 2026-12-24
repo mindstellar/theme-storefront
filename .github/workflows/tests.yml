@@ -5,6 +5,13 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { line: '7.2', branch: release/7.2 }
+          - { line: '7.3', branch: develop }
+    name: Shopclass ${{ matrix.line }}
     services:
       mariadb:
         image: mariadb:11
@@ -17,12 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # The per-language test saves through core's preferences: the newest 7.2 stable release, or develop.
+      # Test against the latest stable release of the line, or its branch until then.
       - name: Pick the Shopclass version
         id: core
         run: |
-          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '{print $3}' | grep -E "^7\.2\.[0-9]+$" | sort -V | tail -n1)"
-          echo "ref=${ref:-develop}" >> "$GITHUB_OUTPUT"
+          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ -v l='${{ matrix.line }}.' 'index($3, l) == 1 && substr($3, length(l) + 1) ~ /^[0-9]+$/ {print $3}' | sort -V | tail -n1)"
+          echo "ref=${ref:-${{ matrix.branch }}}" >> "$GITHUB_OUTPUT"
 
       - name: Check out Shopclass
         uses: actions/checkout@v7
@@ -35,7 +42,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: mysqli, mbstring
+          extensions: mysqli, mbstring, dom
 
       - name: Install Shopclass dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --working-dir=core
@@ -45,8 +52,11 @@ jobs:
           SHOPCLASS_CORE: ${{ github.workspace }}/core/
           DRIFT_DB_PORT: '33061'
         run: |
+          php tests/account-header.php
           php tests/messaging.php
           php tests/place-field.php
           php tests/menu-links.php
           php tests/text-per-language.php
           php tests/listing-form.php
+          php tests/listing-cards.php
+          php tests/head.php

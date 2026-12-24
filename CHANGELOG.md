@@ -1,10 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- On Shopclass 7.3 the share tags and structured data come from Shopclass. On 7.2 the theme prints them.
+- On Shopclass 7.3 the dashboard cards say why a listing is off, and show Edit only when it is allowed.
+
+### Performance
+- Listing cards build each URL once and skip hidden grid descriptions.
+
 ## 2.8.0
 
 ### Changed
 - Links and forms keep the visitor's language on Shopclass 7.3 and later.
-- Requires Shopclass 7.2.0.beta2. On 7.3 the share tags and structured data come from Shopclass; on 7.2 the theme prints them.
+- Requires Shopclass 7.2.0.beta2.
 - The account tabs and header menu show the same grouped account links.
 - Phones show a Menu button above the account page.
 - Addresses and API access have page headings.

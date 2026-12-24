@@ -32,6 +32,7 @@ foreach (array(
     'osc_admin_render_theme_url' => 'return "http://localhost/oc-admin/?page=appearance&action=render&file=" . ($args[0] ?? "");',
     'osc_plugins_path'           => 'return ABS_PATH . "oc-content/plugins/";',
     'osc_base_path'              => 'return ABS_PATH;',
+    'osc_admin_base_path'        => 'return ABS_PATH . "oc-admin/";',
     'osc_current_web_theme'      => 'return "storefront";',
     'osc_csrf_token_form'        => 'return "";',
 ) as $fn => $body) {
