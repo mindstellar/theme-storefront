@@ -28,6 +28,18 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
         elseif (osc_item_is_spam())    { $sf_state_kind = 'danger'; $sf_state_label = __('Flagged', 'storefront'); $sf_state_ic = 'flag'; }
         elseif (osc_item_is_expired()) { $sf_state_kind = 'warn';   $sf_state_label = __('Expired', 'storefront'); $sf_state_ic = 'alert'; }
         elseif (!osc_item_is_active()) { $sf_state_kind = 'muted';  $sf_state_label = __('Pending', 'storefront'); $sf_state_ic = 'clock'; }
+
+        // Core says why a listing is off, and whether its owner may edit it, through the row filters.
+        if ($sf_state_label !== '') {
+            $sf_status = array('label' => $sf_state_label, 'class' => $sf_state_kind, 'icon' => $sf_state_ic);
+            $sf_said   = osc_apply_filter('listing_row_badges', array('status' => $sf_status), osc_item(), 'dashboard')['status'] ?? $sf_status;
+            if ($sf_said !== $sf_status) {
+                $sf_state_label = (string) $sf_said['label'];
+                $sf_state_kind  = array('paid' => 'ok', 'pending' => 'muted', 'refunded' => 'warn')[$sf_said['class'] ?? ''] ?? 'danger';
+                $sf_state_ic    = $sf_state_kind === 'muted' ? 'clock' : 'alert';
+            }
+        }
+        $sf_may_edit = isset(osc_apply_filter('listing_row_actions', array('edit' => array('label' => __('Edit', 'storefront'), 'url' => osc_item_edit_url())), osc_item(), 'dashboard')['edit']);
     }
     // Paid upgrades: one badge at most (Urgent before Featured), and Highlighted outlines the card.
     $sf_badge = osc_item_is_urgent() ? array('urgent', __('Urgent', 'storefront'))
@@ -84,7 +96,9 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner) {
         <?php if ($sf_card_owner) { ?>
         <div class="sf-card__actions">
             <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_item_url(); ?>"><?php echo storefront_icon('eye', 14, 'sf-btn__icon'); ?><span><?php _e('View', 'storefront'); ?></span></a>
+            <?php if ($sf_may_edit) { ?>
             <a class="sf-btn sf-btn--ghost sf-btn--sm" href="<?php echo osc_esc_html(osc_item_edit_url()); ?>"><?php echo storefront_icon('edit', 14, 'sf-btn__icon'); ?><span><?php _e('Edit', 'storefront'); ?></span></a>
+            <?php } ?>
             <a class="sf-btn sf-btn--ghost sf-btn--sm sf-card__delete" rel="nofollow" href="<?php echo osc_esc_html(osc_item_delete_url()); ?>" data-confirm="<?php echo osc_esc_html(sprintf(__('Delete “%s”? This cannot be undone.', 'storefront'), osc_item_title())); ?>" data-confirm-title="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>" data-confirm-ok="<?php echo osc_esc_html(__('Delete listing', 'storefront')); ?>"><?php echo storefront_icon('trash', 14, 'sf-btn__icon'); ?><span><?php _e('Delete', 'storefront'); ?></span></a>
         </div>
         <?php } ?>
