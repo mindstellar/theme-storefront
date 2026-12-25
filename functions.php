@@ -120,6 +120,17 @@ if (!function_exists('storefront_post_intro')) {
  *
  * @return string
  */
+if (!function_exists('storefront_state_class')) {
+    /** The theme's state colour (ok, warn, danger or muted) for one of core's badge classes. */
+    function storefront_state_class(string $class): string
+    {
+        $map   = array('paid' => 'ok', 'pending' => 'muted', 'cancelled' => 'danger', 'failed' => 'danger', 'refunded' => 'warn');
+        $class = $map[$class] ?? $class;
+
+        return in_array($class, array('ok', 'warn', 'danger', 'muted'), true) ? $class : 'muted';
+    }
+}
+
 if (!function_exists('storefront_required_mark')) {
     function storefront_required_mark()
     {

@@ -38,10 +38,18 @@ function osc_item_description(): string { return 'Text ' . ++$GLOBALS['descripti
 function osc_current_web_theme(): string { return $GLOBALS['theme']; }
 function osc_is_search_page(): bool { return true; }
 function osc_search_show_as(): string { return $GLOBALS['layout']; }
-function osc_apply_filter($name, $value) { return $name === 'storefront_grid_descriptions' ? $GLOBALS['keep'] : $value; }
+function osc_apply_filter($name, $value)
+{
+    if ($name === 'storefront_grid_descriptions') {
+        return $GLOBALS['keep'];
+    }
+
+    return ($GLOBALS['said'][$name] ?? []) + $value;
+}
+function storefront_state_class(string $class): string { return $class === 'pending' ? 'muted' : $class; }
 function osc_images_enabled_at_items(): bool { return false; }
 function osc_item_is_active(): bool { return true; }
-function osc_item_is_enabled(): bool { return true; }
+function osc_item_is_enabled(): bool { return $GLOBALS['enabled']; }
 function osc_item_is_expired(): bool { return false; }
 function osc_item_is_spam(): bool { return false; }
 function osc_item_is_highlighted(): bool { return false; }
@@ -67,6 +75,8 @@ function storefront_distance_search(): bool { return false; }
 function storefront_icon(): string { return ''; }
 function storefront_excerpt($value): string { return $value; }
 
+$enabled = true;
+$said = [];
 $fail = [];
 foreach ([
     'grid'     => ['items', 'storefront', 'gallery', false, 0],
@@ -91,6 +101,29 @@ foreach ([
     if ($descriptions !== $count || substr_count($html, '<p class="sf-card__desc">Text ') !== $count) {
         $fail[] = "$case descriptions";
     }
+}
+// An owner's card for a listing that is off: core's filters give the reason and take Edit away.
+$enabled = false;
+$card = static function (array $said): string {
+    $GLOBALS['said'] = $said;
+    View::$data = ['listType' => 'items', 'sfCardOwner' => true];
+    $GLOBALS['row'] = 1;
+    ob_start();
+    require __DIR__ . '/../common/loop.php';
+
+    return ob_get_clean();
+};
+$html = $card([]);
+if (!str_contains($html, 'Blocked') || !str_contains($html, 'href="/edit"')) {
+    $fail[] = 'a blocked card before 7.3';
+}
+$html = $card(['listing_row_badges' => ['status' => ['label' => 'Awaiting review', 'class' => 'pending']]]);
+if (!str_contains($html, 'Awaiting review') || str_contains($html, 'Blocked') || !str_contains($html, 'href="/edit"')) {
+    $fail[] = 'the reason on a card';
+}
+$html = $card(['listing_row_actions' => ['edit' => null]]);
+if (!str_contains($html, 'Blocked') || str_contains($html, 'href="/edit"')) {
+    $fail[] = 'a card without Edit';
 }
 if ($fail) {
     fwrite(STDERR, 'FAIL ' . implode(', ', $fail) . PHP_EOL);

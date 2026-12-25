@@ -118,11 +118,7 @@ $sf_action = static function (array $action, string $class, string $icon = '') u
                 if (!is_array($sf_badge) || !isset($sf_badge['label'])) {
                     continue;
                 }
-                // Core's badge classes read as the theme's state colours.
-                $sf_map  = array('paid' => 'ok', 'pending' => 'muted', 'cancelled' => 'danger', 'failed' => 'danger', 'refunded' => 'warn');
-                $sf_cls  = (string) ($sf_badge['class'] ?? 'muted');
-                $sf_cls  = $sf_map[$sf_cls] ?? $sf_cls;
-                $sf_cls  = in_array($sf_cls, array('ok', 'warn', 'danger', 'muted'), true) ? $sf_cls : 'muted'; ?>
+                $sf_cls = storefront_state_class((string) ($sf_badge['class'] ?? 'muted')); ?>
                 <span class="sf-state sf-state--<?php echo osc_esc_html($sf_cls); ?>"><?php
                     echo !empty($sf_badge['icon']) ? storefront_icon((string) $sf_badge['icon'], 12) : '';
                     echo osc_esc_html((string) $sf_badge['label']); ?></span>

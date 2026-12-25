@@ -42,7 +42,7 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner, $sf_desc
             $sf_said   = osc_apply_filter('listing_row_badges', array('status' => $sf_status), osc_item(), 'dashboard')['status'] ?? $sf_status;
             if ($sf_said !== $sf_status) {
                 $sf_state_label = (string) $sf_said['label'];
-                $sf_state_kind  = array('paid' => 'ok', 'pending' => 'muted', 'refunded' => 'warn')[$sf_said['class'] ?? ''] ?? 'danger';
+                $sf_state_kind  = storefront_state_class((string) ($sf_said['class'] ?? 'muted'));
                 $sf_state_ic    = $sf_state_kind === 'muted' ? 'clock' : 'alert';
             }
         }
