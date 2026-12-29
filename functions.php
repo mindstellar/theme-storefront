@@ -1441,18 +1441,28 @@ if (!function_exists('storefront_url_key')) {
 if (!function_exists('storefront_menu_current')) {
     function storefront_menu_current(string $url): bool
     {
+        // The page and the three section URLs are the same for every link, so they are worked out once.
+        static $current = null;
+        if ($current === null) {
+            $current = array(
+                'page'    => storefront_url_key((string) ($_SERVER['REQUEST_URI'] ?? '/')),
+                'home'    => storefront_url_key(osc_base_url()),
+                'search'  => storefront_url_key(osc_search_url(array('page' => 'search'))),
+                'contact' => storefront_url_key(osc_contact_url()),
+            );
+        }
         $key = storefront_url_key($url);
-        if ($key === storefront_url_key((string) ($_SERVER['REQUEST_URI'] ?? '/'))) {
+        if ($key === $current['page']) {
             return true;
         }
         // Home, Browse and Contact stay current on every page of their kind, filtered searches included.
-        if ($key === storefront_url_key(osc_base_url())) {
+        if ($key === $current['home']) {
             return osc_is_home_page();
         }
-        if ($key === storefront_url_key(osc_search_url(array('page' => 'search')))) {
+        if ($key === $current['search']) {
             return osc_is_search_page();
         }
-        if ($key === storefront_url_key(osc_contact_url())) {
+        if ($key === $current['contact']) {
             return osc_is_contact_page();
         }
 
