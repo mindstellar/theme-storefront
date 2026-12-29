@@ -11,6 +11,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+// Shopclass 7.3 prints the share tags and JSON-LD itself; older versions do not.
+if (class_exists(\mindstellar\seo\PageGraph::class)) {
+    return;
+}
+
 $sf_is_item = osc_is_ad_page();
 $sf_site    = osc_page_title();
 $sf_desc    = meta_description();

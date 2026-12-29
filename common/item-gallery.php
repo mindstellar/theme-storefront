@@ -7,7 +7,7 @@
 
 /**
  * The listing page's photo stage and thumbnail strip, or the empty state. Required by item.php; it sets
- * $sf_photos (core's storefront_photo_data() per photo, plus the row and download link) for common/item-lightbox.php.
+ * $sf_photos (storefront_photo_data() per photo, plus the row and download link) for common/item-lightbox.php.
  */
 
 $sf_photos = array();
@@ -44,6 +44,7 @@ if (osc_images_enabled_at_items()) {
         <li>
             <button type="button" class="sf-gallery__thumb"
                     data-gallery-select="<?php echo (int) $sf_i; ?>"
+                    data-large="<?php echo osc_esc_html($sf_p['src']); ?>"
                     aria-pressed="<?php echo $sf_i === 0 ? 'true' : 'false'; ?>"
                     aria-label="<?php echo osc_esc_html(sprintf(__('Photo %1$d of %2$d', 'storefront'), $sf_i + 1, count($sf_photos))); ?>">
                 <?php echo storefront_photo(array('photo' => $sf_p['row'], 'src' => 'thumbnail', 'sizes' => '80px', 'alt' => '')); ?>

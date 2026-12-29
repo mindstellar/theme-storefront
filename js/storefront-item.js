@@ -19,7 +19,11 @@
     // With srcset set, changing src alone shows nothing new, so both move together.
     function setImage(img, srcset, src, width, height) {
         if (!img) { return; }
-        if (srcset) { img.srcset = srcset; } else { img.removeAttribute('srcset'); }
+        if (srcset) {
+            // A photo without recorded sizes was printed without a slot width.
+            if (!img.sizes && img.clientWidth) { img.sizes = img.clientWidth + 'px'; }
+            img.srcset = srcset;
+        } else { img.removeAttribute('srcset'); }
         if (width && height) { img.width = width; img.height = height; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
         img.src = src;
     }

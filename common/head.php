@@ -27,8 +27,5 @@ $sf_feed_ttl  = $sf_on_search ? __('Search results', 'storefront') : __('Latest 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..800&amp;display=swap" />
 <?php } ?>
 <?php
-// Shopclass 7.3 prints the share tags and JSON-LD itself; older versions do not.
-if (!class_exists(\mindstellar\seo\PageGraph::class)) {
-    osc_current_web_theme_path('common/head-seo.php');
-}
+osc_current_web_theme_path('common/head-seo.php');
 ?>

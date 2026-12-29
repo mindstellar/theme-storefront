@@ -116,11 +116,6 @@ if (!function_exists('storefront_post_intro')) {
     }
 }
 
-/**
- * The mark after the label of a field core refuses to save empty.
- *
- * @return string
- */
 if (!function_exists('storefront_state_class')) {
     /** The theme's state colour (ok, warn, danger or muted) for one of core's badge classes. */
     function storefront_state_class(string $class): string
@@ -132,6 +127,11 @@ if (!function_exists('storefront_state_class')) {
     }
 }
 
+/**
+ * The mark after the label of a field core refuses to save empty.
+ *
+ * @return string
+ */
 if (!function_exists('storefront_required_mark')) {
     function storefront_required_mark()
     {

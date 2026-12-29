@@ -571,7 +571,7 @@ msgstr ""
 msgid "Highlighted"
 msgstr ""
 
-#: common/head-seo.php:130
+#: common/head-seo.php:135
 #: functions.php:1270
 #: item.php:107
 #: search.php:25
@@ -833,7 +833,7 @@ msgstr ""
 msgid "No longer marked as spam."
 msgstr ""
 
-#: common/item-gallery.php:59
+#: common/item-gallery.php:60
 msgid "No photo for this listing"
 msgstr ""
 
@@ -898,7 +898,7 @@ msgstr ""
 msgid "Phone number"
 msgstr ""
 
-#: common/item-gallery.php:48
+#: common/item-gallery.php:49
 msgid "Photo %1$d of %2$d"
 msgstr ""
 
