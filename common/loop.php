@@ -56,8 +56,7 @@ $sf_item_card = static function () use ($sf_show_views, $sf_card_owner, $sf_desc
     <li class="sf-card<?php echo osc_item_is_highlighted() ? ' sf-card--highlight' : ''; ?>">
         <a class="sf-card__media" href="<?php echo $sf_url; ?>">
             <?php if (osc_images_enabled_at_items() && osc_has_item_resources()) { ?>
-                <img loading="lazy" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>"
-                     alt="<?php echo osc_esc_html(osc_item_title()); ?>" />
+                <?php echo storefront_photo(array('alt' => osc_item_title(), 'sizes' => '(max-width: 620px) 100vw, 300px')); ?>
             <?php } else { ?>
                 <span class="sf-card__noimg" aria-hidden="true"></span>
             <?php } ?>
@@ -121,8 +120,7 @@ $sf_premium_card = static function () {
     <li class="sf-card sf-card--featured">
         <a class="sf-card__media" href="<?php echo $sf_url; ?>">
             <?php if (osc_images_enabled_at_items() && osc_count_premium_resources() && osc_has_premium_resources()) { ?>
-                <img loading="lazy" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>"
-                     alt="<?php echo osc_esc_html(osc_premium_title()); ?>" />
+                <?php echo storefront_photo(array('alt' => osc_premium_title(), 'sizes' => '(max-width: 620px) 100vw, 300px')); ?>
             <?php } else { ?>
                 <span class="sf-card__noimg" aria-hidden="true"></span>
             <?php } ?>

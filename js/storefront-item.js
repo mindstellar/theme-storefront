@@ -9,7 +9,21 @@
 
     // Gallery: a stage image plus a thumbnail strip. Selecting a thumb swaps the
     // stage; clicking the stage opens the lightbox at the current photo. The photo
-    // list is read from an inert JSON island so a title with quotes can't break JS.
+    // list (core's sizes per photo) is read from an inert JSON island.
+    function readGalleryData() {
+        var island = document.getElementById('sf-gallery-data');
+        if (!island) { return []; }
+        try { return JSON.parse(island.textContent) || []; } catch (e) { return []; }
+    }
+
+    // With srcset set, changing src alone shows nothing new, so both move together.
+    function setImage(img, srcset, src, width, height) {
+        if (!img) { return; }
+        if (srcset) { img.srcset = srcset; } else { img.removeAttribute('srcset'); }
+        if (width && height) { img.width = width; img.height = height; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
+        img.src = src;
+    }
+
     function bindGallery() {
         var gallery = document.querySelector('[data-gallery]');
         if (!gallery) { return; }
@@ -17,26 +31,29 @@
         var stage = gallery.querySelector('[data-gallery-stage]');
         var backdrop = gallery.querySelector('[data-gallery-backdrop]');
         var thumbs = gallery.querySelectorAll('[data-gallery-select]');
+        var data = readGalleryData();
         var current = 0;
 
         thumbs.forEach(function (thumb) {
             thumb.addEventListener('click', function () {
                 current = parseInt(thumb.getAttribute('data-gallery-select'), 10) || 0;
-                var src = thumb.getAttribute('data-large');
-                if (stage) { stage.src = src; }
-                if (backdrop) { backdrop.src = src; }
+                var photo = data[current];
+                if (photo && photo.src) {
+                    setImage(stage, photo.srcset, photo.src, photo.width, photo.height);
+                    setImage(backdrop, photo.srcset, photo.src);
+                } else {
+                    // Child themes may still print the old data-large markup.
+                    var src = thumb.getAttribute('data-large');
+                    setImage(stage, '', src);
+                    setImage(backdrop, '', src);
+                }
                 thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'); });
             });
         });
 
         var open = gallery.querySelector('[data-gallery-open]');
         var box = document.getElementById('sf-dialog-lightbox');
-        if (!open || !box || typeof box.showModal !== 'function') { return; }
-
-        var data = [];
-        var island = document.getElementById('sf-gallery-data');
-        if (island) { try { data = JSON.parse(island.textContent) || []; } catch (e) { data = []; } }
-        if (!data.length) { return; }
+        if (!open || !box || typeof box.showModal !== 'function' || !data.length) { return; }
 
         var img = box.querySelector('[data-lightbox-img]');
         var count = box.querySelector('[data-lightbox-count]');
@@ -45,7 +62,7 @@
         function show(i) {
             current = (i + data.length) % data.length;
             var photo = data[current];
-            if (img) { img.src = photo.full || photo.large; }
+            setImage(img, photo.srcset || '', photo.full || photo.large, photo.width, photo.height);
             if (dl) {
                 if (photo.dl) { dl.href = photo.dl; dl.hidden = false; }
                 else { dl.hidden = true; }

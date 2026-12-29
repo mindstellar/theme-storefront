@@ -36,21 +36,6 @@ $sf_price_state = storefront_price_state();
 // page-local alias keeps the terse $sf_icon(...) call sites below.
 $sf_icon = static fn ($name, $size = 16, $class = '') => storefront_icon($name, $size, $class);
 
-// Gather photos once (head/beacon may also walk the resource list, so leave the
-// pointer where it started).
-$sf_photos = array();
-if (osc_images_enabled_at_items()) {
-    while (osc_has_item_resources()) {
-        $sf_photos[] = array(
-            'thumb' => osc_resource_thumbnail_url(),
-            'large' => osc_resource_preview_url(),
-            'full'  => osc_resource_url(),
-            'dl'    => osc_resource_download_url(),
-        );
-    }
-    osc_reset_resources();
-}
-
 // One location string, built once — deduped so a same-named city/region reads
 // "Delhi, India", not "Delhi, Delhi, India".
 $sf_location = storefront_location_line(array(
@@ -139,40 +124,7 @@ $sf_next = storefront_adjacent_item_url('next');
 
     <?php /* ── media ─────────────────────────────────────────────────────────── */ ?>
     <div class="sf-detail__media">
-        <?php if ($sf_photos) { ?>
-        <figure class="sf-gallery" data-gallery>
-            <button type="button" class="sf-gallery__stage" data-gallery-open
-                    aria-label="<?php echo osc_esc_html(__('View photo full size', 'storefront')); ?>">
-                <img class="sf-gallery__backdrop" src="<?php echo osc_esc_html($sf_photos[0]['large']); ?>"
-                     alt="" aria-hidden="true" data-gallery-backdrop width="800" height="600" />
-                <img src="<?php echo osc_esc_html($sf_photos[0]['large']); ?>"
-                     alt="<?php echo osc_esc_html(osc_item_title()); ?>"
-                     data-gallery-stage width="800" height="600" />
-                <span class="sf-gallery__zoom"><?php echo $sf_icon('image', 14); ?><?php echo osc_esc_html(count($sf_photos) > 1 ? sprintf(__('%d photos', 'storefront'), count($sf_photos)) : __('View', 'storefront')); ?></span>
-            </button>
-
-            <?php if (count($sf_photos) > 1) { ?>
-            <ul class="sf-gallery__thumbs">
-                <?php foreach ($sf_photos as $sf_i => $sf_p) { ?>
-                <li>
-                    <button type="button" class="sf-gallery__thumb"
-                            data-gallery-select="<?php echo (int) $sf_i; ?>"
-                            data-large="<?php echo osc_esc_html($sf_p['large']); ?>"
-                            aria-pressed="<?php echo $sf_i === 0 ? 'true' : 'false'; ?>"
-                            aria-label="<?php echo osc_esc_html(sprintf(__('Photo %1$d of %2$d', 'storefront'), $sf_i + 1, count($sf_photos))); ?>">
-                        <img src="<?php echo osc_esc_html($sf_p['thumb']); ?>" alt="" loading="lazy" width="140" height="140" />
-                    </button>
-                </li>
-                <?php } ?>
-            </ul>
-            <?php } ?>
-        </figure>
-        <?php } else { ?>
-        <div class="sf-gallery__empty">
-            <?php echo $sf_icon('image', 40); ?>
-            <span><?php _e('No photo for this listing', 'storefront'); ?></span>
-        </div>
-        <?php } ?>
+        <?php require __DIR__ . '/common/item-gallery.php'; ?>
     </div>
 
     <?php /* ── aside: the sticky column ──────────────────────────────────────── */ ?>
@@ -626,27 +578,6 @@ $sf_next = storefront_adjacent_item_url('next');
 </dialog>
 <?php } ?>
 
-<?php if ($sf_photos) { ?>
-<dialog class="sf-dialog sf-lightbox" id="sf-dialog-lightbox" aria-label="<?php echo osc_esc_html(__('Photo viewer', 'storefront')); ?>">
-    <button type="button" class="sf-lightbox__btn sf-lightbox__close" data-dialog-close aria-label="<?php echo osc_esc_html(__('Close', 'storefront')); ?>"><?php echo $sf_icon('x', 20); ?></button>
-    <?php // Seeded with the first photo (a real fallback if JS is off); the closed
-          // dialog is display:none so nothing loads until opened. gallery.js swaps
-          // in the selected photo on open and on prev/next. ?>
-    <img src="<?php echo osc_esc_html($sf_photos[0]['full']); ?>" class="sf-lightbox__img" data-lightbox-img alt="<?php echo osc_esc_html(osc_item_title()); ?>" />
-    <?php if (count($sf_photos) > 1) { ?>
-    <button type="button" class="sf-lightbox__btn sf-lightbox__nav sf-lightbox__nav--prev" data-lightbox-step="-1" aria-label="<?php echo osc_esc_html(__('Previous photo', 'storefront')); ?>"><?php echo $sf_icon('chevron-left', 24); ?></button>
-    <button type="button" class="sf-lightbox__btn sf-lightbox__nav sf-lightbox__nav--next" data-lightbox-step="1" aria-label="<?php echo osc_esc_html(__('Next photo', 'storefront')); ?>"><?php echo $sf_icon('chevron-right', 24); ?></button>
-    <?php } ?>
-    <div class="sf-lightbox__bar">
-        <?php if (count($sf_photos) > 1) { ?><span class="sf-lightbox__count" data-lightbox-count aria-live="polite"></span><?php } ?>
-        <a class="sf-lightbox__dl sf-btn sf-btn--ghost" data-lightbox-dl target="_blank" rel="noopener" href="#"><?php echo $sf_icon('download', 16, 'sf-btn__icon'); ?><?php _e('Download', 'storefront'); ?></a>
-    </div>
-</dialog>
-<script type="application/json" id="sf-gallery-data"><?php
-    echo json_encode(array_map(static function ($p) {
-        return array('full' => $p['full'], 'large' => $p['large'], 'dl' => $p['dl']);
-    }, $sf_photos), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
-?></script>
-<?php } ?>
+<?php require __DIR__ . '/common/item-lightbox.php'; ?>
 
 <?php osc_current_web_theme_path('common/footer.php'); ?>

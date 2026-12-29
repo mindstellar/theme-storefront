@@ -60,3 +60,4 @@ jobs:
           php tests/listing-form.php
           php tests/listing-cards.php
           php tests/head.php
+          php tests/item-gallery.php

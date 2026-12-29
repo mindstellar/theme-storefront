@@ -5,6 +5,7 @@
 ### Changed
 - On Shopclass 7.3 the share tags and structured data come from Shopclass. On 7.2 the theme prints them.
 - On Shopclass 7.3 the dashboard cards say why a listing is off, and show Edit only when it is allowed.
+- On Shopclass 7.3 cards and the listing gallery load the photo size that fits the screen. The theme suggests 4:3 photo sizes.
 
 ### Performance
 - Listing cards build each URL once and skip hidden grid descriptions.

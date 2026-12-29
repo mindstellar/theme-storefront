@@ -9,6 +9,7 @@ define('STOREFRONT_THEME_VERSION', '2.8.0');
 define('STOREFRONT_THEME_FOLDER', __DIR__);
 require_once STOREFRONT_THEME_FOLDER . '/inc/url.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/place-field.php';
+require_once STOREFRONT_THEME_FOLDER . '/inc/photo.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/text-settings.php';
 
 if (!OC_ADMIN) {
@@ -1194,6 +1195,12 @@ osc_add_theme_support('head', array(
 
         return ($logo !== '' && $logo !== false) ? osc_base_url() . 'oc-content/uploads/' . $logo : '';
     },
+));
+
+osc_add_theme_support('image-sizes', array(
+    'thumbnail' => '480x360',
+    'preview'   => '960x720',
+    'normal'    => '1600x1200',
 ));
 
 osc_add_theme_support('widget_locations', array(
