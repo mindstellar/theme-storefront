@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.1
+
+### Fixed
+- Child themes that call `storefront_core_place_field()`, `storefront_has_menus()` or `storefront_listing_mark()` work again. The functions are deprecated.
+
 ## 2.8.0
 
 ### Changed

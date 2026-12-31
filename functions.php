@@ -10,6 +10,7 @@ define('STOREFRONT_THEME_FOLDER', __DIR__);
 require_once STOREFRONT_THEME_FOLDER . '/inc/url.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/place-field.php';
 require_once STOREFRONT_THEME_FOLDER . '/inc/text-settings.php';
+require_once STOREFRONT_THEME_FOLDER . '/inc/deprecated.php';
 
 if (!OC_ADMIN) {
     // Vanilla, jQuery-free assets. Defer every script — all of the theme's behaviour
