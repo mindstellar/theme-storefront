@@ -1087,8 +1087,9 @@ body.sf-list .sf-card__desc {
 
 /* CHECKBOX — control and label share a baseline row. */
 .meta_list .form-check, .sf-filters__plugin .form-check {
-    display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-2); margin: 0; padding: 0;
 }
+.meta_list .form-check .form-text, .sf-filters__plugin .form-check .form-text { grid-column: 2; }
 .meta_list .form-check .form-label, .sf-filters__plugin .form-check .form-label {
     margin: 0; font-size: 14px; font-weight: 400; color: var(--color-text); cursor: pointer;
 }
@@ -1875,7 +1876,7 @@ body.sf-list .sf-card__desc {
 .sf-form__legend:first-of-type { margin-top: 0; }
 /* Core prints the post form's groups as fieldsets; they read like the form's section headings. */
 .oe-item-form__group { border: 0; margin: var(--space-6) 0 0; padding: 0; min-width: 0; }
-.oe-item-form__legend { font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: var(--color-text); margin: 0 0 var(--space-4); padding: 0; }
+.oe-item-form__legend, .sf-form .meta-section-title { font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: var(--color-text); margin: 0 0 var(--space-4); padding: 0; border-bottom: 0; }
 .sf-form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 /* Post / edit listing page */
 .sf-post, .sf-contact-page { margin-inline: auto; }
@@ -1924,6 +1925,8 @@ body.sf-list .sf-card__desc {
 
 #item-post .meta_list { margin-bottom: var(--space-4); }
 
+@media (max-width: 640px) { #item-post .meta-section { padding-top: var(--space-4); } }
+.oe-item-form__own { padding-bottom: var(--space-4); }
 /* Post form: on wide screens fields core marks half width sit two to a row inside each group; the
    rest span both. Source order is kept, so tab order stays top to bottom, left to right. */
 @media (min-width: 641px) {
@@ -1931,7 +1934,7 @@ body.sf-list .sf-card__desc {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4);
     }
     #item-post .meta_list, #item-post .meta-section { row-gap: var(--space-4); }
-    #item-post .meta_list .meta { margin-bottom: 0; }
+    #item-post .meta_list .meta, #item-post .meta-section-title { margin-bottom: 0; }
     #item-post .oe-item-form__group > *, #item-post .meta_list > *, #item-post .meta-section > * { grid-column: 1 / -1; min-width: 0; }
     #item-post .oe-item-field--half { grid-column: auto; }
 }

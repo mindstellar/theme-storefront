@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- In the post form, the titles of your own forms look like the other titles.
+- The help text and page link of a checkbox show below it.
+
 ## 2.8.1
 
 ### Fixed
